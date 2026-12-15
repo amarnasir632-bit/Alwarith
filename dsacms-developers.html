@@ -9,25 +9,34 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://alwarithtech.com/dsacms-developers.html">
     <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0B2D5B">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="الوارث للحلول البرمجية | AL WARITH">
     <meta property="og:title" content="DSACMS مفتوح المصدر للمبرمجين | الوارث">
     <meta property="og:description" content="DSACMS نظام إدارة محتوى دعوي مفتوح المصدر بترخيص MIT: ما يسمح به الترخيص وما لا يسمح، وكيف تبدأ باستخدامه.">
     <meta property="og:url" content="https://alwarithtech.com/dsacms-developers.html">
-    <meta property="og:image" content="https://alwarithtech.com/logo-icon.svg">
+    <meta property="og:image" content="https://alwarithtech.com/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="شعار الوارث للحلول البرمجية AL WARITH Software Solutions">
     <meta property="og:locale" content="ar_SD">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="DSACMS مفتوح المصدر للمبرمجين | الوارث">
     <meta name="twitter:description" content="DSACMS نظام إدارة محتوى دعوي مفتوح المصدر بترخيص MIT: ما يسمح به الترخيص وما لا يسمح، وكيف تبدأ باستخدامه.">
+    <meta name="twitter:image" content="https://alwarithtech.com/og-image.png">
+    <meta name="twitter:image:alt" content="شعار الوارث للحلول البرمجية AL WARITH Software Solutions">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"الوارث للحلول البرمجية","alternateName":"AL WARITH Software Solutions","url":"https://alwarithtech.com/","logo":"https://alwarithtech.com/logo-icon.svg","email":"info@alwarithtech.com","telephone":"+256794199496","address":{"@type":"PostalAddress","addressLocality":"Khartoum","addressCountry":"SD"},"sameAs":["https://www.instagram.com/alwarithtech"],"description":"شركة سودانية للحلول البرمجية والتحول الرقمي: أنظمة ERP ونقاط بيع وموارد بشرية وتطبيقات ودعم فني."}
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://alwarithtech.com/#organization","name":"الوارث للحلول البرمجية","alternateName":"AL WARITH Software Solutions","url":"https://alwarithtech.com/","logo":"https://alwarithtech.com/og-image.png","email":"info@alwarithtech.com","telephone":"+256794199496","address":{"@type":"PostalAddress","addressLocality":"Khartoum","addressCountry":"SD"},"sameAs":["https://www.instagram.com/alwarithtech"],"description":"شركة سودانية للحلول البرمجية والتحول الرقمي: أنظمة ERP ونقاط بيع وموارد بشرية وتطبيقات ودعم فني."},{"@type":"WebSite","@id":"https://alwarithtech.com/#website","url":"https://alwarithtech.com/","name":"الوارث للحلول البرمجية | AL WARITH Software Solutions","inLanguage":"ar","publisher":{"@id":"https://alwarithtech.com/#organization"}},{"@type":"SoftwareApplication","name":"DSACMS","alternateName":"نظام إدارة المحتوى الدعوي","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://alwarithtech.com/dsacms-developers.html","description":"نظام إدارة محتوى دعوي مفتوح المصدر بترخيص MIT يعمل فعلياً على mohamedalahadi.com، بلوحة إدارة عربية مصممة للهاتف أولاً وأدوار وصلاحيات دقيقة.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","author":{"@id":"https://alwarithtech.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://alwarithtech.com/"},{"@type":"ListItem","position":2,"name":"DSACMS للمبرمجين","item":"https://alwarithtech.com/dsacms-developers.html"}]}]}
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <script>
         tailwind.config = { darkMode: 'class', theme: { extend: {
             colors: { brand: { navy: '#0B2D5B', electric: '#0E7BFF', sky: '#3BA3FF', soft: '#F5F7FA', darkBg: '#061933' } },
@@ -58,7 +67,7 @@
     <header class="sticky top-0 z-50 bg-white/90 dark:bg-brand-darkBg/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-2 shrink-0">
-                <span class="w-10 h-10 bg-white rounded-lg overflow-hidden flex items-center justify-center shrink-0"><img src="logo-icon.svg" alt="AL WARITH Logo" class="w-full h-full object-contain"></span>
+                <span class="w-10 h-10 bg-white rounded-lg overflow-hidden flex items-center justify-center shrink-0"><img src="logo-icon.svg" alt="AL WARITH Logo" width="545" height="395" class="w-full h-full object-contain"></span>
                 <span class="text-base sm:text-lg font-extrabold text-brand-navy dark:text-white font-english whitespace-nowrap">AL WARITH</span>
             </a>
             <div class="flex items-center gap-2">
