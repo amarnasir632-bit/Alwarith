@@ -1,164 +1,25 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وهج — ديمو تجريبي</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#0a1f33;color:#eef4fa}
-button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a68;background:#102c47;color:#fff;font-size:16px;margin:6px 0 14px}
-.primary{background:#1f7ae0;color:#fff;width:100%;padding:15px}
-.ghost{background:#16344f;color:#cfe6ff}
-.card{background:#102c47;border:1px solid #1e4266;border-radius:18px;padding:18px}
-#login{max-width:430px;margin:5vh auto;padding:16px;text-align:center}
-#login img{width:110px;border-radius:24px;background:#fff}
-.badge{display:inline-block;background:#f5a623;color:#201400;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13px}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0d2742;position:sticky;top:0;z-index:5}
-header img{width:44px;border-radius:10px;background:#fff}
-nav{display:flex;gap:8px;overflow:auto;padding:10px 16px}
-nav button{background:#16344f;color:#cfe6ff;white-space:nowrap}
-nav button.on{background:#1f7ae0;color:#fff}
-main{padding:6px 16px 90px;max-width:1100px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.prod{text-align:center;cursor:pointer}
-.prod img{width:100%;height:110px;object-fit:cover;border-radius:12px}
-.price{color:#f5c04e;font-weight:800;font-size:18px}
-.small{color:#9fc0dd;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.stat b{font-size:26px;display:block;color:#f5c04e}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #1e4266;text-align:right}
-#cartbar{position:fixed;bottom:0;right:0;left:0;background:#0d2742;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #1e4266}
-dialog{background:#102c47;color:#fff;border:1px solid #2b4a68;border-radius:18px;max-width:92vw;width:460px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0}
-.qty button{padding:4px 12px;background:#1f7ae0;color:#fff}
-.hidden{display:none}
-.toast{position:fixed;top:16px;right:16px;left:16px;max-width:480px;margin:auto;background:#157347;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:700;z-index:9}
-</style></head><body>
-
-<section id="login">
-<div style="font-size:64px;font-weight:900;color:#f5c04e">وهج</div>
-<h1>وهج — منظومة وهج المركزية</h1>
-<p class="small">نظام إدارة متكامل للمبيعات والمخزون والحسابات</p>
-<p><span class="badge">نسخة تجريبية للعرض فقط — بيانات وهمية</span></p>
-<div class="card" style="text-align:right">
-<label>البريد الإلكتروني</label><input id="email" value="demo@alwarithtech.com">
-<label>كلمة المرور</label><input id="pass" type="password" value="wahaj1234">
-<button class="primary" onclick="login()">دخول إلى النظام</button>
-<p class="small" style="text-align:center">بيانات الديمو جاهزة، اضغط دخول بس</p>
-</div></section>
-
-<div id="app" class="hidden">
-<header><div style="font-size:28px;font-weight:900;color:#f5c04e">وهج</div><div><b>محل الوارث التجريبي</b><div class="small">وهج — ديمو المتصفح</div></div>
-<span style="flex:1"></span><span class="badge">تجريبي</span></header>
-<nav>
-<button data-v="home" class="on" onclick="view('home',this)">الرئيسية</button>
-<button data-v="pos" onclick="view('pos',this)">نقطة البيع</button>
-<button data-v="stock" onclick="view('stock',this)">المخزون</button>
-<button data-v="customers" onclick="view('customers',this)">العملاء والديون</button>
-<button data-v="reports" onclick="view('reports',this)">التقارير</button>
-</nav>
-<main>
-<section id="v-home">
-<h2>ماذا تريد أن تفعل؟</h2>
-<div class="stats">
-<div class="card stat">مبيعات اليوم<b id="s-sales">0</b>جنيه</div>
-<div class="card stat">عدد المنتجات<b id="s-prods">0</b>منتج</div>
-<div class="card stat">إجمالي الديون<b id="s-debt">0</b>جنيه</div>
-<div class="card stat">تنبيه مخزون<b id="s-low">0</b>منتج قرب يخلص</div>
-</div>
-<div class="grid">
-<button class="card" onclick="go('pos')">بيع جديد</button>
-<button class="card" onclick="go('stock')">إضافة بضاعة</button>
-<button class="card" onclick="go('customers')">تسجيل دين / سداد</button>
-<button class="card" onclick="go('reports')">تقارير اليوم</button>
-</div>
-<h3>آخر الفواتير</h3><div class="card" id="recent"></div>
-</section>
-
-<section id="v-pos" class="hidden">
-<h2>نقطة البيع — اضغط المنتج لإضافته</h2>
-<input id="search" placeholder="ابحث بالاسم أو الباركود…" oninput="renderProds()">
-<div class="grid" id="prods"></div>
-</section>
-
-<section id="v-stock" class="hidden">
-<h2>المخزون</h2>
-<div class="card"><h3>إضافة سريعة: اسم + سعر بس</h3>
-<input id="np-name" placeholder="اسم المنتج"><input id="np-price" type="number" placeholder="السعر بالجنيه">
-<input id="np-qty" type="number" placeholder="الكمية" value="10">
-<button class="primary" onclick="addProd()">حفظ المنتج</button></div>
-<br><div class="card"><table><thead><tr><th>المنتج</th><th>الباركود</th><th>السعر</th><th>المخزون</th></tr></thead><tbody id="stockbody"></tbody></table></div>
-</section>
-
-<section id="v-customers" class="hidden">
-<h2>العملاء والديون</h2><div class="card"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>الدين</th><th></th></tr></thead><tbody id="custbody"></tbody></table></div>
-</section>
-
-<section id="v-reports" class="hidden">
-<h2>تقرير اليوم</h2><div class="card" id="report"></div>
-</section>
-</main>
-<div id="cartbar"><b>السلة: <span id="cart-total">0</span> جنيه (<span id="cart-count">0</span>)</b>
-<button class="primary" style="width:auto" onclick="openCart()">إتمام البيع</button></div>
-</div>
-
-<dialog id="cartdlg"><h3>فاتورة البيع</h3><div id="cartitems"></div>
-<label>طريقة الدفع</label><select id="pay"><option>كاش</option><option>بنكك</option><option>دين (آجل)</option></select>
-<label>العميل (للدين)</label><select id="cust"></select>
-<div class="row"><b>الإجمالي</b><b id="dlg-total"></b></div>
-<button class="primary" onclick="checkout()">تأكيد البيع وطباعة الفاتورة</button>
-<br><br><button class="ghost" style="width:100%" onclick="cartdlg.close()">رجوع</button></dialog>
-
-<script>
-const COLORS=["#1f7ae0","#f5a623","#2ca66f","#9b59b6","#e05252","#17a2b8","#e67e22","#7f8c8d"];
-let seed={prods:[
-{id:1,name:"سكر 1 كيلو",price:2500,qty:48,code:"6221001001",img:"sugar"},
-{id:2,name:"زيت طعام 1 لتر",price:6800,qty:25,code:"6221001002",img:"oil"},
-{id:3,name:"أرز 5 كيلو",price:14500,qty:18,code:"6221001003",img:"rice"},
-{id:4,name:"شاي 250 جرام",price:3200,qty:40,code:"6221001004",img:"tea"},
-{id:5,name:"قهوة 500 جرام",price:9500,qty:12,code:"6221001005",img:"coffee"},
-{id:6,name:"صابون غسيل",price:1800,qty:7,code:"6221001006",img:"soap"},
-{id:7,name:"عصير 1 لتر",price:2200,qty:30,code:"6221001007",img:"juice"},
-{id:8,name:"بسكويت",price:700,qty:90,code:"6221001008",img:"biscuit"}],
-custs:[{name:"أحمد محمد",phone:"0912345678",debt:12500},{name:"فاطمة علي",phone:"0923456789",debt:0},{name:"محل النور",phone:"0934567890",debt:40000}],
-invoices:[{no:101,total:9600,pay:"كاش"},{no:102,total:14500,pay:"بنكك"},{no:103,total:5000,pay:"دين"}]};
-let S=JSON.parse(localStorage.getItem("wahaj-demo")||"null")||seed;
-let cart={};
-const fmt=n=>n.toLocaleString("ar-EG");
-const save=()=>localStorage.setItem("wahaj-demo",JSON.stringify(S));
-function toast(m){let t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
-function login(){if(email.value.trim()=="demo@alwarithtech.com"&&pass.value=="wahaj1234"){loginEl=document.getElementById("login");loginEl.classList.add("hidden");app.classList.remove("hidden");renderAll()}else toast("بيانات الديمو: demo@alwarithtech.com / wahaj1234")}
-function view(v,btn){["home","pos","stock","customers","reports"].forEach(x=>document.getElementById("v-"+x).classList.toggle("hidden",x!=v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v))}
-function go(v){view(v)}
-function renderAll(){renderProds();renderStock();renderCusts();renderHome()}
-function renderHome(){
-let sales=S.invoices.reduce((a,i)=>a+i.total,0);
-document.getElementById("s-sales").textContent=fmt(sales);
-document.getElementById("s-prods").textContent=S.prods.length;
-document.getElementById("s-debt").textContent=fmt(S.custs.reduce((a,c)=>a+c.debt,0));
-document.getElementById("s-low").textContent=S.prods.filter(p=>p.qty<10).length;
-recent.innerHTML=S.invoices.slice(-5).reverse().map(i=>`<div class="row"><span>فاتورة #${i.no} — ${i.pay}</span><b>${fmt(i.total)} جنيه</b></div>`).join("");
-report.innerHTML=`<div class="row"><span>إجمالي المبيعات</span><b>${fmt(sales)} جنيه</b></div><div class="row"><span>عدد الفواتير</span><b>${S.invoices.length}</b></div><div class="row"><span>قيمة المخزون</span><b>${fmt(S.prods.reduce((a,p)=>a+p.price*p.qty,0))} جنيه</b></div><p class="small">دي نسخة عرض في المتصفح. التطبيق الكامل فيه ورديات وبنكك وباركود وطباعة حرارية ومزامنة سحابية.</p>`;
-}
-function renderProds(){let q=(search.value||"").trim();
-prods.innerHTML=S.prods.filter(p=>!q||p.name.includes(q)||p.code.includes(q)).map(p=>`
-<div class="card prod" onclick="addCart(${p.id})"><div style="height:80px;border-radius:12px;background:${COLORS[p.id%8]};display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#fff">${p.name[0]}</div><div><b>${p.name}</b></div>
-<div class="price">${fmt(p.price)} جنيه</div><div class="small">المتبقي: ${p.qty} — باركود ${p.code}</div></div>`).join("")||"<p>ما في منتج مطابق</p>"}
-function renderStock(){stockbody.innerHTML=S.prods.map(p=>`<tr><td>${p.name}</td><td>${p.code}</td><td>${fmt(p.price)}</td><td>${p.qty}${p.qty<10?" ⚠":""}</td></tr>`).join("")}
-function renderCusts(){custbody.innerHTML=S.custs.map((c,i)=>`<tr><td>${c.name}</td><td>${c.phone}</td><td>${fmt(c.debt)}</td><td>${c.debt?`<button class="ghost" onclick="payDebt(${i})">سداد</button>`:""}</td></tr>`).join("");
-cust.innerHTML=S.custs.map((c,i)=>`<option value="${i}">${c.name}</option>`).join("")}
-function payDebt(i){let a=+prompt("مبلغ السداد من "+S.custs[i].name+" (الدين "+fmt(S.custs[i].debt)+")");if(a>0){S.custs[i].debt=Math.max(0,S.custs[i].debt-a);save();renderAll();toast("تم تسجيل السداد")}}
-function addProd(){if(!npName())return;let n=document.getElementById("np-name").value.trim(),pr=+document.getElementById("np-price").value,q=+document.getElementById("np-qty").value||0;
-S.prods.push({id:Date.now(),name:n,price:pr,qty:q,code:"622"+String(Date.now()).slice(-7)});save();renderAll();toast("تمت إضافة "+n)}
-function npName(){let n=document.getElementById("np-name").value.trim(),pr=+document.getElementById("np-price").value;if(!n||!pr){toast("اكتب الاسم والسعر");return false}return true}
-function addCart(id){cart[id]=(cart[id]||0)+1;cartBar()}
-function chQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];cartBar();openCart(true)}
-function totals(){let t=0,c=0;for(let id in cart){let p=S.prods.find(x=>x.id==id);t+=p.price*cart[id];c+=cart[id]}return[t,c]}
-function cartBar(){let[t,c]=totals();document.getElementById("cart-total").textContent=fmt(t);document.getElementById("cart-count").textContent=c}
-function openCart(keep){let[t]=totals();
-cartitems.innerHTML=Object.keys(cart).map(id=>{let p=S.prods.find(x=>x.id==id);return`<div class="row"><span>${p.name} × ${cart[id]}</span><span class="qty"><button onclick="chQty(${id},1)">+</button> <button onclick="chQty(${id},-1)">−</button></span><b>${fmt(p.price*cart[id])}</b></div>`}).join("")||"<p>السلة فاضية، اضغط منتج أول</p>";
-document.getElementById("dlg-total").textContent=fmt(t)+" جنيه";if(!keep)cartdlg.showModal()}
-function checkout(){let[t,c]=totals();if(!c){toast("السلة فاضية");return}
-for(let id in cart){let p=S.prods.find(x=>x.id==id);p.qty=Math.max(0,p.qty-cart[id])}
-let no=100+S.invoices.length+1;S.invoices.push({no,total:t,pay:pay.value});
-if(pay.value.startsWith("دين"))S.custs[+cust.value].debt+=t;
-cart={};save();cartBar();renderAll();cartdlg.close();toast("تم البيع — فاتورة #"+no+" بمبلغ "+fmt(t)+" جنيه")}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/Alwarith/wahaj-demo/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="وهج — منظومة وهج المركزية لإدارة المبيعات والمخزون والحسابات">
+  <meta name="theme-color" content="#0A1F33">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="وهج">
+  <link rel="manifest" href="manifest.json">
+  <title>وهج — منظومة وهج المركزية</title>
+  <style>
+    body { margin:0; background:#0A1F33; color:#fff; font-family:sans-serif;
+           display:flex; align-items:center; justify-content:center; height:100vh; }
+    #loading { text-align:center; font-size:20px; }
+  </style>
+</head>
+<body>
+  <div id="loading">جارٍ تحميل وهج…</div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
