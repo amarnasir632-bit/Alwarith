@@ -77,6 +77,9 @@
         }
         /* Gradient Overlays */
         .hero-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #F5F7FA 100%);
+        }
+        .dark .hero-gradient {
             background: linear-gradient(135deg, #0B2D5B 0%, #061933 60%, #082247 100%);
         }
         .accent-gradient {
@@ -138,7 +141,9 @@
         .rounded-2xl,.rounded-xl{border-radius:20px}
         section .bg-white,section .glass-card{box-shadow:0 10px 30px rgba(11,45,91,.07)}
         .dark section .bg-white{box-shadow:0 10px 30px rgba(0,0,0,.35)}
-        .step-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:1.1rem;text-align:start;backdrop-filter:blur(8px)}
+        .step-card{background:#F5F7FA;border:1px solid rgba(11,45,91,.1);border-radius:20px;padding:1.1rem;text-align:start;backdrop-filter:blur(8px)}
+        .dark .step-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+        .dark .step-card:hover{background:rgba(255,255,255,.15)}
         .step-num{width:2.2rem;height:2.2rem;border-radius:999px;background:#0E7BFF;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem}
         .mobile-cta{display:none}
         @media(max-width:767px){
@@ -221,7 +226,7 @@
         </div>
     </header>
 
-    <section id="hero" class="relative hero-gradient text-white overflow-hidden py-20 lg:py-28 pixel-pattern">
+    <section id="hero" class="relative hero-gradient text-brand-navy overflow-hidden py-20 lg:py-28 pixel-pattern">
         <!-- Floating Digital Pixel Decorative Elements -->
         <div class="absolute top-12 left-10 w-16 h-16 bg-brand-electric/20 rounded-lg blur-xl animate-pulse"></div>
         <div class="absolute bottom-10 right-10 w-24 h-24 bg-brand-sky/20 rounded-lg blur-2xl"></div>
@@ -231,17 +236,17 @@
                 
                 <!-- Left Hero Text Content -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-brand-sky font-medium">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 dark:border-white/15 backdrop-blur-md text-xs sm:text-sm text-brand-electric dark:text-brand-sky font-medium">
                         <span class="w-2 h-2 rounded-full bg-brand-electric animate-ping"></span>
                         <span data-i18n="hero_badge">الشريك التقني للتحول الرقمي بالسودان</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                        <span class="block text-white" data-i18n="hero_title_1">تقنية تبني المستقبل ..</span>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-sky to-blue-400" data-i18n="hero_title_2">حلول برمجية ذكية لتنمية أعمالك</span>
+                        <span class="block text-brand-navy" data-i18n="hero_title_1">تقنية تبني المستقبل ..</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-electric to-brand-sky dark:from-brand-sky dark:to-blue-400" data-i18n="hero_title_2">حلول برمجية ذكية لتنمية أعمالك</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed" data-i18n="hero_desc">
+                    <p class="text-base sm:text-lg text-gray-600 max-w-2xl leading-relaxed" data-i18n="hero_desc">
                         نطور أنظمة وبرمجيات عالية الجودة مخصصة للمؤسسات والشركات. نساعدك على تبسيط العمليات المعقدة والتحول الرقمي بكفاءة عالية وبدعم فني مستمر.
                     </p>
 
@@ -250,35 +255,35 @@
                             <span>اطلب نظامك الآن</span>
                             <i data-lucide="arrow-left" class="w-5 h-5 rtl-icon"></i>
                         </a>
-                        <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-center backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                        <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-blue-50 border border-gray-200 text-brand-navy font-bold text-center backdrop-blur-md transition-all flex items-center justify-center gap-2">
                             <span data-i18n="hero_btn_secondary">استكشف أنظمتنا</span>
                             <i data-lucide="layers" class="w-5 h-5"></i>
                         </a>
                     </div>
 
                     <!-- Trust Metrics -->
-                    <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 text-center lg:text-start">
+                    <div class="pt-8 border-t border-gray-200 grid grid-cols-3 gap-4 text-center lg:text-start">
                         <div>
-                            <div class="text-2xl sm:text-3xl font-black text-brand-sky font-english">+100%</div>
-                            <div class="text-xs text-gray-300" data-i18n="metric_1">اعتمادية الأنظمة</div>
+                            <div class="text-2xl sm:text-3xl font-black text-brand-electric dark:text-brand-sky font-english">+100%</div>
+                            <div class="text-xs text-gray-600" data-i18n="metric_1">اعتمادية الأنظمة</div>
                         </div>
                         <div>
-                            <div class="text-2xl sm:text-3xl font-black text-brand-sky font-english">24/7</div>
-                            <div class="text-xs text-gray-300" data-i18n="metric_2">دعم فني مستمر</div>
+                            <div class="text-2xl sm:text-3xl font-black text-brand-electric dark:text-brand-sky font-english">24/7</div>
+                            <div class="text-xs text-gray-600" data-i18n="metric_2">دعم فني مستمر</div>
                         </div>
                         <div>
-                            <div class="text-2xl sm:text-3xl font-black text-brand-sky font-english">100%</div>
-                            <div class="text-xs text-gray-300" data-i18n="metric_3">كفاءات سودانية</div>
+                            <div class="text-2xl sm:text-3xl font-black text-brand-electric dark:text-brand-sky font-english">100%</div>
+                            <div class="text-xs text-gray-600" data-i18n="metric_3">كفاءات سودانية</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Hero Graphic Representation -->
                 <div class="lg:col-span-5 relative">
-                    <a href="https://mohamedalahadi.com" target="_blank" rel="noopener" class="block rounded-2xl overflow-hidden border border-white/20 shadow-2xl relative z-10">
+                    <a href="https://mohamedalahadi.com" target="_blank" rel="noopener" class="block rounded-2xl overflow-hidden border border-gray-200 shadow-2xl relative z-10">
                         <img src="dsacms-live.svg" alt="موقع الشيخ محمد أحمد الهادي — نظام DSACMS الحي" class="w-full h-auto block">
                     </a>
-                    <p class="mt-3 text-center text-sm text-gray-300">DSACMS يعمل فعلياً — اضغط الصورة لزيارة الموقع الحي</p>
+                    <p class="mt-3 text-center text-sm text-gray-600">DSACMS يعمل فعلياً — اضغط الصورة لزيارة الموقع الحي</p>
                     <div class="absolute -bottom-6 -left-6 bg-white text-brand-navy p-4 rounded-xl shadow-2xl border border-gray-100 flex items-center gap-3 z-20 hidden sm:flex">
                         <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric flex items-center justify-center">
                             <i data-lucide="shield-check" class="w-6 h-6"></i>
@@ -295,9 +300,9 @@
             <div class="mt-14">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-center mb-6">كيف تبدأ؟ ثلاث خطوات فقط</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <a href="#projects" class="step-card block hover:bg-white/15"><span class="step-num">1</span><span class="block font-extrabold text-lg">اختر نظامك</span><span class="block text-sm text-gray-300 mt-1">تصفح أنظمتنا التي تعمل فعلياً، أو فكر في نظام مخصص لعملك.</span></a>
-                    <a href="#order" class="step-card block hover:bg-white/15"><span class="step-num">2</span><span class="block font-extrabold text-lg">املأ طلباً قصيراً</span><span class="block text-sm text-gray-300 mt-1">اسمك ووسيلة التواصل والنظام المطلوب، في أقل من دقيقة.</span></a>
-                    <a href="#order" class="step-card block hover:bg-white/15"><span class="step-num">3</span><span class="block font-extrabold text-lg">نتواصل معك عبر واتساب</span><span class="block text-sm text-gray-300 mt-1">يصلك تأكيد ونناقش التفاصيل والتكلفة قبل أي التزام.</span></a>
+                    <a href="#projects" class="step-card block hover:bg-blue-50"><span class="step-num">1</span><span class="block font-extrabold text-lg">اختر نظامك</span><span class="block text-sm text-gray-600 mt-1">تصفح أنظمتنا التي تعمل فعلياً، أو فكر في نظام مخصص لعملك.</span></a>
+                    <a href="#order" class="step-card block hover:bg-blue-50"><span class="step-num">2</span><span class="block font-extrabold text-lg">املأ طلباً قصيراً</span><span class="block text-sm text-gray-600 mt-1">اسمك ووسيلة التواصل والنظام المطلوب، في أقل من دقيقة.</span></a>
+                    <a href="#order" class="step-card block hover:bg-blue-50"><span class="step-num">3</span><span class="block font-extrabold text-lg">نتواصل معك عبر واتساب</span><span class="block text-sm text-gray-600 mt-1">يصلك تأكيد ونناقش التفاصيل والتكلفة قبل أي التزام.</span></a>
                 </div>
             </div>
 </div>
