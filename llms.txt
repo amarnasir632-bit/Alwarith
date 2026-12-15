@@ -3,11 +3,11 @@
 > شركة سودانية للحلول البرمجية والتحول الرقمي. تبني أنظمة ERP ونقاط بيع (POS) وموارد بشرية وتطبيقات ويب وهاتف، مع دعم فني بنظام التذاكر.
 
 ## الأنظمة
-- DSACMS: نظام إدارة محتوى دعوي يعمل فعلياً على mohamedalahadi.com، ونسخته مفتوحة المصدر بترخيص MIT. تفاصيل المبرمجين: https://amarnasir632-bit.github.io/Alwarith/dsacms-developers.html
+- DSACMS: نظام إدارة محتوى دعوي يعمل فعلياً على mohamedalahadi.com، ونسخته مفتوحة المصدر بترخيص MIT. تفاصيل المبرمجين: https://alwarithtech.com/dsacms-developers.html
 - الإسناد الأكاديمي: منصة تعليمية عربية للمنهج السوداني (قيد الاكتمال).
 - شريطك Shareetak: نظام نقاط بيع للصيدليات مع بحث المواطن عن توفر الدواء (قيد التطوير).
 
 ## التواصل
 - البريد: info@alwarithtech.com
 - واتساب: +256794199496
-- الموقع: https://amarnasir632-bit.github.io/Alwarith/
+- الموقع: https://alwarithtech.com/

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amarnasir632-bit.github.io/Alwarith/sitemap.xml
+Sitemap: https://alwarithtech.com/sitemap.xml
