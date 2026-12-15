@@ -120,6 +120,36 @@
             html, body { overflow-x: hidden; }
             img, svg { max-width: 100%; }
         }
+
+        /* ===== Redesign 2026-12-15: clear path, same brand colours/fonts ===== */
+        html{scroll-behavior:smooth}
+        section[id]{scroll-margin-top:96px}
+        body{line-height:1.8}
+        section{padding-top:4.5rem!important;padding-bottom:4.5rem!important}
+        #hero{padding-top:3.5rem!important;padding-bottom:4rem!important}
+        h1{line-height:1.35!important}
+        h2{line-height:1.4!important}
+        header nav a{padding:.5rem .9rem;border-radius:999px}
+        header nav a:hover{background:rgba(14,123,255,.08)}
+        a,button{transition:all .2s ease}
+        a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(59,163,255,.55);outline-offset:2px}
+        input,select,textarea{min-height:52px;font-size:1rem!important;border-radius:14px!important}
+        form button[type=submit],form button{padding-top:.9rem;padding-bottom:.9rem;border-radius:14px}
+        .rounded-2xl,.rounded-xl{border-radius:20px}
+        section .bg-white,section .glass-card{box-shadow:0 10px 30px rgba(11,45,91,.07)}
+        .dark section .bg-white{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+        .step-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:1.1rem;text-align:start;backdrop-filter:blur(8px)}
+        .step-num{width:2.2rem;height:2.2rem;border-radius:999px;background:#0E7BFF;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem}
+        .mobile-cta{display:none}
+        @media(max-width:767px){
+          body{padding-bottom:76px}
+          .mobile-cta{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:.5rem;position:fixed;inset-inline:0;bottom:0;z-index:60;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(11,45,91,.12)}
+          .dark .mobile-cta{background:rgba(6,25,51,.96);border-top-color:rgba(59,163,255,.25)}
+          .mobile-cta a{text-align:center;padding:.75rem .25rem;border-radius:14px;font-weight:800;font-size:.9rem;background:rgba(14,123,255,.1);color:#0B2D5B}
+          .dark .mobile-cta a{color:#E5EEF9}
+          .mobile-cta a.primary{background:#0E7BFF;color:#fff}
+          section{padding-top:3rem!important;padding-bottom:3rem!important}
+        }
     </style>
 </head>
 <body class="bg-brand-soft text-brand-navy antialiased transition-colors duration-300">
@@ -145,12 +175,12 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-                    <a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_about">من نحن</a>
+                    <a href="#projects" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_projects">أنظمتنا</a>
                     <a href="#services" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_services">الخدمات والحلول</a>
                     <a href="#products" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_products">الأنظمة والمنتجات</a>
-                    <a href="#projects" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_projects">أنظمتنا</a>
-                    <a href="#support" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_support">الدعم الفني</a>
                     <a href="#order" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors">اطلب نظام</a>
+                    <a href="#support" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_support">الدعم الفني</a>
+                    <a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_about">من نحن</a>
                 </nav>
 
                 <!-- Actions Header Side -->
@@ -168,8 +198,7 @@
                     </button>
 
                     <!-- CTA Button -->
-                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-brand-electric text-white text-sm font-semibold hover:bg-blue-600 shadow-md shadow-blue-500/20 transition-all hover:-translate-y-0.5" data-i18n="nav_cta">
-                        تواصل معنا
+                    <a href="#order" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-brand-electric text-white text-sm font-semibold hover:bg-blue-600 shadow-md shadow-blue-500/20 transition-all hover:-translate-y-0.5" >اطلب نظام
                     </a>
 
                     <!-- Mobile Menu Button -->
@@ -182,13 +211,13 @@
 
         <!-- Mobile Drawer Navigation -->
         <div id="mobileMenu" class="hidden md:hidden border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-brand-darkBg px-4 pt-2 pb-6 space-y-3">
-            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_about">من نحن</a>
+            <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_projects">أنظمتنا</a>
             <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_services">الخدمات والحلول</a>
             <a href="#products" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_products">الأنظمة والمنتجات</a>
-            <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_projects">أنظمتنا</a>
-            <a href="#support" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_support">الدعم الفني</a>
             <a href="#order" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">اطلب نظام</a>
-            <a href="#contact" class="block w-full text-center px-4 py-2.5 rounded-lg bg-brand-electric text-white font-semibold" data-i18n="nav_cta">تواصل معنا</a>
+            <a href="#support" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_support">الدعم الفني</a>
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_about">من نحن</a>
+            <a href="#order" class="block w-full text-center px-4 py-2.5 rounded-lg bg-brand-electric text-white font-semibold">اطلب نظام</a>
         </div>
     </header>
 
@@ -217,11 +246,11 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
-                        <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-center shadow-lg shadow-blue-500/30 transition-all hover:scale-105 flex items-center justify-center gap-2">
-                            <span data-i18n="hero_btn_primary">ابدأ مشروعك الرقمي</span>
+                        <a href="#order" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-center shadow-lg shadow-blue-500/30 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                            <span>اطلب نظامك الآن</span>
                             <i data-lucide="arrow-left" class="w-5 h-5 rtl-icon"></i>
                         </a>
-                        <a href="#products" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-center backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                        <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-center backdrop-blur-md transition-all flex items-center justify-center gap-2">
                             <span data-i18n="hero_btn_secondary">استكشف أنظمتنا</span>
                             <i data-lucide="layers" class="w-5 h-5"></i>
                         </a>
@@ -249,6 +278,7 @@
                     <a href="https://mohamedalahadi.com" target="_blank" rel="noopener" class="block rounded-2xl overflow-hidden border border-white/20 shadow-2xl relative z-10">
                         <img src="dsacms-live.svg" alt="موقع الشيخ محمد أحمد الهادي — نظام DSACMS الحي" class="w-full h-auto block">
                     </a>
+                    <p class="mt-3 text-center text-sm text-gray-300">DSACMS يعمل فعلياً — اضغط الصورة لزيارة الموقع الحي</p>
                     <div class="absolute -bottom-6 -left-6 bg-white text-brand-navy p-4 rounded-xl shadow-2xl border border-gray-100 flex items-center gap-3 z-20 hidden sm:flex">
                         <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric flex items-center justify-center">
                             <i data-lucide="shield-check" class="w-6 h-6"></i>
@@ -261,107 +291,52 @@
                 </div>
             </div>
         </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mt-14">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-center mb-6">كيف تبدأ؟ ثلاث خطوات فقط</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a href="#projects" class="step-card block hover:bg-white/15"><span class="step-num">1</span><span class="block font-extrabold text-lg">اختر نظامك</span><span class="block text-sm text-gray-300 mt-1">تصفح أنظمتنا التي تعمل فعلياً، أو فكر في نظام مخصص لعملك.</span></a>
+                    <a href="#order" class="step-card block hover:bg-white/15"><span class="step-num">2</span><span class="block font-extrabold text-lg">املأ طلباً قصيراً</span><span class="block text-sm text-gray-300 mt-1">اسمك ووسيلة التواصل والنظام المطلوب، في أقل من دقيقة.</span></a>
+                    <a href="#order" class="step-card block hover:bg-white/15"><span class="step-num">3</span><span class="block font-extrabold text-lg">نتواصل معك عبر واتساب</span><span class="block text-sm text-gray-300 mt-1">يصلك تأكيد ونناقش التفاصيل والتكلفة قبل أي التزام.</span></a>
+                </div>
+            </div>
+</div>
     </section>
 
-    <section id="about" class="py-20 bg-white relative">
+    <section id="projects" class="py-20 bg-brand-soft border-t border-gray-200/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-electric font-bold text-sm tracking-widest uppercase" data-i18n="about_subtitle">التعريف بالعلامة التجارية</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2" data-i18n="about_title">الوارث للحلول البرمجية</h2>
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-electric font-bold text-sm uppercase tracking-wider">أنظمتنا</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">أنظمة بنيناها وتعمل فعلياً</h2>
                 <div class="w-16 h-1 bg-brand-electric mx-auto mt-4 rounded-full"></div>
-                <p class="text-gray-600 mt-4 leading-relaxed" data-i18n="about_p">
-                    شريك تقني محلي يقدم حلولاً برمجية عملية ومرنة تراعي احتياجات السوق السوداني، وتجمع بين الجودة، سهولة الاستخدام، والدعم المستمر لتنظيم الأعمال ونموها.
-                </p>
             </div>
-
-            <!-- Vision and Mission Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                <!-- Vision Card -->
-                <div class="p-8 rounded-2xl bg-brand-soft border border-gray-200/80 hover:border-brand-sky/50 transition-all hover:shadow-xl relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 w-2 h-full bg-brand-electric"></div>
-                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-electric flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="eye" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-brand-navy mb-3" data-i18n="vision_title">الرؤية | Vision</h3>
-                    <p class="text-gray-600 leading-relaxed" data-i18n="vision_desc">
-                        أن نكون الشريك التقني الأول والرواد في تمكين التحول الرقمي وبناء الأنظمة البرمجية الذكية في السودان والمحيط الإقليمي، من خلال تقديم حلول متطورة ترتقي بمستوى الأعمال وتصنع مستقبلاً رقمياً مستداماً.
-                    </p>
+            <div class="bg-brand-navy text-white p-8 sm:p-10 rounded-3xl shadow-lg mb-6 flex flex-col lg:flex-row lg:items-center gap-8">
+                <div class="flex-1">
+                    <span class="inline-block bg-brand-electric text-white text-xs font-bold px-3 py-1 rounded-full mb-4">النظام الرئيسي — منشور ويعمل فعلياً</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold mb-3">DSACMS — نظام إدارة المحتوى الدعوي</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed">أحد أنظمتنا التي تعمل فعلياً ويعتمد عليها المستخدمون يومياً: يشغّل موقع الشيخ محمد أحمد الهادي mohamedalahadi.com بمحتواه الكامل من محاضرات ومواد وأسئلة. لوحة إدارة عربية سهلة مصممة للهاتف أولاً، أدوار وصلاحيات دقيقة لكل مستخدم، نظام دعوات آمن للحسابات الجديدة، وبحث وتصنيفات للمحتوى. جرّب النظام الحي بنفسك من الزر، أو حمّل النسخة مفتوحة المصدر.</p>
                 </div>
-
-                <!-- Mission Card -->
-                <div class="p-8 rounded-2xl bg-brand-soft border border-gray-200/80 hover:border-brand-sky/50 transition-all hover:shadow-xl relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 w-2 h-full bg-brand-sky"></div>
-                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-electric flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="target" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-brand-navy mb-3" data-i18n="mission_title">الرسالة | Mission</h3>
-                    <p class="text-gray-600 leading-relaxed" data-i18n="mission_desc">
-                        تقديم أنظمة وبرمجيات عالية الجودة، مخصصة ومبتكرة، تلبي تطلعات المؤسسات والشركات. نسعى لتبسيط العمليات المعقدة بأسعار تنافسية ودعم فني مستمر بالاعتماد على الكفاءات السودانية وأحدث التقنيات.
-                    </p>
+                <div class="flex flex-col gap-3 lg:w-56 shrink-0">
+                    <a href="https://mohamedalahadi.com" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-sm text-center transition">جرّب الديمو الحي</a>
+                    <a href="dsacms-developers.html" class="w-full py-3 rounded-xl border border-white/40 text-white font-bold text-sm text-center transition">هل أنت مبرمج؟</a>
                 </div>
             </div>
-
-            <!-- Core Values Grid -->
-            <div>
-                <h3 class="text-xl font-bold text-brand-navy text-center mb-8" data-i18n="values_title">القيم الأساسية | Core Values</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                    
-                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_1_t">الابتكار</h4>
-                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_1_d">حلول معالجة واقعية</p>
-                    </div>
-
-                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="award" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_2_t">الجودة</h4>
-                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_2_d">اعتمادية وأداء عالٍ</p>
-                    </div>
-
-                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="users" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_3_t">الشراكة</h4>
-                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_3_d">علاقات طويلة الأمد</p>
-                    </div>
-
-                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="zap" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_4_t">التمكين</h4>
-                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_4_d">تحسين الكفاءة التقنية</p>
-                    </div>
-
-                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="sliders" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_5_t">المرونة</h4>
-                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_5_d">مراعاة الظروف التشغيلية</p>
-                    </div>
-
-                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_6_t">الاستمرارية</h4>
-                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_6_d">تحديث ودعم دائم</p>
-                    </div>
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex flex-col">
+                    <i data-lucide="graduation-cap" class="w-8 h-8 text-brand-electric mb-4"></i>
+                    <h3 class="font-bold text-brand-navy mb-2">الإسناد الأكاديمي</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed flex-1">منصة تعليمية عربية للمنهج السوداني: دروس، بنك أسئلة واختبارات، مكتبة، وحصص مباشرة ومسجلة.</p>
+                    <button disabled class="mt-5 w-full py-2.5 rounded-xl bg-gray-200 text-gray-500 font-bold text-sm cursor-not-allowed">قريباً بعد الاكتمال</button>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex flex-col">
+                    <i data-lucide="pill" class="w-8 h-8 text-brand-electric mb-4"></i>
+                    <h3 class="font-bold text-brand-navy mb-2">شريطك | Shareetak</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed flex-1">نظام نقاط بيع للصيدليات مع بحث المواطن عن توفر الدواء. قيد التطوير كمشروع تخرج.</p>
+                    <a href="https://github.com/amarnasir632-bit/pharmacy-project" target="_blank" rel="noopener" class="mt-5 w-full py-2.5 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-sm text-center transition">حمّل النظام</a>
                 </div>
             </div>
-
         </div>
     </section>
-
     <section id="services" class="py-20 bg-brand-soft border-t border-b border-gray-200/60 pixel-grid-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -479,7 +454,6 @@
 
         </div>
     </section>
-
     <section id="products" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -591,44 +565,6 @@
 
         </div>
     </section>
-
-
-    <section id="projects" class="py-20 bg-brand-soft border-t border-gray-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-brand-electric font-bold text-sm uppercase tracking-wider">أنظمتنا</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">أنظمة بنيناها وتعمل فعلياً</h2>
-                <div class="w-16 h-1 bg-brand-electric mx-auto mt-4 rounded-full"></div>
-            </div>
-            <div class="bg-brand-navy text-white p-8 sm:p-10 rounded-3xl shadow-lg mb-6 flex flex-col lg:flex-row lg:items-center gap-8">
-                <div class="flex-1">
-                    <span class="inline-block bg-brand-electric text-white text-xs font-bold px-3 py-1 rounded-full mb-4">النظام الرئيسي — منشور ويعمل فعلياً</span>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold mb-3">DSACMS — نظام إدارة المحتوى الدعوي</h3>
-                    <p class="text-sm text-gray-200 leading-relaxed">أحد أنظمتنا التي تعمل فعلياً ويعتمد عليها المستخدمون يومياً: يشغّل موقع الشيخ محمد أحمد الهادي mohamedalahadi.com بمحتواه الكامل من محاضرات ومواد وأسئلة. لوحة إدارة عربية سهلة مصممة للهاتف أولاً، أدوار وصلاحيات دقيقة لكل مستخدم، نظام دعوات آمن للحسابات الجديدة، وبحث وتصنيفات للمحتوى. جرّب النظام الحي بنفسك من الزر، أو حمّل النسخة مفتوحة المصدر.</p>
-                </div>
-                <div class="flex flex-col gap-3 lg:w-56 shrink-0">
-                    <a href="https://mohamedalahadi.com" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-sm text-center transition">جرّب الديمو الحي</a>
-                    <a href="dsacms-developers.html" class="w-full py-3 rounded-xl border border-white/40 text-white font-bold text-sm text-center transition">هل أنت مبرمج؟</a>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex flex-col">
-                    <i data-lucide="graduation-cap" class="w-8 h-8 text-brand-electric mb-4"></i>
-                    <h3 class="font-bold text-brand-navy mb-2">الإسناد الأكاديمي</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed flex-1">منصة تعليمية عربية للمنهج السوداني: دروس، بنك أسئلة واختبارات، مكتبة، وحصص مباشرة ومسجلة.</p>
-                    <button disabled class="mt-5 w-full py-2.5 rounded-xl bg-gray-200 text-gray-500 font-bold text-sm cursor-not-allowed">قريباً بعد الاكتمال</button>
-                </div>
-                <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex flex-col">
-                    <i data-lucide="pill" class="w-8 h-8 text-brand-electric mb-4"></i>
-                    <h3 class="font-bold text-brand-navy mb-2">شريطك | Shareetak</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed flex-1">نظام نقاط بيع للصيدليات مع بحث المواطن عن توفر الدواء. قيد التطوير كمشروع تخرج.</p>
-                    <a href="https://github.com/amarnasir632-bit/pharmacy-project" target="_blank" rel="noopener" class="mt-5 w-full py-2.5 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-sm text-center transition">حمّل النظام</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
     <section id="order" class="py-20 bg-brand-soft border-t border-gray-200/60">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -678,7 +614,6 @@
             </div>
         </div>
     </section>
-
     <section id="support" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -776,7 +711,104 @@
 
         </div>
     </section>
+    <section id="about" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-electric font-bold text-sm tracking-widest uppercase" data-i18n="about_subtitle">التعريف بالعلامة التجارية</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2" data-i18n="about_title">الوارث للحلول البرمجية</h2>
+                <div class="w-16 h-1 bg-brand-electric mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-600 mt-4 leading-relaxed" data-i18n="about_p">
+                    شريك تقني محلي يقدم حلولاً برمجية عملية ومرنة تراعي احتياجات السوق السوداني، وتجمع بين الجودة، سهولة الاستخدام، والدعم المستمر لتنظيم الأعمال ونموها.
+                </p>
+            </div>
 
+            <!-- Vision and Mission Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Vision Card -->
+                <div class="p-8 rounded-2xl bg-brand-soft border border-gray-200/80 hover:border-brand-sky/50 transition-all hover:shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-brand-electric"></div>
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-electric flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="eye" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-navy mb-3" data-i18n="vision_title">الرؤية | Vision</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="vision_desc">
+                        أن نكون الشريك التقني الأول والرواد في تمكين التحول الرقمي وبناء الأنظمة البرمجية الذكية في السودان والمحيط الإقليمي، من خلال تقديم حلول متطورة ترتقي بمستوى الأعمال وتصنع مستقبلاً رقمياً مستداماً.
+                    </p>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="p-8 rounded-2xl bg-brand-soft border border-gray-200/80 hover:border-brand-sky/50 transition-all hover:shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-brand-sky"></div>
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-electric flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="target" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-navy mb-3" data-i18n="mission_title">الرسالة | Mission</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="mission_desc">
+                        تقديم أنظمة وبرمجيات عالية الجودة، مخصصة ومبتكرة، تلبي تطلعات المؤسسات والشركات. نسعى لتبسيط العمليات المعقدة بأسعار تنافسية ودعم فني مستمر بالاعتماد على الكفاءات السودانية وأحدث التقنيات.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Core Values Grid -->
+            <div>
+                <h3 class="text-xl font-bold text-brand-navy text-center mb-8" data-i18n="values_title">القيم الأساسية | Core Values</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    
+                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_1_t">الابتكار</h4>
+                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_1_d">حلول معالجة واقعية</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_2_t">الجودة</h4>
+                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_2_d">اعتمادية وأداء عالٍ</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_3_t">الشراكة</h4>
+                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_3_d">علاقات طويلة الأمد</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_4_t">التمكين</h4>
+                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_4_d">تحسين الكفاءة التقنية</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
+                            <i data-lucide="sliders" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_5_t">المرونة</h4>
+                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_5_d">مراعاة الظروف التشغيلية</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-electric mx-auto flex items-center justify-center mb-3">
+                            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-navy text-sm" data-i18n="val_6_t">الاستمرارية</h4>
+                        <p class="text-xs text-gray-500 mt-1" data-i18n="val_6_d">تحديث ودعم دائم</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
     <section id="contact" class="py-20 bg-brand-soft border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -862,6 +894,12 @@
 
         </div>
     </section>
+
+    <nav class="mobile-cta" aria-label="إجراءات سريعة">
+        <a href="#order" class="primary">اطلب نظام</a>
+        <a href="#projects">أنظمتنا</a>
+        <a href="https://wa.me/256794199496" target="_blank" rel="noopener">واتساب</a>
+    </nav>
 
     <footer class="bg-brand-navy text-white border-t border-white/10 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1007,7 +1045,7 @@
         };
 
 // Full-page translation: every Arabic text node + placeholder, keyed by its Arabic text
-        const textEn = {"الوارث للحلول البرمجية": "AL WARITH Software Solutions", "من نحن": "About Us", "الخدمات والحلول": "Services & Solutions", "الأنظمة والمنتجات": "Products & Systems", "أنظمتنا": "Our Systems", "الدعم الفني": "Support", "تواصل معنا": "Contact Us", "اطلب نظام": "Order a System", "الشريك التقني للتحول الرقمي بالسودان": "Tech Partner for Digital Transformation in Sudan", "تقنية تبني المستقبل ..": "Technology That Builds the Future ..", "حلول برمجية ذكية لتنمية أعمالك": "Smart Software Solutions for Business Growth", "نطور أنظمة وبرمجيات عالية الجودة مخصصة للمؤسسات والشركات. نساعدك على تبسيط العمليات المعقدة والتحول الرقمي بكفاءة عالية وبدعم فني مستمر.": "We build high-quality, customized software systems for organizations and companies, simplifying complex operations and digital transformation with continuous technical support.", "ابدأ مشروعك الرقمي": "Start Your Digital Project", "استكشف أنظمتنا": "Explore Our Systems", "اعتمادية الأنظمة": "System Reliability", "دعم فني مستمر": "Continuous Support", "كفاءات سودانية": "Sudanese Talent", "نظام إدارة المخزون المالي": "Financial Inventory System", "متصل": "Connected", "نظام محمي ومتوافق": "Secure & Compliant System", "معايير أمان عالية الجودة": "High-Quality Security Standards", "التعريف بالعلامة التجارية": "BRAND INTRODUCTION", "شريك تقني محلي يقدم حلولاً برمجية عملية ومرنة تراعي احتياجات السوق السوداني، وتجمع بين الجودة، سهولة الاستخدام، والدعم المستمر لتنظيم الأعمال ونموها.": "A local technology partner delivering practical, flexible software solutions tailored to the Sudanese market, combining quality, ease of use, and continuous support.", "الرؤية | Vision": "Vision", "أن نكون الشريك التقني الأول والرواد في تمكين التحول الرقمي وبناء الأنظمة البرمجية الذكية في السودان والمحيط الإقليمي، من خلال تقديم حلول متطورة ترتقي بمستوى الأعمال وتصنع مستقبلاً رقمياً مستداماً.": "To be the leading technology partner in enabling digital transformation and building intelligent software systems in Sudan and the wider region.", "الرسالة | Mission": "Mission", "تقديم أنظمة وبرمجيات عالية الجودة، مخصصة ومبتكرة، تلبي تطلعات المؤسسات والشركات. نسعى لتبسيط العمليات المعقدة بأسعار تنافسية ودعم فني مستمر بالاعتماد على الكفاءات السودانية وأحدث التقنيات.": "Delivering high-quality, customized, innovative software for organizations and companies, simplifying complex operations at competitive prices with continuous support.", "القيم الأساسية | Core Values": "Core Values", "الابتكار": "Innovation", "حلول معالجة واقعية": "Practical Solutions", "الجودة": "Quality", "اعتمادية وأداء عالٍ": "Reliability & High Performance", "الشراكة": "Partnership", "علاقات طويلة الأمد": "Long-Term Relationships", "التمكين": "Empowerment", "تحسين الكفاءة التقنية": "Improving Technical Efficiency", "المرونة": "Flexibility", "مراعاة الظروف التشغيلية": "Adapting to Operating Conditions", "الاستمرارية": "Continuity", "تحديث ودعم دائم": "Ongoing Updates & Support", "خدماتنا البرمجية": "Our Software Services", "حلول متكاملة تناسب طموح مؤسستك": "Integrated Solutions for Your Organization", "تطوير الأنظمة الإدارية و ERP": "Management Systems & ERP Development", "أنظمة متخصصة لإدارة الموارد، المالية، والمخازن والموارد البشرية مصممة لتبسيط الدورة التشغيلية للمؤسسات.": "Specialized systems for resources, finance, inventory, and HR, designed to simplify operations.", "إدارة المخزون والمشتريات": "Inventory & Purchasing", "المحاسبة والتقارير المالية": "Accounting & Financial Reports", "تطبيقات الهواتف والويب": "Mobile & Web Applications", "بناء تطبيقات ذكية وسلسة تعمل على أجهزة Android و iOS والمقترنة بمتصفحات الويب بأعلى أداء.": "Smart, smooth apps for Android, iOS, and the web with top performance.", "واجهات مستخدم RTL احترافية": "Professional RTL Interfaces", "تجربة استخدام سريعة وموثوقة": "Fast, Reliable User Experience", "الربط والتكامل البرمجي API": "API Integration", "ربط الأنظمة المتباينة وبوابات الدفع الإلكترونية المحلية والإقليمية بسلاسة لضمان تدفق البيانات.": "Seamlessly connecting systems and local/regional payment gateways.", "تكامل بوابات الدفع": "Payment Gateway Integration", "حماية وتشفير البيانات": "Data Protection & Encryption", "التحول الرقمي والأتمتة": "Digital Transformation & Automation", "تحويل المعاملات الورقية والإجراءات اليدوية إلى سير عمل برمجي مؤتمت بالكامل يختصر الوقت.": "Turning paper transactions and manual procedures into fully automated workflows.", "تقليل الأخطاء البشرية": "Reducing Human Error", "تسريع إنجاز المعاملات": "Faster Transaction Processing", "الدعم الفني والصيانة المستمرة": "Technical Support & Maintenance", "التزام تام بتقديم خدمات صيانة دورية، تحديثات أمنية، ودعم مباشر لضمان استمرارية عمل أنظمتك دون انقطاع.": "Regular maintenance, security updates, and direct support to keep your systems running.", "اتفاقيات مستوى الخدمة SLA": "SLA Agreements", "نسَخ احتياطية وتحديثات دورية": "Backups & Regular Updates", "برمجيات خاصة بحسب الطلب": "Custom Software on Demand", "تطوير حلول برمجية مخصصة بالكامل تبدأ من تحليل متطلبات عملك حتى التسليم النهائي والتدريب.": "Fully customized software from requirements analysis to delivery and training.", "تحليل متطلبات دقيق": "Precise Requirements Analysis", "مرونة قابلة للتوسع": "Scalable Flexibility", "المنتجات الجاهزة": "Ready Products", "أنظمة برمجية ذكية وجاهزة للاستخدام": "Smart, Ready-to-Use Software Systems", "نظام ERP الشامل": "Complete ERP System", "نظام نقاط البيع (POS)": "Point of Sale (POS)", "نظام الموارد البشرية (HR)": "Human Resources (HR)", "نظام إدارة المؤسسات والشركات المالي والمخزني": "Enterprise Financial & Inventory Management System", "منظومة متكاملة تربط المبيعات، الحسابات، المخازن، والمشتريات في لوحة قيادة واحدة، تدعم العملات المتعددة والتقارير المالية الدقيقة المصممة خصيصاً لبيئة الأعمال السودانية.": "An integrated system linking sales, accounts, inventory, and purchasing in one dashboard, with multi-currency support and precise financial reports for Sudanese businesses.", "القيود المحاسبية الآلية": "Automated Accounting Entries", "التنبيه بحدود المخزون": "Stock Level Alerts", "إدارة الموردين والعملاء": "Supplier & Customer Management", "تصدير تقارير Excel/PDF": "Excel/PDF Report Export", "طلب عرض توضيحي (Demo)": "Request a Demo", "ملخص الحركة المالية الشهرية": "Monthly Financial Summary", "يناير": "Jan", "فبراير": "Feb", "مارس": "Mar", "أبريل": "Apr", "مايو": "May", "يونيو": "Jun", "نظام نقاط البيع وإدارة المبيعات": "Point of Sale & Sales Management", "حل سريع ومرن للمحلات التجارية، السوبرماركت، والمطاعم، يعمل بكفاءة مع أو بدون اتصال دائم بالإنترنت مع دعم طابعات الفواتير الباربود.": "A fast, flexible solution for shops, supermarkets, and restaurants, working online or offline with receipt printer support.", "طباعة الفواتير السريعة": "Fast Receipt Printing", "دعم الأجهزة الكفية": "Handheld Device Support", "طلب تجربة النظام": "Request a Trial", "واجهة كاشير سريعة تدعم قارئ الباركود واللمس": "Fast cashier interface with barcode and touch support", "نظام إدارة الموارد البشرية والمرتبات": "HR & Payroll Management System", "إدارة الحضور والانصراف، حساب الأجور، الحوافز والخصومات، والإجازات وفقاً لقوانين العمل المحلية.": "Attendance, payroll, incentives, deductions, and leave per local labor laws.", "استفسر عن النظام": "Ask About This System", "سجلات الموظفين وكشوفات المرتبات الآلية": "Employee records and automated payroll", "أنظمة بنيناها وتعمل فعلياً": "Systems We Built and Run", "النظام الرئيسي — منشور ويعمل فعلياً": "Flagship System — Live and Running", "DSACMS — نظام إدارة المحتوى الدعوي": "DSACMS — Dawah Content Management System", "أحد أنظمتنا التي تعمل فعلياً ويعتمد عليها المستخدمون يومياً: يشغّل موقع الشيخ محمد أحمد الهادي mohamedalahadi.com بمحتواه الكامل من محاضرات ومواد وأسئلة. لوحة إدارة عربية سهلة مصممة للهاتف أولاً، أدوار وصلاحيات دقيقة لكل مستخدم، نظام دعوات آمن للحسابات الجديدة، وبحث وتصنيفات للمحتوى. جرّب النظام الحي بنفسك من الزر، أو حمّل النسخة مفتوحة المصدر.": "One of our systems running in production and relied on daily by its users: it powers Sheikh Mohamed Ahmed Al-Hadi's website mohamedalahadi.com with its full lectures, materials, and questions. Phone-first Arabic admin panel, precise roles and permissions, secure account invitations, and content search and categories. Try the live system or download the open-source version.", "جرّب الديمو الحي": "Try the Live Demo", "حمّل النظام": "Download the System", "هل أنت مبرمج؟": "Are You a Developer?", "الإسناد الأكاديمي": "Al-Isnad Academy", "منصة تعليمية عربية للمنهج السوداني: دروس، بنك أسئلة واختبارات، مكتبة، وحصص مباشرة ومسجلة.": "An Arabic learning platform for the Sudanese curriculum: lessons, question bank and exams, library, and live/recorded classes.", "قريباً بعد الاكتمال": "Coming Soon", "شريطك | Shareetak": "Shareetak", "نظام نقاط بيع للصيدليات مع بحث المواطن عن توفر الدواء. قيد التطوير كمشروع تخرج.": "A pharmacy POS with citizen medicine-availability search. In development as a graduation project.", "طلب نظام": "Order a System", "اطلب نظامك الآن": "Order Your System Now", "اختر نظاماً من أنظمتنا، أو اطلب نظاماً مخصصاً باسم ووصف من عندك، وسيصلنا طلبك عبر واتساب.": "Choose one of our systems, or request a custom system with your own name and description, and your order reaches us on WhatsApp.", "النظام المطلوب": "Requested System", "نظام مخصص": "Custom System", "اسم النظام المخصص": "Custom System Name", "وصف النظام المخصص": "Custom System Description", "إرسال الطلب عبر واتساب": "Send Order via WhatsApp", "خدمة العملاء": "Customer Service", "مركز الدعم الفني والصيانة": "Technical Support & Maintenance Center", "فتح تذكرة دعم فني جديدة": "Open a New Support Ticket", "الاسم / اسم المؤسسة": "Name / Organization", "النظام أو الخدمة": "System or Service", "شريطك Shareetak": "Shareetak", "استفسار عام": "General Inquiry", "وسيلة التواصل (هاتف / بريد)": "Contact (Phone / Email)", "الأولوية": "Priority", "عادية": "Normal", "عالية": "High", "طارئة": "Urgent", "وصف المشكلة أو الطلب": "Problem or Request Description", "إرسال التذكرة عبر واتساب": "Send Ticket via WhatsApp", "إرسال عبر البريد": "Send via Email", "التزامنا بالدعم المستمر": "Our Commitment to Continuous Support", "نضمن لشركائنا استجابة سريعة واستقرار تام للأنظمة وفق اتفاقيات مستوى الخدمة SLA المعتمدة مع مراعاة ظروف العمل.": "Fast response and full system stability under approved SLA agreements.", "زمن الاستجابة": "Response Time", "أقل من 60 دقيقة للذكرات الطارئة": "Under 60 minutes for urgent tickets", "تحديثات أمنية": "Security Updates", "صيانة دورية لحماية البيانات": "Regular maintenance to protect data", "الوارث للحلول البرمجية - شريكك المستمر": "AL WARITH Software Solutions - Your Continuous Partner", "يسعدنا مناقشة مشروعك القادم": "Let's Discuss Your Next Project", "فريقنا جاهز للإجابة على جميع استفساراتك وتقديم الاستشارات التقنية المخصصة لمؤسستك.": "Our team is ready to answer your questions and provide tailored technical consulting.", "الموقع الرئيسي": "Main Location", "الخرطوم - السودان": "Khartoum - Sudan", "البريد الإلكتروني الرسمي": "Official Email", "واتساب": "WhatsApp", "إنستغرام / تيك توك / يوتيوب": "Instagram / TikTok / YouTube", "الاسم الكامل": "Full Name", "البريد الإلكتروني / رقم الهاتف": "Email / Phone Number", "تفاصيل الرسالة أو المشروع": "Message or Project Details", "إرسال الطلب الآن": "Send Request Now", "شكراً لك! تم استلام رسالتك وسيتواصل معك موظف المبيعات قريباً.": "Thank you! Your message was received and our sales team will contact you soon.", "الوارث للحلول البرمجية - شركة سودانية متخصصة في بناء الأنظمة الرقمية الذكية والتطبيقات وتسهيل التحول الرقمي.": "AL WARITH Software Solutions - a Sudanese company building smart digital systems and applications.", "روابط سريعة": "Quick Links", "التعريف بالشركة": "About the Company", "خدماتنا التقنية": "Our Technical Services", "المنتجات والأنظمة": "Products & Systems", "الهوية والمعايير": "Identity & Standards", "دليل الهوية البصرية v1.0": "Visual Identity Guide v1.0", "معايير التباين WCAG AA": "WCAG AA Contrast Standards", "سياسة حماية البيانات": "Data Protection Policy", "اتفاقية مستوى الخدمة SLA": "SLA Agreement", "شعارنا": "Our Tagline", "\"تقنية تبني المستقبل .. حلول ذكية لأعمال أكثر كفاءة\"": "\"Technology that builds the future.. smart solutions for more efficient business\"", "© 2026 AL WARITH Software Solutions. جميع الحقوق محفوظة.": "© 2026 AL WARITH Software Solutions. All rights reserved.", "أدخل تفاصيل الطلب بكافية...": "Enter the request details...", "اشرح فكرة النظام واحتياجك...": "Describe your system idea and needs..."};
+        const textEn = {"الوارث للحلول البرمجية": "AL WARITH Software Solutions", "من نحن": "About Us", "الخدمات والحلول": "Services & Solutions", "الأنظمة والمنتجات": "Products & Systems", "أنظمتنا": "Our Systems", "الدعم الفني": "Support", "تواصل معنا": "Contact Us", "اطلب نظام": "Order a System", "الشريك التقني للتحول الرقمي بالسودان": "Tech Partner for Digital Transformation in Sudan", "تقنية تبني المستقبل ..": "Technology That Builds the Future ..", "حلول برمجية ذكية لتنمية أعمالك": "Smart Software Solutions for Business Growth", "نطور أنظمة وبرمجيات عالية الجودة مخصصة للمؤسسات والشركات. نساعدك على تبسيط العمليات المعقدة والتحول الرقمي بكفاءة عالية وبدعم فني مستمر.": "We build high-quality, customized software systems for organizations and companies, simplifying complex operations and digital transformation with continuous technical support.", "ابدأ مشروعك الرقمي": "Start Your Digital Project", "استكشف أنظمتنا": "Explore Our Systems", "اعتمادية الأنظمة": "System Reliability", "دعم فني مستمر": "Continuous Support", "كفاءات سودانية": "Sudanese Talent", "نظام إدارة المخزون المالي": "Financial Inventory System", "متصل": "Connected", "نظام محمي ومتوافق": "Secure & Compliant System", "معايير أمان عالية الجودة": "High-Quality Security Standards", "التعريف بالعلامة التجارية": "BRAND INTRODUCTION", "شريك تقني محلي يقدم حلولاً برمجية عملية ومرنة تراعي احتياجات السوق السوداني، وتجمع بين الجودة، سهولة الاستخدام، والدعم المستمر لتنظيم الأعمال ونموها.": "A local technology partner delivering practical, flexible software solutions tailored to the Sudanese market, combining quality, ease of use, and continuous support.", "الرؤية | Vision": "Vision", "أن نكون الشريك التقني الأول والرواد في تمكين التحول الرقمي وبناء الأنظمة البرمجية الذكية في السودان والمحيط الإقليمي، من خلال تقديم حلول متطورة ترتقي بمستوى الأعمال وتصنع مستقبلاً رقمياً مستداماً.": "To be the leading technology partner in enabling digital transformation and building intelligent software systems in Sudan and the wider region.", "الرسالة | Mission": "Mission", "تقديم أنظمة وبرمجيات عالية الجودة، مخصصة ومبتكرة، تلبي تطلعات المؤسسات والشركات. نسعى لتبسيط العمليات المعقدة بأسعار تنافسية ودعم فني مستمر بالاعتماد على الكفاءات السودانية وأحدث التقنيات.": "Delivering high-quality, customized, innovative software for organizations and companies, simplifying complex operations at competitive prices with continuous support.", "القيم الأساسية | Core Values": "Core Values", "الابتكار": "Innovation", "حلول معالجة واقعية": "Practical Solutions", "الجودة": "Quality", "اعتمادية وأداء عالٍ": "Reliability & High Performance", "الشراكة": "Partnership", "علاقات طويلة الأمد": "Long-Term Relationships", "التمكين": "Empowerment", "تحسين الكفاءة التقنية": "Improving Technical Efficiency", "المرونة": "Flexibility", "مراعاة الظروف التشغيلية": "Adapting to Operating Conditions", "الاستمرارية": "Continuity", "تحديث ودعم دائم": "Ongoing Updates & Support", "خدماتنا البرمجية": "Our Software Services", "حلول متكاملة تناسب طموح مؤسستك": "Integrated Solutions for Your Organization", "تطوير الأنظمة الإدارية و ERP": "Management Systems & ERP Development", "أنظمة متخصصة لإدارة الموارد، المالية، والمخازن والموارد البشرية مصممة لتبسيط الدورة التشغيلية للمؤسسات.": "Specialized systems for resources, finance, inventory, and HR, designed to simplify operations.", "إدارة المخزون والمشتريات": "Inventory & Purchasing", "المحاسبة والتقارير المالية": "Accounting & Financial Reports", "تطبيقات الهواتف والويب": "Mobile & Web Applications", "بناء تطبيقات ذكية وسلسة تعمل على أجهزة Android و iOS والمقترنة بمتصفحات الويب بأعلى أداء.": "Smart, smooth apps for Android, iOS, and the web with top performance.", "واجهات مستخدم RTL احترافية": "Professional RTL Interfaces", "تجربة استخدام سريعة وموثوقة": "Fast, Reliable User Experience", "الربط والتكامل البرمجي API": "API Integration", "ربط الأنظمة المتباينة وبوابات الدفع الإلكترونية المحلية والإقليمية بسلاسة لضمان تدفق البيانات.": "Seamlessly connecting systems and local/regional payment gateways.", "تكامل بوابات الدفع": "Payment Gateway Integration", "حماية وتشفير البيانات": "Data Protection & Encryption", "التحول الرقمي والأتمتة": "Digital Transformation & Automation", "تحويل المعاملات الورقية والإجراءات اليدوية إلى سير عمل برمجي مؤتمت بالكامل يختصر الوقت.": "Turning paper transactions and manual procedures into fully automated workflows.", "تقليل الأخطاء البشرية": "Reducing Human Error", "تسريع إنجاز المعاملات": "Faster Transaction Processing", "الدعم الفني والصيانة المستمرة": "Technical Support & Maintenance", "التزام تام بتقديم خدمات صيانة دورية، تحديثات أمنية، ودعم مباشر لضمان استمرارية عمل أنظمتك دون انقطاع.": "Regular maintenance, security updates, and direct support to keep your systems running.", "اتفاقيات مستوى الخدمة SLA": "SLA Agreements", "نسَخ احتياطية وتحديثات دورية": "Backups & Regular Updates", "برمجيات خاصة بحسب الطلب": "Custom Software on Demand", "تطوير حلول برمجية مخصصة بالكامل تبدأ من تحليل متطلبات عملك حتى التسليم النهائي والتدريب.": "Fully customized software from requirements analysis to delivery and training.", "تحليل متطلبات دقيق": "Precise Requirements Analysis", "مرونة قابلة للتوسع": "Scalable Flexibility", "المنتجات الجاهزة": "Ready Products", "أنظمة برمجية ذكية وجاهزة للاستخدام": "Smart, Ready-to-Use Software Systems", "نظام ERP الشامل": "Complete ERP System", "نظام نقاط البيع (POS)": "Point of Sale (POS)", "نظام الموارد البشرية (HR)": "Human Resources (HR)", "نظام إدارة المؤسسات والشركات المالي والمخزني": "Enterprise Financial & Inventory Management System", "منظومة متكاملة تربط المبيعات، الحسابات، المخازن، والمشتريات في لوحة قيادة واحدة، تدعم العملات المتعددة والتقارير المالية الدقيقة المصممة خصيصاً لبيئة الأعمال السودانية.": "An integrated system linking sales, accounts, inventory, and purchasing in one dashboard, with multi-currency support and precise financial reports for Sudanese businesses.", "القيود المحاسبية الآلية": "Automated Accounting Entries", "التنبيه بحدود المخزون": "Stock Level Alerts", "إدارة الموردين والعملاء": "Supplier & Customer Management", "تصدير تقارير Excel/PDF": "Excel/PDF Report Export", "طلب عرض توضيحي (Demo)": "Request a Demo", "ملخص الحركة المالية الشهرية": "Monthly Financial Summary", "يناير": "Jan", "فبراير": "Feb", "مارس": "Mar", "أبريل": "Apr", "مايو": "May", "يونيو": "Jun", "نظام نقاط البيع وإدارة المبيعات": "Point of Sale & Sales Management", "حل سريع ومرن للمحلات التجارية، السوبرماركت، والمطاعم، يعمل بكفاءة مع أو بدون اتصال دائم بالإنترنت مع دعم طابعات الفواتير الباربود.": "A fast, flexible solution for shops, supermarkets, and restaurants, working online or offline with receipt printer support.", "طباعة الفواتير السريعة": "Fast Receipt Printing", "دعم الأجهزة الكفية": "Handheld Device Support", "طلب تجربة النظام": "Request a Trial", "واجهة كاشير سريعة تدعم قارئ الباركود واللمس": "Fast cashier interface with barcode and touch support", "نظام إدارة الموارد البشرية والمرتبات": "HR & Payroll Management System", "إدارة الحضور والانصراف، حساب الأجور، الحوافز والخصومات، والإجازات وفقاً لقوانين العمل المحلية.": "Attendance, payroll, incentives, deductions, and leave per local labor laws.", "استفسر عن النظام": "Ask About This System", "سجلات الموظفين وكشوفات المرتبات الآلية": "Employee records and automated payroll", "أنظمة بنيناها وتعمل فعلياً": "Systems We Built and Run", "النظام الرئيسي — منشور ويعمل فعلياً": "Flagship System — Live and Running", "DSACMS — نظام إدارة المحتوى الدعوي": "DSACMS — Dawah Content Management System", "أحد أنظمتنا التي تعمل فعلياً ويعتمد عليها المستخدمون يومياً: يشغّل موقع الشيخ محمد أحمد الهادي mohamedalahadi.com بمحتواه الكامل من محاضرات ومواد وأسئلة. لوحة إدارة عربية سهلة مصممة للهاتف أولاً، أدوار وصلاحيات دقيقة لكل مستخدم، نظام دعوات آمن للحسابات الجديدة، وبحث وتصنيفات للمحتوى. جرّب النظام الحي بنفسك من الزر، أو حمّل النسخة مفتوحة المصدر.": "One of our systems running in production and relied on daily by its users: it powers Sheikh Mohamed Ahmed Al-Hadi's website mohamedalahadi.com with its full lectures, materials, and questions. Phone-first Arabic admin panel, precise roles and permissions, secure account invitations, and content search and categories. Try the live system or download the open-source version.", "جرّب الديمو الحي": "Try the Live Demo", "حمّل النظام": "Download the System", "هل أنت مبرمج؟": "Are You a Developer?", "الإسناد الأكاديمي": "Al-Isnad Academy", "منصة تعليمية عربية للمنهج السوداني: دروس، بنك أسئلة واختبارات، مكتبة، وحصص مباشرة ومسجلة.": "An Arabic learning platform for the Sudanese curriculum: lessons, question bank and exams, library, and live/recorded classes.", "قريباً بعد الاكتمال": "Coming Soon", "شريطك | Shareetak": "Shareetak", "نظام نقاط بيع للصيدليات مع بحث المواطن عن توفر الدواء. قيد التطوير كمشروع تخرج.": "A pharmacy POS with citizen medicine-availability search. In development as a graduation project.", "طلب نظام": "Order a System", "اطلب نظامك الآن": "Order Your System Now", "اختر نظاماً من أنظمتنا، أو اطلب نظاماً مخصصاً باسم ووصف من عندك، وسيصلنا طلبك عبر واتساب.": "Choose one of our systems, or request a custom system with your own name and description, and your order reaches us on WhatsApp.", "النظام المطلوب": "Requested System", "نظام مخصص": "Custom System", "اسم النظام المخصص": "Custom System Name", "وصف النظام المخصص": "Custom System Description", "إرسال الطلب عبر واتساب": "Send Order via WhatsApp", "خدمة العملاء": "Customer Service", "مركز الدعم الفني والصيانة": "Technical Support & Maintenance Center", "فتح تذكرة دعم فني جديدة": "Open a New Support Ticket", "الاسم / اسم المؤسسة": "Name / Organization", "النظام أو الخدمة": "System or Service", "شريطك Shareetak": "Shareetak", "استفسار عام": "General Inquiry", "وسيلة التواصل (هاتف / بريد)": "Contact (Phone / Email)", "الأولوية": "Priority", "عادية": "Normal", "عالية": "High", "طارئة": "Urgent", "وصف المشكلة أو الطلب": "Problem or Request Description", "إرسال التذكرة عبر واتساب": "Send Ticket via WhatsApp", "إرسال عبر البريد": "Send via Email", "التزامنا بالدعم المستمر": "Our Commitment to Continuous Support", "نضمن لشركائنا استجابة سريعة واستقرار تام للأنظمة وفق اتفاقيات مستوى الخدمة SLA المعتمدة مع مراعاة ظروف العمل.": "Fast response and full system stability under approved SLA agreements.", "زمن الاستجابة": "Response Time", "أقل من 60 دقيقة للذكرات الطارئة": "Under 60 minutes for urgent tickets", "تحديثات أمنية": "Security Updates", "صيانة دورية لحماية البيانات": "Regular maintenance to protect data", "الوارث للحلول البرمجية - شريكك المستمر": "AL WARITH Software Solutions - Your Continuous Partner", "يسعدنا مناقشة مشروعك القادم": "Let's Discuss Your Next Project", "فريقنا جاهز للإجابة على جميع استفساراتك وتقديم الاستشارات التقنية المخصصة لمؤسستك.": "Our team is ready to answer your questions and provide tailored technical consulting.", "الموقع الرئيسي": "Main Location", "الخرطوم - السودان": "Khartoum - Sudan", "البريد الإلكتروني الرسمي": "Official Email", "واتساب": "WhatsApp", "إنستغرام / تيك توك / يوتيوب": "Instagram / TikTok / YouTube", "الاسم الكامل": "Full Name", "البريد الإلكتروني / رقم الهاتف": "Email / Phone Number", "تفاصيل الرسالة أو المشروع": "Message or Project Details", "إرسال الطلب الآن": "Send Request Now", "شكراً لك! تم استلام رسالتك وسيتواصل معك موظف المبيعات قريباً.": "Thank you! Your message was received and our sales team will contact you soon.", "الوارث للحلول البرمجية - شركة سودانية متخصصة في بناء الأنظمة الرقمية الذكية والتطبيقات وتسهيل التحول الرقمي.": "AL WARITH Software Solutions - a Sudanese company building smart digital systems and applications.", "روابط سريعة": "Quick Links", "التعريف بالشركة": "About the Company", "خدماتنا التقنية": "Our Technical Services", "المنتجات والأنظمة": "Products & Systems", "الهوية والمعايير": "Identity & Standards", "دليل الهوية البصرية v1.0": "Visual Identity Guide v1.0", "معايير التباين WCAG AA": "WCAG AA Contrast Standards", "سياسة حماية البيانات": "Data Protection Policy", "اتفاقية مستوى الخدمة SLA": "SLA Agreement", "شعارنا": "Our Tagline", "\"تقنية تبني المستقبل .. حلول ذكية لأعمال أكثر كفاءة\"": "\"Technology that builds the future.. smart solutions for more efficient business\"", "© 2026 AL WARITH Software Solutions. جميع الحقوق محفوظة.": "© 2026 AL WARITH Software Solutions. All rights reserved.", "أدخل تفاصيل الطلب بكافية...": "Enter the request details...", "اشرح فكرة النظام واحتياجك...": "Describe your system idea and needs...", "كيف تبدأ؟ ثلاث خطوات فقط": "How to Start? Just Three Steps", "اختر نظامك": "Choose Your System", "تصفح أنظمتنا التي تعمل فعلياً، أو فكر في نظام مخصص لعملك.": "Browse our live systems, or think of a custom system for your business.", "املأ طلباً قصيراً": "Fill a Short Order", "اسمك ووسيلة التواصل والنظام المطلوب، في أقل من دقيقة.": "Your name, contact, and requested system, in under a minute.", "نتواصل معك عبر واتساب": "We Contact You on WhatsApp", "يصلك تأكيد ونناقش التفاصيل والتكلفة قبل أي التزام.": "You get confirmation and we discuss details and cost before any commitment.", "DSACMS يعمل فعلياً — اضغط الصورة لزيارة الموقع الحي": "DSACMS is live — tap the image to visit the site"};
         const i18nNodes = [];
         (function collectI18n() {
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

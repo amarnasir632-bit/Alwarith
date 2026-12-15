@@ -44,7 +44,14 @@
         .dark .text-brand-navy, .dark .text-gray-700, .dark .text-gray-600 { color: #E5EEF9 !important; }
         .dark .text-gray-500 { color: #A9BCD4 !important; }
         .dark .border-gray-100, .dark .border-gray-200 { border-color: #1e3a5f !important; }
-    </style>
+    
+        /* Redesign polish: same brand colours/fonts */
+        html{scroll-behavior:smooth} body{line-height:1.85}
+        section{padding-top:3.5rem!important;padding-bottom:3.5rem!important}
+        .rounded-2xl,.rounded-xl{border-radius:20px}
+        a:focus-visible,button:focus-visible{outline:3px solid rgba(59,163,255,.55);outline-offset:2px}
+        @media(max-width:767px){html,body{overflow-x:hidden} img,svg{max-width:100%}}
+</style>
 </head>
 <body class="bg-brand-soft text-brand-navy antialiased transition-colors duration-300">
 
