@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSACMS للمبرمجين | AL WARITH Software Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {
+            colors: { brand: { navy: '#0B2D5B', electric: '#0E7BFF', sky: '#3BA3FF', soft: '#F5F7FA', darkBg: '#061933' } },
+            fontFamily: { arabic: ['Tajawal', 'sans-serif'], english: ['Montserrat', 'Inter', 'sans-serif'] }
+        } } }
+    </script>
+    <style>
+        body { font-family: 'Tajawal', 'Inter', sans-serif; background-color: #F5F7FA; color: #0B2D5B; }
+        .hero-gradient { background: linear-gradient(135deg, #0B2D5B 0%, #061933 60%, #082247 100%); }
+        .dark body { background-color: #061933; color: #E5EEF9; }
+        .dark .bg-white, .dark .bg-brand-soft { background-color: #0e2445 !important; }
+        .dark .bg-blue-50, .dark .bg-blue-100, .dark .bg-green-50 { background-color: #12305c !important; }
+        .dark .bg-red-50 { background-color: #3d1420 !important; }
+        .dark .text-brand-navy, .dark .text-gray-700, .dark .text-gray-600 { color: #E5EEF9 !important; }
+        .dark .text-gray-500 { color: #A9BCD4 !important; }
+        .dark .border-gray-100, .dark .border-gray-200 { border-color: #1e3a5f !important; }
+    </style>
+</head>
+<body class="bg-brand-soft text-brand-navy antialiased transition-colors duration-300">
+
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-brand-darkBg/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="w-10 h-10 bg-white rounded-lg overflow-hidden flex items-center justify-center shrink-0"><img src="logoArtboard-1.svg" alt="AL WARITH Logo" class="w-full h-full object-contain scale-[2.4]" style="transform-origin:49% 37%"></span>
+                <span class="text-lg font-extrabold text-brand-navy dark:text-white font-english">AL WARITH</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 text-xs font-bold text-brand-navy dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition">العودة للموقع</a>
+                <button onclick="toggleTheme()" class="p-2 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle Theme">
+                    <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+                    <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 text-xs font-bold text-brand-navy dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <span id="langLabel">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-gradient text-white py-16 lg:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-brand-electric text-white text-xs font-bold px-3 py-1 rounded-full mb-4">مفتوح المصدر — رخصة MIT</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">هل أنت مبرمج؟ DSACMS لك</h1>
+            <p class="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">نظام عربي مفتوح المصدر لإدارة ونشر المحتوى الدعوي: موقع عام ولوحة إدارة وواجهة برمجية على Cloudflare، مع تطبيق إدارة للأجهزة المحمولة. هذه النسخة مرجعية مستقلة عن الموقع الإنتاجي، ولا تحتوي أسراراً أو بيانات مستخدمين حقيقية.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+                <a href="https://github.com/amarnasir632-bit/dsacms" target="_blank" rel="noopener" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold text-center shadow-lg shadow-blue-500/30 transition flex items-center justify-center gap-2">
+                    <i data-lucide="github" class="w-5 h-5"></i><span>المستودع على GitHub</span>
+                </a>
+                <a href="https://mohamedalahadi.com" target="_blank" rel="noopener" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-center transition">شاهد النظام الحي</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy text-center mb-10">شنو ممكن تستخدم، وشنو لا؟</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 rounded-2xl bg-green-50 border border-gray-200">
+                    <h3 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-6 h-6 text-green-600"></i>مسموح — رخصة MIT للكود</h3>
+                    <ul class="space-y-3 text-sm text-gray-600 leading-relaxed">
+                        <li>استخدام الكود وتعديله وبناء موقعك أو نظامك الخاص عليه.</li>
+                        <li>نسخ الكود وتوزيعه ونشر نسختك المعدّلة.</li>
+                        <li>الاستخدام التجاري للكود ضمن شروط رخصة MIT.</li>
+                        <li>دراسة المعمارية والتوثيق والاستفادة منها في مشروعك.</li>
+                        <li>شرط الرخصة: الاحتفاظ بإشعار حقوق النشر ونص الرخصة في النسخ.</li>
+                    </ul>
+                </div>
+                <div class="p-8 rounded-2xl bg-red-50 border border-gray-200">
+                    <h3 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2"><i data-lucide="x-circle" class="w-6 h-6 text-red-600"></i>غير مشمول بالترخيص</h3>
+                    <ul class="space-y-3 text-sm text-gray-600 leading-relaxed">
+                        <li>محتوى الشيخ محمد أحمد الهادي: المحاضرات والمواد والأسئلة المنشورة.</li>
+                        <li>شعار الشيخ وهويته البصرية واسم موقعه.</li>
+                        <li>هوية شركة الوارث وشعارها.</li>
+                        <li>بيانات الموقع الإنتاجي أو حسابات مستخدميه — ليست في المستودع أصلاً.</li>
+                        <li>الكود يُقدَّم كما هو دون أي ضمان، وفق رخصة MIT.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="text-xs text-gray-500 text-center mt-6">التفاصيل القانونية في ملفي LICENSE وNOTICE.md داخل المستودع.</p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-brand-soft border-t border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy text-center mb-10">هيكل المشروع والمعمارية</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <i data-lucide="globe" class="w-8 h-8 text-brand-electric mb-3"></i>
+                    <h3 class="font-bold text-brand-navy mb-2 font-english" dir="ltr">apps/web</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">الموقع العام ولوحة الإدارة العربية، مصممة للهاتف أولاً.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <i data-lucide="server" class="w-8 h-8 text-brand-electric mb-3"></i>
+                    <h3 class="font-bold text-brand-navy mb-2 font-english" dir="ltr">services/api-worker</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">الخادم وواجهة API على Cloudflare Worker، مع قاعدة D1 وتخزين R2.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <i data-lucide="smartphone" class="w-8 h-8 text-brand-electric mb-3"></i>
+                    <h3 class="font-bold text-brand-navy mb-2 font-english" dir="ltr">apps/admin</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">تطبيق إدارة بـFlutter — قيد التطوير.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <i data-lucide="database" class="w-8 h-8 text-brand-electric mb-3"></i>
+                    <h3 class="font-bold text-brand-navy mb-2 font-english" dir="ltr">database</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">مخطط قاعدة D1 وبيانات تجريبية آمنة للبدء.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-brand-electric mb-3"></i>
+                    <h3 class="font-bold text-brand-navy mb-2">أدوار وصلاحيات</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">نظام صلاحيات دقيق، دعوات آمنة للحسابات، وتسجيل دخول محمي.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <i data-lucide="book-open" class="w-8 h-8 text-brand-electric mb-3"></i>
+                    <h3 class="font-bold text-brand-navy mb-2 font-english" dir="ltr">docs</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">توثيق النشر والتشغيل وبحث التخرج ووثيقة المتطلبات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-t border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy text-center mb-6">التشغيل المحلي</h2>
+            <p class="text-sm text-gray-600 text-center max-w-3xl mx-auto leading-relaxed mb-8">المتطلبات: Node.js وCloudflare Wrangler، وFlutter SDK لتطبيق الإدارة. قبل التشغيل الكامل أنشئ قاعدة D1 وحاوية R2 خاصتين ببيئتك وعدّل ملف الإعدادات؛ القيم في المستودع توضيحية والأسرار تُضبط خارج Git. الدليل الكامل في docs/deployment.md داخل المستودع.</p>
+            <div class="bg-brand-navy text-gray-100 rounded-2xl p-6 overflow-x-auto" dir="ltr">
+                <pre class="text-sm font-mono leading-relaxed">git clone https://github.com/amarnasir632-bit/dsacms.git
+cd dsacms/services/api-worker
+npm run check
+npx wrangler dev</pre>
+            </div>
+            <div class="text-center pt-10">
+                <a href="https://github.com/amarnasir632-bit/dsacms" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-electric hover:bg-blue-600 text-white font-bold shadow-lg shadow-blue-500/20 transition">
+                    <i data-lucide="github" class="w-5 h-5"></i><span>ابدأ من GitHub</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-navy text-white pt-10 pb-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-300 space-y-2">
+            <div>© 2026 AL WARITH Software Solutions. جميع الحقوق محفوظة.</div>
+            <div>الكود مرخّص برخصة MIT — محتوى الشيخ وشعاره وهويته غير مشمولة.</div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function applyThemeIcons() {
+            const dark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeIconSun').classList.toggle('hidden', !dark);
+            document.getElementById('themeIconMoon').classList.toggle('hidden', dark);
+        }
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        applyThemeIcons();
+        function toggleTheme() {
+            const dark = document.documentElement.classList.toggle('dark');
+            localStorage.theme = dark ? 'dark' : 'light';
+            applyThemeIcons();
+        }
+
+        let currentLang = 'ar';
+        const textEn = {
+            'العودة للموقع':'Back to Site',
+            'مفتوح المصدر — رخصة MIT':'Open Source — MIT License',
+            'هل أنت مبرمج؟ DSACMS لك':'Are You a Developer? DSACMS Is for You',
+            'نظام عربي مفتوح المصدر لإدارة ونشر المحتوى الدعوي: موقع عام ولوحة إدارة وواجهة برمجية على Cloudflare، مع تطبيق إدارة للأجهزة المحمولة. هذه النسخة مرجعية مستقلة عن الموقع الإنتاجي، ولا تحتوي أسراراً أو بيانات مستخدمين حقيقية.':'An open-source Arabic system for managing and publishing dawah content: a public website, admin dashboard, and API on Cloudflare, with a mobile admin app. This reference version is independent from the production site and contains no secrets or real user data.',
+            'المستودع على GitHub':'Repository on GitHub',
+            'شاهد النظام الحي':'See the Live System',
+            'شنو ممكن تستخدم، وشنو لا؟':'What You Can Use — and What You Cannot',
+            'مسموح — رخصة MIT للكود':'Allowed — MIT License for the Code',
+            'استخدام الكود وتعديله وبناء موقعك أو نظامك الخاص عليه.':'Use and modify the code and build your own site or system on it.',
+            'نسخ الكود وتوزيعه ونشر نسختك المعدّلة.':'Copy, distribute, and publish your modified version.',
+            'الاستخدام التجاري للكود ضمن شروط رخصة MIT.':'Commercial use of the code under MIT terms.',
+            'دراسة المعمارية والتوثيق والاستفادة منها في مشروعك.':'Study the architecture and documentation for your project.',
+            'شرط الرخصة: الاحتفاظ بإشعار حقوق النشر ونص الرخصة في النسخ.':'License condition: keep the copyright notice and license text in copies.',
+            'غير مشمول بالترخيص':'Not Covered by the License',
+            'محتوى الشيخ محمد أحمد الهادي: المحاضرات والمواد والأسئلة المنشورة.':'Sheikh Mohamed Ahmed Al-Hadi\'s content: published lectures, materials, and questions.',
+            'شعار الشيخ وهويته البصرية واسم موقعه.':'The sheikh\'s logo, visual identity, and website name.',
+            'هوية شركة الوارث وشعارها.':'AL WARITH company identity and logo.',
+            'بيانات الموقع الإنتاجي أو حسابات مستخدميه — ليست في المستودع أصلاً.':'Production site data or user accounts — not in the repository at all.',
+            'الكود يُقدَّم كما هو دون أي ضمان، وفق رخصة MIT.':'The code is provided as-is without warranty, per MIT.',
+            'التفاصيل القانونية في ملفي LICENSE وNOTICE.md داخل المستودع.':'Legal details are in LICENSE and NOTICE.md in the repository.',
+            'هيكل المشروع والمعمارية':'Project Structure & Architecture',
+            'الموقع العام ولوحة الإدارة العربية، مصممة للهاتف أولاً.':'Public website and Arabic admin dashboard, phone-first.',
+            'الخادم وواجهة API على Cloudflare Worker، مع قاعدة D1 وتخزين R2.':'Server and API on Cloudflare Worker, with D1 database and R2 storage.',
+            'تطبيق إدارة بـFlutter — قيد التطوير.':'Flutter admin app — in development.',
+            'مخطط قاعدة D1 وبيانات تجريبية آمنة للبدء.':'D1 schema and safe demo data to get started.',
+            'أدوار وصلاحيات':'Roles & Permissions',
+            'نظام صلاحيات دقيق، دعوات آمنة للحسابات، وتسجيل دخول محمي.':'Precise permissions, secure account invitations, protected login.',
+            'توثيق النشر والتشغيل وبحث التخرج ووثيقة المتطلبات.':'Deployment docs, thesis documentation, and requirements.',
+            'التشغيل المحلي':'Run It Locally',
+            'المتطلبات: Node.js وCloudflare Wrangler، وFlutter SDK لتطبيق الإدارة. قبل التشغيل الكامل أنشئ قاعدة D1 وحاوية R2 خاصتين ببيئتك وعدّل ملف الإعدادات؛ القيم في المستودع توضيحية والأسرار تُضبط خارج Git. الدليل الكامل في docs/deployment.md داخل المستودع.':'Requirements: Node.js and Cloudflare Wrangler, plus Flutter SDK for the admin app. Before full operation, create your own D1 database and R2 bucket and edit the config; repository values are placeholders and secrets stay outside Git. Full guide: docs/deployment.md in the repository.',
+            'ابدأ من GitHub':'Start on GitHub',
+            '© 2026 AL WARITH Software Solutions. جميع الحقوق محفوظة.':'© 2026 AL WARITH Software Solutions. All rights reserved.',
+            'الكود مرخّص برخصة MIT — محتوى الشيخ وشعاره وهويته غير مشمولة.':'Code is MIT licensed — the sheikh\'s content, logo, and identity are excluded.'
+        };
+        const i18nNodes = [];
+        (function collectI18n() {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let n;
+            while (n = walker.nextNode()) {
+                const t = n.nodeValue.trim();
+                if (textEn[t]) i18nNodes.push({node: n, ar: t, en: textEn[t]});
+            }
+        })();
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.title = currentLang === 'ar' ? 'DSACMS للمبرمجين | AL WARITH Software Solutions' : 'DSACMS for Developers | AL WARITH Software Solutions';
+            document.getElementById('langLabel').innerText = currentLang === 'ar' ? 'English' : 'العربية';
+            i18nNodes.forEach(item => {
+                item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), currentLang === 'ar' ? item.ar : item.en);
+            });
+        }
+    </script>
+</body>
+</html>
