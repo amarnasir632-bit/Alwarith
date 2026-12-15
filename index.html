@@ -803,7 +803,7 @@
                             </div>
                             <div>
                                 <div class="text-xs text-gray-500 font-bold">البريد الإلكتروني الرسمي</div>
-                                <div class="text-sm font-bold text-brand-navy font-english">info@alwarith.sd</div>
+                                <div class="text-sm font-bold text-brand-navy font-english">info@alwarithtech.com</div>
                             </div>
                         </div>
 
@@ -812,8 +812,17 @@
                                 <i data-lucide="phone" class="w-6 h-6"></i>
                             </div>
                             <div>
-                                <div class="text-xs text-gray-500 font-bold">هاتف التواصل المباشر</div>
-                                <div class="text-sm font-bold text-brand-navy font-english" dir="ltr">+249 123 456 789</div>
+                                <div class="text-xs text-gray-500 font-bold">واتساب</div>
+                                <div class="text-sm font-bold text-brand-navy font-english" dir="ltr">+256 794 199 496</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-electric flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 font-bold">إنستغرام / تيك توك / يوتيوب</div>
+                                <div class="text-sm font-bold text-brand-navy font-english" dir="ltr"><a href="https://instagram.com/alwarithtech" target="_blank" rel="noopener">@alwarithtech</a> · Warith tech company</div>
                             </div>
                         </div>
                     </div>
@@ -1083,6 +1092,9 @@
 
         function submitContact(e) {
             e.preventDefault();
+            const name=document.getElementById('form_input_name').value;
+            const msg=document.getElementById('form_input_msg').value;
+            window.open('https://wa.me/256794199496?text='+encodeURIComponent(name+': '+msg),'_blank');
             document.getElementById('contactAlert').classList.remove('hidden');
             e.target.reset();
         }
