@@ -83,22 +83,7 @@
                 <!-- Logo Display (Brand Book Horizontal Layout) -->
                 <a href="#hero" class="flex items-center gap-3 group">
                     <div class="w-12 h-12 flex items-center justify-center overflow-hidden">
-                        <!-- Custom Image Logo with SVG Fallback -->
-                        <img src="alwarith.png" alt="AL WARITH Logo" class="w-full h-full object-contain transition-transform group-hover:scale-105" onerror="this.style.display='none'; document.getElementById('fallback-logo').classList.remove('hidden');">
-                        
-                        <!-- AW Vector Logo Badge (Fallback if image is missing) -->
-                        <svg id="fallback-logo" viewBox="0 0 200 160" class="hidden w-full h-full drop-shadow-sm transition-transform group-hover:scale-105">
-                            <!-- Digital Pixel Grid Left -->
-                            <rect x="10" y="65" width="16" height="16" rx="3" fill="#0E7BFF"/>
-                            <rect x="30" y="45" width="18" height="18" rx="3" fill="#0E7BFF"/>
-                            <rect x="30" y="67" width="22" height="22" rx="4" fill="#0E7BFF"/>
-                            <rect x="10" y="90" width="16" height="16" rx="3" fill="#0E7BFF"/>
-                            <!-- AW Interlocking Geometry -->
-                            <path d="M 60 110 L 100 35 L 122 75 L 105 105 Z" fill="#0B2D5B"/>
-                            <path d="M 100 35 L 140 110 L 120 110 L 100 70 Z" fill="#0E7BFF"/>
-                            <path d="M 115 65 L 150 120 L 180 35 L 158 35 L 140 85 Z" fill="#3BA3FF"/>
-                            <path d="M 75 110 L 100 65 L 115 90 L 100 110 Z" fill="#0E7BFF" opacity="0.9"/>
-                        </svg>
+                        <img src="logoArtboard-1.svg" alt="AL WARITH Logo" class="w-full h-full object-contain transition-transform group-hover:scale-[2.55] scale-[2.4]" style="transform-origin:49% 37%">
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xl font-extrabold tracking-tight text-brand-navy dark:text-white font-english flex items-center gap-1">
@@ -116,7 +101,6 @@
                     <a href="#services" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_services">الخدمات والحلول</a>
                     <a href="#products" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_products">الأنظمة والمنتجات</a>
                     <a href="#projects" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_projects">المشاريع</a>
-                    <a href="#calculator" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_calc">حاسبة المشروع</a>
                     <a href="#support" class="text-gray-700 dark:text-gray-300 hover:text-brand-electric transition-colors" data-i18n="nav_support">الدعم الفني</a>
                 </nav>
 
@@ -153,7 +137,6 @@
             <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_services">الخدمات والحلول</a>
             <a href="#products" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_products">الأنظمة والمنتجات</a>
             <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_projects">المشاريع</a>
-            <a href="#calculator" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_calc">حاسبة المشروع</a>
             <a href="#support" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_support">الدعم الفني</a>
             <a href="#contact" class="block w-full text-center px-4 py-2.5 rounded-lg bg-brand-electric text-white font-semibold" data-i18n="nav_cta">تواصل معنا</a>
         </div>
@@ -611,81 +594,6 @@
         </div>
     </section>
 
-    <section id="calculator" class="py-20 bg-brand-navy text-white relative overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <div class="text-center mb-12">
-                <span class="text-brand-sky font-bold text-sm uppercase tracking-wider" data-i18n="calc_subtitle">أداة تفاعلية</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" data-i18n="calc_title">حاسبة تقدير تكلفة المشروع البرمجي</h2>
-                <p class="text-gray-300 mt-2 text-sm" data-i18n="calc_desc">احصل على تقدير مبدئي لمشروعك خلال ثوانٍ معدودة بناءً على متطلباتك</p>
-            </div>
-
-            <div class="bg-white/10 backdrop-blur-xl p-6 sm:p-10 rounded-3xl border border-white/15 shadow-2xl">
-                
-                <form id="calcForm" class="space-y-8" oninput="calculateEstimate()">
-                    
-                    <!-- Step 1: Project Type -->
-                    <div>
-                        <label class="block text-sm font-bold mb-3 text-brand-sky" data-i18n="calc_type_label">1. نوع المشروع المطلوب:</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <label class="p-4 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="radio" name="project_type" value="web" checked class="accent-brand-electric">
-                                <span class="text-sm font-medium">موقع / منصة ويب</span>
-                            </label>
-                            <label class="p-4 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="radio" name="project_type" value="mobile" class="accent-brand-electric">
-                                <span class="text-sm font-medium">تطبيق هواتف ذكية</span>
-                            </label>
-                            <label class="p-4 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="radio" name="project_type" value="erp" class="accent-brand-electric">
-                                <span class="text-sm font-medium">نظام إداري ERP</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Step 2: Features Requirements -->
-                    <div>
-                        <label class="block text-sm font-bold mb-3 text-brand-sky" data-i18n="calc_features_label">2. الميزات والخدمات المضافة:</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <label class="p-3.5 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="checkbox" id="feat_payment" class="accent-brand-electric">
-                                <span class="text-xs sm:text-sm">ربط بوابات الدفع الإلكتروني</span>
-                            </label>
-                            <label class="p-3.5 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="checkbox" id="feat_multilang" class="accent-brand-electric">
-                                <span class="text-xs sm:text-sm">دعم اللغات المتعددة (AR/EN)</span>
-                            </label>
-                            <label class="p-3.5 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="checkbox" id="feat_dashboard" class="accent-brand-electric">
-                                <span class="text-xs sm:text-sm">لوحة تحكم إدارية متقدمة</span>
-                            </label>
-                            <label class="p-3.5 rounded-xl border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 flex items-center gap-3">
-                                <input type="checkbox" id="feat_support" class="accent-brand-electric">
-                                <span class="text-xs sm:text-sm">خطة دعم فني وصيانة سنوية</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Estimation Result Display Box -->
-                    <div class="p-6 rounded-2xl bg-brand-electric/20 border border-brand-sky/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div>
-                            <div class="text-xs text-gray-300" data-i18n="calc_result_label">التقدير المبدئي للتكلفة والمدة:</div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-sky mt-1 font-english">
-                                $<span id="estPrice">800</span> - $<span id="estPriceMax">1200</span>
-                            </div>
-                            <div class="text-xs text-gray-300 mt-1">المدة المقدرة: <span id="estTime">2 - 3</span> أسابيع</div>
-                        </div>
-                        <a href="#contact" onclick="fillProjectDetails()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-electric hover:bg-blue-600 font-bold text-sm text-center transition shadow-md">
-                            اعتماد واستشارة مجانية
-                        </a>
-                    </div>
-
-                </form>
-
-            </div>
-
-        </div>
-    </section>
 
     <section id="support" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -864,14 +772,7 @@
                 <!-- Col 1: Brand Info -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <svg viewBox="0 0 200 160" class="w-10 h-10">
-                            <rect x="10" y="65" width="16" height="16" rx="3" fill="#3BA3FF"/>
-                            <rect x="30" y="45" width="18" height="18" rx="3" fill="#3BA3FF"/>
-                            <rect x="30" y="67" width="22" height="22" rx="4" fill="#3BA3FF"/>
-                            <path d="M 60 110 L 100 35 L 122 75 L 105 105 Z" fill="#FFFFFF"/>
-                            <path d="M 100 35 L 140 110 L 120 110 L 100 70 Z" fill="#0E7BFF"/>
-                            <path d="M 115 65 L 150 120 L 180 35 L 158 35 L 140 85 Z" fill="#3BA3FF"/>
-                        </svg>
+                        <span class="w-10 h-10 bg-white rounded-lg overflow-hidden flex items-center justify-center shrink-0"><img src="logoArtboard-1.svg" alt="AL WARITH Logo" class="w-full h-full object-contain scale-[2.4]" style="transform-origin:49% 37%"></span>
                         <span class="text-lg font-bold font-english">AL WARITH</span>
                     </div>
                     <p class="text-xs text-gray-300 leading-relaxed" data-i18n="footer_desc">
@@ -886,7 +787,6 @@
                         <li><a href="#about" class="hover:text-white transition">التعريف بالشركة</a></li>
                         <li><a href="#services" class="hover:text-white transition">خدماتنا التقنية</a></li>
                         <li><a href="#products" class="hover:text-white transition">المنتجات والأنظمة</a></li>
-                        <li><a href="#calculator" class="hover:text-white transition">حاسبة الأسعار</a></li>
                     </ul>
                 </div>
 
@@ -961,7 +861,6 @@
                 nav_services: 'الخدمات والحلول',
                 nav_products: 'الأنظمة والمنتجات',
                 nav_projects: 'المشاريع',
-                nav_calc: 'حاسبة المشروع',
                 nav_support: 'الدعم الفني',
                 nav_cta: 'تواصل معنا',
                 hero_badge: 'الشريك التقني الأول للتحول الرقمي بالسودان',
@@ -987,7 +886,6 @@
                 nav_services: 'Services & Solutions',
                 nav_products: 'Products & Systems',
                 nav_projects: 'Projects',
-                nav_calc: 'Calculator',
                 nav_support: 'Support',
                 nav_cta: 'Contact Us',
                 hero_badge: 'Leading Tech Partner for Digital Transformation',
@@ -1050,38 +948,6 @@
             document.getElementById(`content-${tabId}`).classList.remove('hidden');
         }
 
-        // Interactive Project Price Calculator
-        function calculateEstimate() {
-            let basePrice = 800;
-            let timeMin = 2;
-            let timeMax = 3;
-
-            const projectType = document.querySelector('input[name="project_type"]:checked').value;
-
-            if (projectType === 'mobile') {
-                basePrice = 1200;
-                timeMin = 3;
-                timeMax = 5;
-            } else if (projectType === 'erp') {
-                basePrice = 2000;
-                timeMin = 6;
-                timeMax = 10;
-            }
-
-            if (document.getElementById('feat_payment').checked) basePrice += 300;
-            if (document.getElementById('feat_multilang').checked) basePrice += 200;
-            if (document.getElementById('feat_dashboard').checked) basePrice += 400;
-            if (document.getElementById('feat_support').checked) basePrice += 250;
-
-            document.getElementById('estPrice').innerText = basePrice;
-            document.getElementById('estPriceMax').innerText = basePrice + Math.round(basePrice * 0.4);
-            document.getElementById('estTime').innerText = `${timeMin} - ${timeMax}`;
-        }
-
-        function fillProjectDetails() {
-            const price = document.getElementById('estPrice').innerText;
-            document.getElementById('form_input_msg').value = `استفسار بخصوص مشروع جديد بتقدير حاسبة الموقع ($${price}).`;
-        }
 
         // Form Submission Notifications
         function submitTicket(e) {
