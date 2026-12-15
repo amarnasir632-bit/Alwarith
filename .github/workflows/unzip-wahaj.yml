@@ -1,0 +1,38 @@
+name: Unzip Wahaj web upload
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract wahaj-web-upload.zip into wahaj-demo
+        run: |
+          set -eux
+          unzip -l wahaj-demo/wahaj-web-upload.zip
+          tmp="$(mktemp -d)"
+          unzip -q wahaj-demo/wahaj-web-upload.zip -d "$tmp"
+          src="$tmp"
+          if [ -f "$tmp/wahaj-demo/index.html" ] && [ ! -f "$tmp/index.html" ]; then
+            src="$tmp/wahaj-demo"
+          fi
+          while [ ! -f "$src/index.html" ] && [ ! -f "$src/main.dart.js" ] && [ ! -f "$src/main.dart.wasm" ]; do
+            count="$(find "$src" -mindepth 1 -maxdepth 1 | wc -l)"
+            only="$(find "$src" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+            if [ "$count" -ne 1 ] || [ -z "$only" ]; then break; fi
+            case "$(basename "$only")" in assets|canvaskit|icons|__MACOSX) break;; esac
+            src="$only"
+          done
+          mkdir -p wahaj-demo
+          cp -a "$src"/. wahaj-demo/
+          rm -rf wahaj-demo/__MACOSX wahaj-demo/wahaj-web-upload.zip
+          find wahaj-demo -name .DS_Store -delete
+          rm -f .github/workflows/unzip-wahaj.yml
+          ls -la wahaj-demo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A wahaj-demo .github
+          git status --short
+          git commit -m "Extract Wahaj web upload into wahaj-demo"
+          git push
