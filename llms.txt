@@ -1,6 +1,6 @@
-# الوارث للحلول البرمجية | AL WARITH Software Solutions
+# شركة الوارث التقنية | AL WARITH Tech Company
 
-> شركة سودانية للحلول البرمجية والتحول الرقمي، مقرها الخرطوم. تبني أنظمة ERP ونقاط بيع (POS) وموارد بشرية وتطبيقات ويب وهاتف، مع دعم فني بنظام التذاكر واتفاقيات مستوى خدمة SLA.
+> شركة الوارث التقنية — شركة سودانية للحلول البرمجية والتحول الرقمي، مقرها الخرطوم. تبني أنظمة ERP ونقاط بيع (POS) وموارد بشرية وتطبيقات ويب وهاتف، مع دعم فني بنظام التذاكر واتفاقيات مستوى خدمة SLA.
 > A Sudanese software solutions company based in Khartoum, building ERP, point-of-sale (POS), HR systems, and web/mobile applications, with ticket-based technical support.
 
 ## الصفحات
