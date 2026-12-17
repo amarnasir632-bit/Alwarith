@@ -20,6 +20,13 @@
 </head>
 <body>
   <div id="loading">جارٍ تحميل وهج…</div>
+  <script>
+    // شبكة ضعيفة: لو طال التحميل قل للمستخدم بدل صمت لا ينتهي.
+    setTimeout(function () {
+      var el = document.getElementById('loading');
+      if (el) el.textContent = 'التحميل بطيء بسبب الشبكة… انتظر قليلاً، وإن طال أكثر حدّث الصفحة.';
+    }, 25000);
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

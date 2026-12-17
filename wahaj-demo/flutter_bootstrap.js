@@ -35,8 +35,16 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"5a2a6a42cce67f965cf540fcecf616faca624aa1","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
 
+
+// CanvasKit من نفس موقعنا لا من CDN قوقل (gstatic):
+// الشبكة الضعيفة أو المحجوبة في السودان كانت توقف التطبيق
+// على «جارٍ تحميل وهج…» لأن المحرك يُجلب من الخارج.
+// مجلد canvaskit/ موجود أصلاً في ناتج البناء بجانب الصفحة.
 _flutter.loader.load({
   serviceWorkerSettings: {
-    serviceWorkerVersion: "4148598597" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
-  }
+    serviceWorkerVersion: "1704004327" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+  },
+  config: {
+    canvasKitBaseUrl: "canvaskit",
+  },
 });
