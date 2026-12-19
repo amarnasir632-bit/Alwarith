@@ -1,34 +1,21 @@
-# شركة الوارث التقنية | AL WARITH Tech Company
+# الوارث تك | AL Warith TECH
 
-> شركة الوارث التقنية — شركة سودانية للحلول البرمجية والتحول الرقمي، مقرها الخرطوم. تبني أنظمة ERP ونقاط بيع (POS) وموارد بشرية وتطبيقات ويب وهاتف، مع دعم فني بنظام التذاكر واتفاقيات مستوى خدمة SLA.
-> A Sudanese software solutions company based in Khartoum, building ERP, point-of-sale (POS), HR systems, and web/mobile applications, with ticket-based technical support.
+> الوارث تك (AL Warith TECH)، شركة تقنية للحلول البرمجية مقرها أوغندا. تبني أنظمة عربية للإدارة ونقاط البيع والتعليم وإدارة المحتوى.
+
+> AL Warith TECH is a Sudanese software company based in Uganda building Arabic ERP, POS, education, and content systems.
 
 ## الصفحات
-- الرئيسية: https://alwarithtech.com/
-- وهج — نظام نقاط بيع وإدارة محلات (ديمو وتحميل): https://alwarithtech.com/wahaj.html
-- DSACMS للمبرمجين (مفتوح المصدر): https://alwarithtech.com/dsacms-developers.html
-
-## الخدمات
-- تطوير الأنظمة الإدارية وERP: مخزون ومشتريات، محاسبة وتقارير مالية، موارد بشرية ومرتبات.
-- تطبيقات الهواتف والويب بواجهات عربية RTL احترافية.
-- الربط والتكامل البرمجي API وبوابات الدفع الإلكترونية.
-- التحول الرقمي والأتمتة للمؤسسات والشركات.
-- الدعم الفني والصيانة المستمرة وتحديثات الأمان والنسخ الاحتياطية.
-- برمجيات خاصة بحسب الطلب من تحليل المتطلبات حتى التسليم والتدريب.
-
-## المنتجات الجاهزة
-- وهج: نظام نقاط بيع وإدارة محلات عربي، ديمو في المتصفح وتحميل لأندرويد وويندوز ولينكس من https://alwarithtech.com/wahaj.html
-- نظام ERP الشامل لإدارة المبيعات والحسابات والمخازن والمشتريات، متعدد العملات.
-- نظام نقاط البيع (POS) للمحلات والسوبرماركت والمطاعم، يعمل مع أو بدون اتصال دائم، مع طباعة الفواتير وقارئات الباركود.
-- نظام إدارة الموارد البشرية والمرتبات وفق قوانين العمل المحلية.
-
-## الأنظمة
-- DSACMS: نظام إدارة محتوى دعوي يعمل فعلياً على mohamedalahadi.com، ونسخته مفتوحة المصدر بترخيص MIT. تفاصيل المبرمجين: https://alwarithtech.com/dsacms-developers.html
-- الإسناد الأكاديمي: منصة تعليمية عربية للمنهج السوداني (قيد الاكتمال).
-- شريطك Shareetak: نظام نقاط بيع للصيدليات مع بحث المواطن عن توفر الدواء (قيد التطوير).
+- [الرئيسية](https://alwarithtech.com/)
+- [من نحن](https://alwarithtech.com/about.html)
+- [المشاريع](https://alwarithtech.com/projects.html)
+- [وهج](https://alwarithtech.com/wahaj-project.html) — تحت الصيانة؛ التحميل والديمو متوقفان مؤقتًا.
+- [الإسناد الأكاديمي](https://alwarithtech.com/alesnad-project.html) — نسخة تجريبية قيد الاكتمال.
+- [شريطك](https://alwarithtech.com/shareetak-project.html) — قيد التطوير، لم يُطلق تجاريًا.
+- [DSACMS للمبرمجين](https://alwarithtech.com/dsacms-developers.html)
+- [الأسئلة الشائعة](https://alwarithtech.com/faq.html)
+- [English](https://alwarithtech.com/en.html)
 
 ## التواصل
 - البريد: info@alwarithtech.com
-- واتساب: +256794199496
-- إنستغرام: https://www.instagram.com/alwarithtech
-- الموقع: https://alwarithtech.com/
+- واتساب: +256794199496 (رقم الشركة الرسمي برمز أوغندا، ومقر الشركة أوغندا)
+- GitHub: https://github.com/amarnasir632-bit/Alwarith
