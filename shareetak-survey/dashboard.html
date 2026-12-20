@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261220g">
+<link rel="stylesheet" href="assets/style.css?v=20261220h">
 </head>
 <body>
 <div class="wrap wide">
@@ -81,6 +81,7 @@
   </section>
   <nav class="dash-tabs" role="tablist" aria-label="أقسام لوحة الإدارة">
     <button type="button" role="tab" data-tab="overview" aria-selected="true">نظرة عامة</button>
+    <button type="button" role="tab" data-tab="race" aria-selected="false">السباق</button>
     <button type="button" role="tab" data-tab="responses" aria-selected="false">الردود</button>
     <button type="button" role="tab" data-tab="team" aria-selected="false" class="admin-only">الفريق والدعوات</button>
     <button type="button" role="tab" data-tab="settings" aria-selected="false" class="admin-only">إعدادات الاستبيان</button>
@@ -141,6 +142,19 @@
     </div>
   </section>
 
+  </div>
+  <div class="tab-panel hidden" data-panel="race" role="tabpanel">
+    <section class="card" aria-label="مسابقة الفريق">
+      <h2>السباق — من جاب ردود أكثر؟</h2>
+      <p class="note">رابطك الشخصي للاستبيان: كل رد يصل عبره يُحسب لك،
+        ونفس رقم الهاتف لا يُحسب لك أكثر من مرة.</p>
+      <div class="filters">
+        <input type="text" id="myRefLink" readonly dir="ltr"
+          style="text-align:left;flex:1;min-width:220px" value="جارٍ تجهيز رابطك…">
+        <button class="btn gold small" id="copyRefBtn" type="button">نسخ رابطي</button>
+      </div>
+      <div id="leaderboardArea"><p class="empty">جارٍ تحميل الترتيب…</p></div>
+    </section>
   </div>
   <div class="tab-panel hidden" data-panel="responses" role="tabpanel">
   <section class="card admin-only">
@@ -226,8 +240,8 @@
   </div>
   <footer>مشروع شريطك — برعاية الوارث</footer>
 </div>
-<script src="assets/store.js?v=20261220g"></script>
-<script src="assets/auth.js?v=20261220g"></script>
-<script src="assets/dashboard.js?v=20261220g"></script>
+<script src="assets/store.js?v=20261220h"></script>
+<script src="assets/auth.js?v=20261220h"></script>
+<script src="assets/dashboard.js?v=20261220h"></script>
 </body>
 </html>

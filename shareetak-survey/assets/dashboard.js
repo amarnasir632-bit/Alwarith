@@ -9,7 +9,7 @@
   function $(id) { return document.getElementById(id); }
 
   /* تبويبات الأقسام: قسم واحد ظاهر، والمدير فقط يرى تبويبات الإدارة */
-  var TAB_NAMES = ["overview", "responses", "team", "settings", "log"];
+  var TAB_NAMES = ["overview", "race", "responses", "team", "settings", "log"];
   function showTab(name) {
     if (TAB_NAMES.indexOf(name) < 0) name = "overview";
     if (!IS_ADMIN && ["team", "settings", "log"].indexOf(name) >= 0) name = "overview";
@@ -53,7 +53,8 @@
   }
 
   var FIELDS = [
-    ["createdAt", "التاريخ"], ["source", "المصدر"], ["pharmacy", "الصيدلية"],
+    ["createdAt", "التاريخ"], ["source", "المصدر"],
+    ["referredByName", "أُحيل بواسطة"], ["pharmacy", "الصيدلية"],
     ["neighborhood", "الحي"], ["whatsapp", "واتساب"], ["stockMethod", "إدارة المخزون"],
     ["biggestProblem", "أكبر مشكلة"], ["dailySales", "المبيعات اليومية"],
     ["devices", "الأجهزة"], ["publishConsent", "موافقة النشر"],
@@ -82,7 +83,7 @@
     ["topPriority", "أهم ميزة"]
   ];
 
-  var CORE_COUNT = 13;
+  var CORE_COUNT = 14;
   var SRS_KEYS = FIELDS.slice(CORE_COUNT).map(function (f) { return f[0]; });
   function completeness(r) {
     var known = SRS_KEYS.filter(function (k) { return val(r[k]); }).length;
@@ -243,10 +244,52 @@
     trend($("trendDaily"), real);
   }
 
+  /* مسابقة الفريق: رابطي الشخصي + لوحة الترتيب (مدير ومشاهد) */
+  var refLoading = false;
+  function loadLeaderboard() {
+    if (refLoading || !$("leaderboardArea")) return;
+    refLoading = true;
+    S.api("/api/referral/leaderboard").then(function (d) {
+      var link = location.origin +
+        location.pathname.replace(/dashboard\.html$/, "") + "?ref=" + d.me.ref;
+      $("myRefLink").value = link;
+      var medals = ["الأول", "الثاني", "الثالث"];
+      var lanes = (d.rows || []).map(function (m) {
+        return { rank: m.rank, name: m.name + (m.username === d.me.username ? " — أنت" : ""),
+          count: m.count, percent: m.percent, mine: m.username === d.me.username };
+      });
+      lanes.push({ rank: "—", name: "مباشر (بدون رابط عضو)",
+        count: d.direct.count, percent: d.direct.percent, direct: true });
+      var max = Math.max(1, Math.max.apply(null, lanes.map(function (l) { return l.count; })));
+      $("leaderboardArea").innerHTML = lanes.map(function (l) {
+        var w = Math.round(l.count / max * 100);
+        return '<div style="margin-top:14px">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+          "<strong>" + (l.rank === "—" ? "" : "المركز " + l.rank + " · ") + esc(l.name) +
+          (l.count && medals[l.rank - 1] ? " (" + medals[l.rank - 1] + ")" : "") + "</strong>" +
+          "<span>" + l.count + " رد · " + l.percent + "٪</span></div>" +
+          '<div style="height:22px;border-radius:999px;background:#e8eef6;overflow:hidden;margin-top:5px" ' +
+          'role="img" aria-label="' + esc(l.name) + ": " + l.count + ' رد">' +
+          '<div style="height:100%;width:' + Math.max(l.count ? 6 : 0, w) + "%;border-radius:999px;" +
+          "background:" + (l.direct ? "#94a3b8" : l.mine ? "#f2a541" : "#0E7BFF") +
+          ';transition:width .6s"></div></div></div>';
+      }).join("") +
+        '<p class="note">المجموع ' + d.total +
+        " ردًا حقيقيًا. الشريط الأطول هو المتقدم، والنسبة من مجموع الردود الحقيقية.</p>";
+    }).catch(function () {
+      $("leaderboardArea").innerHTML =
+        '<p class="empty">تعذر تحميل الترتيب — حدّث الصفحة.</p>';
+    }).then(function () { refLoading = false; });
+  }
+  if ($("copyRefBtn")) $("copyRefBtn").addEventListener("click", function () {
+    copyText($("myRefLink").value, this);
+  });
+
   function render() {
     var all = S.all(), rows = filtered();
     var real = all.filter(function (r) { return !r.demo; });
     renderAnalytics(all, real);
+    loadLeaderboard();
 
     var hoods = Array.from(new Set(all.map(function (r) { return r.neighborhood; }).filter(Boolean)));
     var cur = $("fNeighborhood").value;
@@ -274,7 +317,9 @@
           + ' <span class="badge">' + comp + "</span>";
         return "<tr>" + FIELDS.slice(0, CORE_COUNT).map(function (f) {
           var v = f[0] === "createdAt" ? String(r.createdAt || "").slice(0, 10)
-            : f[0] === "source" ? esc(r.source) + badge : esc(val(r[f[0]]));
+            : f[0] === "source" ? esc(r.source) + badge
+            : f[0] === "referredByName" ? esc(r.referredByName || "مباشر")
+            : esc(val(r[f[0]]));
           return '<td data-lbl="' + f[1] + '">' + v + "</td>";
         }).join("") +
         '<td data-lbl="تفاصيل SRS">' + (srs || "—") + "</td>" +

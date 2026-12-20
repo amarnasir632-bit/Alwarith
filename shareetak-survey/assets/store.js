@@ -57,9 +57,10 @@
       return Promise.all([refreshResponses(), refreshSettings()]);
     },
     all: function () { return cache; },
-    add: function (r, inviteCode, honeypot) {
+    add: function (r, inviteCode, honeypot, ref) {
       return api("/api/public/responses", { method: "POST",
-        body: { response: r, inviteCode: inviteCode || "", website: honeypot || "" } });
+        body: { response: r, inviteCode: inviteCode || "", website: honeypot || "",
+          ref: ref || "" } });
     },
     remove: function (id) {
       return api("/api/responses/" + encodeURIComponent(id), { method: "DELETE" })

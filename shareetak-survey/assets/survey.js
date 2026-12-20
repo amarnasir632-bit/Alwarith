@@ -256,6 +256,10 @@
   });
   var sb=$("startBtn"); if(sb) sb.addEventListener("click",function(){ $("formArea").scrollIntoView({behavior:"smooth"}); var p=$("pharmacy"); if(p) setTimeout(function(){p.focus({preventScroll:true});},400); });
   var urlInvite = new URLSearchParams(location.search).get("invite");
+  /* مسابقة الفريق: رابط إحالة شخصي ?ref=username */
+  var urlRef = new URLSearchParams(location.search).get("ref");
+  if (urlRef) sessionStorage.setItem("shareetak_ref", urlRef.trim().toLowerCase());
+  var refCode = sessionStorage.getItem("shareetak_ref") || "";
   /* حالة الإغلاق/الدعوة من الخادم، وهو من يفرضهما عند الإرسال */
   S.initPublic().then(function () {
     settings = S.getSettings();
@@ -351,7 +355,7 @@
     if (skipBtn) { skipBtn.disabled = true; skipBtn.textContent = "جارٍ الإرسال…"; }
     var hp = $("website") ? $("website").value : "";
     var answered = srsAnswered();
-    S.add(payload, inviteCode, hp).then(function () {
+    S.add(payload, inviteCode, hp, refCode).then(function () {
       S.clearDraft();
       var contactLine = state.trialReadiness === "لا"
         ? "شكرًا لوقتك، وإجابتك بتساعدنا نبني النظام صح."
