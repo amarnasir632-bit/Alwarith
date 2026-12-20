@@ -103,7 +103,37 @@
           $("loginMsg").textContent = e;
           $("loginBox").classList.remove("hidden");
         });
+      /* اسم المستخدم: تحقق فوري واقتراح من الاسم الأول */
+      var usernameTouched = false;
+      function suggestUsername() {
+        var first = $("invName").value.trim().split(/\s+/)[0] || "";
+        return first.toLowerCase().replace(/[^a-z0-9_.-]/g, "");
+      }
+      function checkUsername(showEmpty) {
+        var v = $("invUsername").value, err = $("invUsernameErr");
+        var msg = "";
+        if (!v && showEmpty) msg = "اكتب اسم مستخدم قصيرًا بالإنجليزية، مثال: ghaidaa";
+        else if (/\s/.test(v)) msg = "اسم المستخدم بدون مسافات — اكتب كلمة واحدة قصيرة، مثال: ghaidaa";
+        else if (v && !/^[a-zA-Z0-9_.-]+$/.test(v))
+          msg = "حروف إنجليزية وأرقام فقط، بدون علامات خاصة، مثال: ghaidaa";
+        else if (v && v.length < 3) msg = "اسم المستخدم 3 أحرف على الأقل.";
+        else if (v.length > 30) msg = "اسم المستخدم طويل — اختصره إلى 30 حرفًا أو أقل.";
+        err.textContent = msg;
+        err.classList.toggle("show", !!msg);
+        $("invUsername").setAttribute("aria-invalid", msg ? "true" : "false");
+        return !msg && !!v;
+      }
+      $("invName").addEventListener("input", function () {
+        if (usernameTouched) return;
+        var sug = suggestUsername();
+        if (sug) { $("invUsername").value = sug; checkUsername(false); }
+      });
+      $("invUsername").addEventListener("input", function () {
+        usernameTouched = true;
+        checkUsername(false);
+      });
       $("inviteAcceptBtn").addEventListener("click", function () {
+        if (!checkUsername(true)) { $("invUsername").focus(); return; }
         if ($("invPassword").value.length < 6) {
           $("inviteAcceptMsg").textContent =
             "كلمة المرور 6 أحرف على الأقل، اختر كلمة بسيطة تتذكرها.";
@@ -111,7 +141,7 @@
         }
         S.api("/api/public/invite/accept", { method: "POST", body: {
           token: inviteToken, name: $("invName").value,
-          username: $("invUsername").value, password: $("invPassword").value } })
+          username: $("invUsername").value.trim().toLowerCase(), password: $("invPassword").value } })
           .then(function () {
             $("inviteAcceptBox").classList.add("hidden");
             $("loginBox").classList.remove("hidden");
