@@ -128,6 +128,8 @@
         <option>نعم</option><option>ربما</option><option>لا</option></select>
       <select id="fSource"><option value="">المصدر: الكل</option>
         <option>صفحة الاستبيان</option><option>Google Forms</option><option>تجريبي</option></select>
+      <select id="fComplete"><option value="">اكتمال SRS: الكل</option>
+        <option>مكتمل SRS</option><option>جزئي</option><option>أساسي فقط</option></select>
     </div>
     <div class="toolbar">
       <button class="btn primary small" id="exportCsv" type="button">تصدير CSV (المعروض)</button>
@@ -136,6 +138,11 @@
       <a class="btn ghost small" href="index.html" style="flex:none">فتح الاستبيان</a>
     </div>
     <div id="tableArea"></div>
+    <h3 style="margin-top:16px">قالب رسالة متابعة واتساب (لمن أكمل الأساسي فقط)</h3>
+    <p class="note">انسخه وعدّل اسم الصيدلية، أو استخدم زر «رسالة متابعة» بجانب كل رد لنسخ نسخة جاهزة باسمه.</p>
+    <textarea id="followTemplate" readonly rows="5" style="width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#f7f9fc">السلام عليكم، معاك فريق شريطك. شكرًا لتعبئة الاستبيان الأساسي عن صيدلية {الصيدلية}. باقي عندنا أسئلة قصيرة — دقيقة واحدة تقريبًا — إجاباتها بتحدد شكل النظام المناسب لشغلكم: البيع بالشريط أو العلبة، الدين، التنبيهات، والصلاحيات. ممكن أكملها معاك هسي هنا في الواتساب؟</textarea>
+    <div class="toolbar"><button class="btn gold small" id="copyTemplateBtn" type="button">نسخ القالب</button>
+    <span id="copyTemplateMsg" role="status"></span></div>
   </section>
 
 

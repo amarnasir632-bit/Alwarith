@@ -51,7 +51,7 @@
 
   <div id="formArea" class="hidden">
     <div class="progress"><i id="bar"></i></div>
-    <div class="step-label" id="stepLabel">الخطوة 1 من 3 — بيانات الصيدلية</div>
+    <div class="step-label" id="stepLabel">الخطوة 1 من 5 — بيانات الصيدلية</div>
 
     <!-- الخطوة 1 -->
     <section class="card step" data-step="1">
@@ -123,9 +123,39 @@
           <button type="button" class="chip">ربما</button>
           <button type="button" class="chip">لا</button>
         </div><div class="err" id="err-trialReadiness">اختر استعدادك للتجربة.</div></div>
-      <details class="srs">
-        <summary>تفاصيل إضافية تساعدنا نبني النظام صح (اختياري)</summary>
-        <p class="note">تجاوزها عادي، الإرسال ما بيقيف عليها. لكن كل إجابة هنا بتختصر علينا أسئلة لاحقًا.</p>
+
+      <label class="consent">
+        <input type="checkbox" id="contactConsent">
+        <span>أوافق على تواصل فريق شريطك معي عبر واتساب بخصوص التجربة.</span>
+      </label>
+      <div class="err" id="err-contactConsent">لازم توافق على التواصل عشان نقدر نعرض عليك التجربة.</div>
+      <div class="actions">
+        <button class="btn ghost" data-back type="button">رجوع</button>
+        <button class="btn primary" id="next3" type="button">التالي</button>
+      </div>
+    </section>
+
+    <!-- خطوة الحافز -->
+    <section class="card step hidden" data-step="4">
+      <h2>خلصت الأساسي، شكرًا ليك</h2>
+      <p>إجاباتك دي بتحدد شكل النظام: البيع بالشريط أو العلبة، الدين،
+         التنبيهات، والصلاحيات — كل إجابة هنا بتختصر علينا أسئلة لاحقًا
+         وبتخلي النظام مناسب لشغل صيدليتك فعلًا.</p>
+      <p><strong>دقيقة إضافية تقريبًا</strong> بتكفي أغلب الأسئلة، وكلها
+         اختيار برقائق بدون كتابة. ولو وقتك ضيق، أرسل الأساسي هسي
+         وحنتواصل معاك.</p>
+      <div class="actions" style="flex-direction:column">
+        <button class="btn primary" id="completeSrsBtn" type="button">أكمل التفاصيل — دقيقة إضافية</button>
+        <button class="btn ghost" id="skipSrsBtn" type="button" style="flex:none">تخطي وإرسال الأساسي فقط</button>
+      </div>
+      <div class="actions"><button class="btn ghost" data-back type="button">رجوع</button></div>
+    </section>
+
+    <!-- خطوة SRS الاختيارية -->
+    <section class="card step hidden" data-step="5">
+      <h2>تفاصيل إضافية تساعدنا نبني النظام صح</h2>
+      <p class="note" id="srsProgress" role="status"></p>
+      <div class="progress"><i id="srsBar" style="width:0%"></i></div>
         <div class="q"><span class="qlabel">البيع بالشريط ولا العلبة؟</span>
           <div class="chips" data-field="sellUnit">
             <button type="button" class="chip">بالشريط</button><button type="button" class="chip">بالعلبة</button><button type="button" class="chip">الاثنان</button>
@@ -231,13 +261,6 @@
           <div class="chips" data-field="reports" data-multi="1">
             <button type="button" class="chip">مبيعات يومية</button><button type="button" class="chip">أرباح</button><button type="button" class="chip">ديون</button><button type="button" class="chip">قرب الصلاحية</button><button type="button" class="chip">الأكثر مبيعًا</button>
           </div></div>
-      </details>
-
-      <label class="consent">
-        <input type="checkbox" id="contactConsent">
-        <span>أوافق على تواصل فريق شريطك معي عبر واتساب بخصوص التجربة.</span>
-      </label>
-      <div class="err" id="err-contactConsent">لازم توافق على التواصل عشان نقدر نعرض عليك التجربة.</div>
       <div class="actions">
         <button class="btn ghost" data-back type="button">رجوع</button>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none">
@@ -248,8 +271,8 @@
 
   <section class="card success hidden" id="success">
     <div class="tick">✓</div>
-    <h2>وصل ردك، شكرًا ليك</h2>
-    <p>حنتواصل معاك عبر واتساب خلال أسبوع لعرض تجربة النظام على صيدليتك.</p>
+    <h2 id="successTitle">وصل ردك، شكرًا ليك</h2>
+    <p id="successText">حنتواصل معاك عبر واتساب خلال أسبوع لعرض تجربة النظام على صيدليتك.</p>
     <div class="actions">
       <a class="btn gold" id="waShare" target="_blank" rel="noopener"
          href="https://wa.me/?text=%D8%B4%D8%A7%D8%B1%D9%83%D8%AA%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86%20%D8%B4%D8%B1%D9%8A%D8%B7%D9%83%20%D9%84%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA">شارك عبر واتساب</a>

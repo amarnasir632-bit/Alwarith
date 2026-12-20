@@ -34,14 +34,24 @@
     ["topPriority", "أهم ميزة"]
   ];
 
+  var SRS_KEYS = FIELDS.slice(11).map(function (f) { return f[0]; });
+  function completeness(r) {
+    var known = SRS_KEYS.filter(function (k) { return val(r[k]); }).length;
+    var extraCount = r.extra ? Object.keys(r.extra).filter(function (k) { return r.extra[k]; }).length : 0;
+    if (known >= 20 || extraCount >= 10) return "مكتمل SRS";
+    if (known > 0 || extraCount > 0) return "جزئي";
+    return "أساسي فقط";
+  }
   function filtered() {
     var q = $("fSearch").value.trim(), n = $("fNeighborhood").value,
-        p = $("fPublish").value, t = $("fTrial").value, src = $("fSource").value;
+        p = $("fPublish").value, t = $("fTrial").value, src = $("fSource").value,
+        comp = $("fComplete") ? $("fComplete").value : "";
     return S.all().filter(function (r) {
       if (n && r.neighborhood !== n) return false;
       if (p && r.publishConsent !== p) return false;
       if (t && r.trialReadiness !== t) return false;
       if (src && r.source !== src) return false;
+      if (comp && completeness(r) !== comp) return false;
       if (q && (r.pharmacy + " " + r.neighborhood + " " + r.whatsapp).indexOf(q) < 0) return false;
       return true;
     }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
@@ -95,16 +105,29 @@
             .map(function (k) { return esc(k) + ": " + esc(r.extra[k]); }).join("<br>");
           if (extraHtml) srs += (srs ? "<br>" : "") + extraHtml;
         }
-        var badge = r.demo ? ' <span class="badge demo">تجريبي</span>'
-          : r.source === "Google Forms" ? ' <span class="badge imported">Google Forms</span>' : "";
+        var comp = completeness(r);
+        var badge = (r.demo ? ' <span class="badge demo">تجريبي</span>'
+          : r.source === "Google Forms" ? ' <span class="badge imported">Google Forms</span>' : "")
+          + ' <span class="badge">' + comp + "</span>";
         return "<tr>" + FIELDS.slice(0, 11).map(function (f) {
           var v = f[0] === "createdAt" ? String(r.createdAt || "").slice(0, 10)
             : f[0] === "source" ? esc(r.source) + badge : esc(val(r[f[0]]));
           return '<td data-lbl="' + f[1] + '">' + v + "</td>";
         }).join("") +
         '<td data-lbl="تفاصيل SRS">' + (srs || "—") + "</td>" +
-        (IS_ADMIN ? '<td><button class="btn danger small" data-del="' + r.id + '" type="button">حذف</button></td>' : "<td></td>") + "</tr>";
+        '<td>' + (comp !== "مكتمل SRS"
+            ? '<button class="btn gold small" data-follow="' + esc(r.pharmacy) + '" type="button">رسالة متابعة</button> ' : "")
+          + (IS_ADMIN ? '<button class="btn danger small" data-del="' + r.id + '" type="button">حذف</button>' : "") + "</td></tr>";
       }).join("") + "</tbody></table>";
+    document.querySelectorAll("[data-follow]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = $("followTemplate").value.replace("{الصيدلية}", b.dataset.follow);
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = "اتنسخت الرسالة";
+          setTimeout(function () { b.textContent = "رسالة متابعة"; }, 2000);
+        }).catch(function () { prompt("انسخ الرسالة:", text); });
+      });
+    });
     document.querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (confirm("حذف هذا الرد نهائيًا؟")) {
@@ -115,8 +138,14 @@
     });
   }
 
-  ["fSearch", "fNeighborhood", "fPublish", "fTrial", "fSource"].forEach(function (id) {
+  ["fSearch", "fNeighborhood", "fPublish", "fTrial", "fSource", "fComplete"].forEach(function (id) {
     $(id).addEventListener("input", render);
+  });
+  $("copyTemplateBtn").addEventListener("click", function () {
+    navigator.clipboard.writeText($("followTemplate").value).then(function () {
+      $("copyTemplateMsg").textContent = "اتنسخ القالب.";
+    }).catch(function () { $("followTemplate").select(); document.execCommand("copy");
+      $("copyTemplateMsg").textContent = "اتنسخ القالب."; });
   });
   $("deleteDemo").addEventListener("click", function () {
     if (confirm("حذف الردود التجريبية فقط؟ الردود الحقيقية والمستوردة لن تُمس.")) {

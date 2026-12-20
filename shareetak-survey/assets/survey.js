@@ -4,7 +4,25 @@
   var S = window.ShareetakStore;
   var state = S.loadDraft();
   var step = 1;
-  var labels = { 1: "بيانات الصيدلية", 2: "شغلك اليومي", 3: "التجربة والنشر" };
+  var labels = { 1: "بيانات الصيدلية", 2: "شغلك اليومي", 3: "التجربة والنشر",
+    4: "تفاصيل إضافية اختيارية", 5: "تفاصيل إضافية" };
+  var SRS_FIELDS = ["sellUnit","creditSales","discounts","alerts","barcode",
+    "itemsCount","staffCount","rolesNeeded","internetOutage","powerOutage",
+    "backupMethod","publishPrices","chronicList","respondentRole","branchesCount",
+    "citizenInquiries","paymentMethods","receiptPrinting","returnsHandling",
+    "supplierReceiving","initialStockSource","publishQuantity",
+    "medicineReservation","expiryAlertLead","topPriority","reports"];
+  function srsAnswered() {
+    return SRS_FIELDS.filter(function (f) {
+      var v = state[f]; return Array.isArray(v) ? v.length > 0 : !!v;
+    }).length;
+  }
+  function renderSrsProgress() {
+    var n = srsAnswered(), total = SRS_FIELDS.length;
+    if ($("srsProgress")) $("srsProgress").textContent =
+      "أجبت على " + n + " من " + total + " سؤالًا إضافيًا — كل إجابة بتفرق، والباقي اختياري.";
+    if ($("srsBar")) $("srsBar").style.width = Math.round(n / total * 100) + "%";
+  }
   var settings = { open: true, inviteHash: "" };
   var inviteOk = false;
   var inviteCode = sessionStorage.getItem("shareetak_invite_code") || "";
@@ -27,8 +45,9 @@
     document.querySelectorAll(".step").forEach(function (s) {
       s.classList.toggle("hidden", +s.dataset.step !== n);
     });
-    $("bar").style.width = (n / 3 * 100) + "%";
-    $("stepLabel").textContent = "الخطوة " + n + " من 3 — " + labels[n];
+    $("bar").style.width = (n / 5 * 100) + "%";
+    $("stepLabel").textContent = "الخطوة " + n + " من 5 — " + labels[n];
+    if (n === 5) renderSrsProgress();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -61,6 +80,7 @@
         }
         showErr(field, false);
         saveDraft();
+        renderSrsProgress();
       });
     });
   });
@@ -134,12 +154,19 @@
     b.addEventListener("click", function () { goto(step - 1); });
   });
 
-  $("submitBtn").addEventListener("click", function () {
-    if (!applyGate()) return; /* أُغلق أو فُعّل كود أثناء التعبئة */
+  function validStep3() {
     saveDraft();
     var ok = validChips(["devices", "publishConsent", "trialReadiness"]);
     ok = showErr("contactConsent", !state.contactConsent) && ok;
-    if (!ok) return;
+    return ok;
+  }
+  $("next3").addEventListener("click", function () { if (validStep3()) goto(4); });
+  $("completeSrsBtn").addEventListener("click", function () { goto(5); });
+  $("skipSrsBtn").addEventListener("click", function () { submit(); });
+  $("submitBtn").addEventListener("click", function () { submit(); });
+  function submit() {
+    if (!applyGate()) return; /* أُغلق أو فُعّل كود أثناء التعبئة */
+    if (!validStep3()) { goto(3); return; }
     var payload = {
       pharmacy: state.pharmacy, neighborhood: state.neighborhood,
       whatsapp: S.normalizePhone(state.whatsapp),
@@ -162,17 +189,32 @@
       publishQuantity: state.publishQuantity || "", medicineReservation: state.medicineReservation || "",
       expiryAlertLead: state.expiryAlertLead || "", topPriority: state.topPriority || ""
     };
-    var btn = $("submitBtn");
+    var btn = $("submitBtn"), skipBtn = $("skipSrsBtn");
     btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+    if (skipBtn) { skipBtn.disabled = true; skipBtn.textContent = "جارٍ الإرسال…"; }
     var hp = $("website") ? $("website").value : "";
+    var answered = srsAnswered();
     S.add(payload, inviteCode, hp).then(function () {
       S.clearDraft();
+      if (answered >= 20) {
+        $("successTitle").textContent = "وصل ردك كاملًا، شكرًا ليك";
+        $("successText").textContent = "أكملت التفاصيل الإضافية (" + answered +
+          " إجابة) — دي بتحدد شكل النظام فعلًا. حنتواصل معاك عبر واتساب خلال أسبوع لعرض التجربة.";
+      } else if (answered > 0) {
+        $("successTitle").textContent = "وصل ردك، شكرًا ليك";
+        $("successText").textContent = "أجبت على " + answered +
+          " من الأسئلة الإضافية. حنتواصل معاك عبر واتساب خلال أسبوع، وممكن نكمل الباقي معاك وقتها.";
+      } else {
+        $("successTitle").textContent = "وصل ردك الأساسي، شكرًا ليك";
+        $("successText").textContent = "حنتواصل معاك عبر واتساب خلال أسبوع لعرض تجربة النظام، وممكن نسألك وقتها عن تفاصيل إضافية قصيرة.";
+      }
       $("formArea").classList.add("hidden");
       $("success").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }).catch(function (e) {
       btn.disabled = false; btn.textContent = "إرسال الرد";
+      if (skipBtn) { skipBtn.disabled = false; skipBtn.textContent = "تخطي وإرسال الأساسي فقط"; }
       alert(typeof e === "string" ? e : "تعذر إرسال الرد. تحقق من الإنترنت وحاول مرة أخرى.");
     });
-  });
+  }
 })();
