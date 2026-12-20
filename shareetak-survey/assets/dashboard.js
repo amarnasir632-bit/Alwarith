@@ -477,9 +477,9 @@
     S.api("/api/invites").then(function (d) {
       var rows = d.invites || [];
       $("invitesArea").innerHTML = rows.length ?
-        "<table><thead><tr><th>الدور</th><th>أنشأها</th><th>تنتهي</th><th></th></tr></thead><tbody>" +
+        "<table><thead><tr><th>العنوان</th><th>الدور</th><th>أنشأها</th><th>تنتهي</th><th></th></tr></thead><tbody>" +
         rows.map(function (r) {
-          return "<tr><td>" + esc(r.role) + (r.expired ? " (منتهية)" : "") +
+          return "<tr><td>" + esc(r.title || "—") + "</td><td>" + esc(r.role) + (r.expired ? " (منتهية)" : "") +
             "</td><td>" + esc(r.created_by) + "</td><td>" +
             esc(String(r.expires_at).replace("T", " ").slice(0, 16)) +
             '</td><td><button class="btn danger small" data-invite-cancel="' +
@@ -535,22 +535,41 @@
             links.length + ') — انسخها الآن:</strong>' +
             '<button class="btn primary small" id="copyAllInvitesBtn" type="button">نسخ الكل</button></div>' +
             links.map(function (link, i) {
-              return '<div style="margin-top:10px"><strong>الرابط ' +
-                (ORDINALS[i] || (i + 1)) + '</strong>' +
-                '<div class="filters" style="margin-top:4px">' +
+              return '<div style="margin-top:12px">' +
+                '<label style="font-weight:800;color:var(--burgundy)">عنوان الرابط ' +
+                '<span class="hint" style="font-weight:400;color:var(--muted)">(عدّله كما تريد، يُحفظ مع الدعوة)</span></label>' +
+                '<input type="text" data-invite-title="' + i + '" maxlength="80" ' +
+                'style="margin-top:4px" value="الرابط ' + (ORDINALS[i] || (i + 1)) + '">' +
+                '<div class="filters" style="margin-top:6px">' +
                 '<input type="text" readonly dir="ltr" style="text-align:left;flex:1;min-width:220px" value="' +
                 esc(link) + '">' +
                 '<button class="btn gold small" type="button" data-copy-invite="' + i +
                 '">نسخ</button></div></div>';
             }).join("");
+          function inviteTitle(i) {
+            var input = document.querySelector('[data-invite-title="' + i + '"]');
+            var t = input ? input.value.trim() : "";
+            return t || ("الرابط " + (ORDINALS[i] || (i + 1)));
+          }
+          document.querySelectorAll("[data-invite-title]").forEach(function (input) {
+            input.addEventListener("change", function () {
+              var inv = list[+input.dataset.inviteTitle];
+              if (!inv || !inv.id) return;
+              S.api("/api/invites/" + encodeURIComponent(inv.id) + "/title",
+                { method: "POST", body: { title: input.value.trim() } })
+                .then(function () { renderInvites(); })
+                .catch(function () {});
+            });
+          });
           document.querySelectorAll("[data-copy-invite]").forEach(function (b) {
             b.addEventListener("click", function () {
-              copyText(links[+b.dataset.copyInvite], b);
+              var i = +b.dataset.copyInvite;
+              copyText(inviteTitle(i) + "\n" + links[i], b);
             });
           });
           $("copyAllInvitesBtn").addEventListener("click", function () {
             copyText(links.map(function (link, i) {
-              return "الرابط " + (ORDINALS[i] || (i + 1)) + "\n" + link;
+              return inviteTitle(i) + "\n" + link;
             }).join("\n\n"), this);
           });
           renderInvites(); A.refreshTeam().then(renderLog);
