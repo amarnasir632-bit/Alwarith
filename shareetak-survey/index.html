@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- رابط خاص غير مدرج: لا يظهر في موقع الوارث ولا يُفهرس -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>شريطك | Shareetak — استبيان الصيدليات في بحري</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark"><img src="assets/alwarith-logo.svg" alt="شعار الوارث تك" width="40" height="40"></div>
+    <div><div class="name">الوارث تك | AL Warith TECH</div><div class="sub">راعي مشروع شريطك | Shareetak لاستبيان الصيدليات</div></div>
+  </div>
+
+  <section class="hero">
+    <h1>للصيدليات في بحري</h1>
+    <p>بنبني نظام نقاط بيع ومخزون للصيدلية، وبحث توفر أدوية للمواطنين،
+       كمشروع تخرج وخدمة مجتمع. رأيك بيحدد شكل النظام قبل ما يتبني.</p>
+    <span class="promise">دقيقتين بس — 8 أسئلة</span>
+  </section>
+
+  <div class="privacy">
+    <strong>خصوصيتك محفوظة:</strong> بياناتك ما بتتنشر، ونشر توفر الأدوية
+    بيكون بموافقة صيدليتك فقط. حنتواصل معاك خلال أسبوع من ردك لعرض التجربة.
+  </div>
+
+  <section class="card hidden" id="closedGate">
+    <h2>الاستبيان مغلق حاليًا</h2>
+    <p>شكرًا لاهتمامك. استقبال الردود موقوف مؤقتًا، وسيُفتح عند الحاجة
+       عبر الرابط الخاص الذي يصلك من فريق شريطك.</p>
+  </section>
+
+  <section class="card hidden" id="inviteGate">
+    <h2>كود الدعوة</h2>
+    <p>هذا الاستبيان خاص ويُرسل بالرابط المباشر فقط. أدخل كود الدعوة
+       الذي وصلك من فريق شريطك لبدء التعبئة.</p>
+    <div class="q"><label for="inviteCodeInput">كود الدعوة</label>
+      <input type="text" id="inviteCodeInput" dir="ltr" style="text-align:left"
+             autocomplete="off" placeholder="مثال: BAHRI2026"></div>
+    <div class="err" id="err-inviteCode">الكود غير صحيح. تأكد منه وحاول مرة أخرى.</div>
+    <div class="actions"><button class="btn primary" id="inviteBtn" type="button">بدء الاستبيان</button></div>
+  </section>
+
+  <div id="formArea" class="hidden">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="step-label" id="stepLabel">الخطوة 1 من 3 — بيانات الصيدلية</div>
+
+    <!-- الخطوة 1 -->
+    <section class="card step" data-step="1">
+      <h2>بيانات الصيدلية</h2>
+      <div class="q">
+        <label for="pharmacy">اسم الصيدلية</label>
+        <input type="text" id="pharmacy" placeholder="مثال: صيدلية النور" autocomplete="organization">
+        <div class="err" id="err-pharmacy">اكتب اسم الصيدلية لو سمحت.</div>
+      </div>
+      <div class="q">
+        <label for="neighborhood">الحي</label>
+        <input type="text" id="neighborhood" placeholder="مثال: الدروشاب، شمبات، الحلفايا">
+        <div class="err" id="err-neighborhood">اكتب الحي لو سمحت.</div>
+      </div>
+      <div class="q">
+        <label for="whatsapp">رقم واتساب <span class="hint">(للتواصل عن التجربة فقط)</span></label>
+        <input type="tel" id="whatsapp" placeholder="مثال: 0912345678" dir="ltr" style="text-align:left" autocomplete="tel">
+        <div class="err" id="err-whatsapp">الرقم ما صحيح. اكتب رقم سوداني زي 0912345678 أو ‎+249912345678.</div>
+      </div>
+      <div class="actions"><button class="btn primary" id="next1" type="button">التالي</button></div>
+    </section>
+
+    <!-- الخطوة 2 -->
+    <section class="card step hidden" data-step="2">
+      <h2>شغلك اليومي</h2>
+      <div class="q"><span class="qlabel">كيف بتدير المخزون حاليًا؟</span>
+        <div class="chips" data-field="stockMethod">
+          <button type="button" class="chip">دفتر ورقي</button>
+          <button type="button" class="chip">برنامج جاهز</button>
+          <button type="button" class="chip">طريقة أخرى</button>
+        </div><div class="err" id="err-stockMethod">اختر طريقة إدارة المخزون.</div></div>
+      <div class="q"><span class="qlabel">أكبر مشكلة بتواجهك؟</span>
+        <div class="chips" data-field="biggestProblem">
+          <button type="button" class="chip">انتهاء الصلاحية دون ملاحظة</button>
+          <button type="button" class="chip">النفاد المفاجئ</button>
+          <button type="button" class="chip">بحث المواطنين عن الدواء</button>
+          <button type="button" class="chip">مشكلة أخرى</button>
+        </div><div class="err" id="err-biggestProblem">اختر أكبر مشكلة.</div></div>
+      <div class="q"><span class="qlabel">المبيعات اليومية تقريبًا؟</span>
+        <div class="chips" data-field="dailySales">
+          <button type="button" class="chip">أقل من 50</button>
+          <button type="button" class="chip">51–100</button>
+          <button type="button" class="chip">أكثر من 100</button>
+        </div><div class="err" id="err-dailySales">اختر نطاق المبيعات اليومية.</div></div>
+      <div class="actions">
+        <button class="btn ghost" data-back type="button">رجوع</button>
+        <button class="btn primary" id="next2" type="button">التالي</button>
+      </div>
+    </section>
+
+    <!-- الخطوة 3 -->
+    <section class="card step hidden" data-step="3">
+      <h2>التجربة والنشر</h2>
+      <div class="q"><span class="qlabel">الأجهزة المتوفرة في الصيدلية؟</span>
+        <div class="chips" data-field="devices">
+          <button type="button" class="chip">هاتف فقط</button>
+          <button type="button" class="chip">كمبيوتر فقط</button>
+          <button type="button" class="chip">هاتف وكمبيوتر</button>
+        </div><div class="err" id="err-devices">اختر الأجهزة المتوفرة.</div></div>
+      <div class="q"><span class="qlabel">توافق على نشر توفر الأدوية للمواطنين؟ <span class="hint">(بدون أسعار إلا باختيارك)</span></span>
+        <div class="chips" data-field="publishConsent">
+          <button type="button" class="chip">نعم</button>
+          <button type="button" class="chip">بشروط</button>
+          <button type="button" class="chip">لا</button>
+        </div><div class="err" id="err-publishConsent">اختر موقفك من نشر التوفر.</div></div>
+      <div class="q"><span class="qlabel">مستعد تجرب النظام في صيدليتك؟</span>
+        <div class="chips" data-field="trialReadiness">
+          <button type="button" class="chip">نعم</button>
+          <button type="button" class="chip">ربما</button>
+          <button type="button" class="chip">لا</button>
+        </div><div class="err" id="err-trialReadiness">اختر استعدادك للتجربة.</div></div>
+      <details class="srs">
+        <summary>تفاصيل إضافية تساعدنا نبني النظام صح (اختياري)</summary>
+        <p class="note">تجاوزها عادي، الإرسال ما بيقيف عليها. لكن كل إجابة هنا بتختصر علينا أسئلة لاحقًا.</p>
+        <div class="q"><span class="qlabel">البيع بالشريط ولا العلبة؟</span>
+          <div class="chips" data-field="sellUnit">
+            <button type="button" class="chip">بالشريط</button><button type="button" class="chip">بالعلبة</button><button type="button" class="chip">الاثنان</button>
+          </div></div>
+        <div class="q"><span class="qlabel">تبيع بالدين؟</span>
+          <div class="chips" data-field="creditSales">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">تعمل خصومات على البيع؟</span>
+          <div class="chips" data-field="discounts">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">تنبيهات دايرها؟ <span class="hint">(اختر كل المناسب)</span></span>
+          <div class="chips" data-field="alerts" data-multi="1">
+            <button type="button" class="chip">قرب انتهاء الصلاحية</button><button type="button" class="chip">انخفاض المخزون</button>
+          </div></div>
+        <div class="q"><span class="qlabel">الباركود؟</span>
+          <div class="chips" data-field="barcode">
+            <button type="button" class="chip">أستخدمه</button><button type="button" class="chip">لا أستخدمه</button><button type="button" class="chip">داير أستخدمه</button>
+          </div></div>
+        <div class="q"><span class="qlabel">عدد الأصناف تقريبًا؟</span>
+          <div class="chips" data-field="itemsCount">
+            <button type="button" class="chip">أقل من 500</button><button type="button" class="chip">500–1000</button><button type="button" class="chip">1000–2000</button><button type="button" class="chip">أكثر من 2000</button>
+          </div></div>
+        <div class="q"><span class="qlabel">عدد العاملين في الصيدلية؟</span>
+          <div class="chips" data-field="staffCount">
+            <button type="button" class="chip">واحد</button><button type="button" class="chip">2–3</button><button type="button" class="chip">أكثر من 3</button>
+          </div></div>
+        <div class="q"><span class="qlabel">تحتاج صلاحيات مختلفة؟ <span class="hint">(مالك/صيدلي/كاشير)</span></span>
+          <div class="chips" data-field="rolesNeeded">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">انقطاع الإنترنت عندك؟</span>
+          <div class="chips" data-field="internetOutage">
+            <button type="button" class="chip">نادرًا</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">كثيرًا</button><button type="button" class="chip">ما عندي إنترنت</button>
+          </div></div>
+        <div class="q"><span class="qlabel">انقطاع الكهرباء؟</span>
+          <div class="chips" data-field="powerOutage">
+            <button type="button" class="chip">نادرًا</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">كثيرًا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">النسخ الاحتياطي حاليًا؟</span>
+          <div class="chips" data-field="backupMethod">
+            <button type="button" class="chip">ما في نسخ</button><button type="button" class="chip">يدوي</button><button type="button" class="chip">تلقائي</button>
+          </div></div>
+        <div class="q"><span class="qlabel">توافق على نشر الأسعار للمواطنين؟</span>
+          <div class="chips" data-field="publishPrices">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">عندك قائمة أدوية مزمنة جاهزة؟</span>
+          <div class="chips" data-field="chronicList">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">لا</button>
+          </div></div>
+
+        <div class="q"><span class="qlabel">صفتك في الصيدلية؟</span>
+          <div class="chips" data-field="respondentRole">
+            <button type="button" class="chip">مالك</button><button type="button" class="chip">صيدلي مسؤول</button><button type="button" class="chip">كاشير/مساعد</button>
+          </div></div>
+        <div class="q"><span class="qlabel">عدد الفروع؟</span>
+          <div class="chips" data-field="branchesCount">
+            <button type="button" class="chip">فرع واحد</button><button type="button" class="chip">2–3</button><button type="button" class="chip">أكثر من 3</button>
+          </div></div>
+        <div class="q"><span class="qlabel">استفسارات المواطنين عن دواء يوميًا؟</span>
+          <div class="chips" data-field="citizenInquiries">
+            <button type="button" class="chip">أقل من 5</button><button type="button" class="chip">5–10</button><button type="button" class="chip">أكثر من 10</button>
+          </div></div>
+        <div class="q"><span class="qlabel">طرق الدفع عندك؟ <span class="hint">(اختر كل المناسب)</span></span>
+          <div class="chips" data-field="paymentMethods" data-multi="1">
+            <button type="button" class="chip">كاش</button><button type="button" class="chip">بنكك</button><button type="button" class="chip">تحويل آخر</button>
+          </div></div>
+        <div class="q"><span class="qlabel">طباعة فواتير؟</span>
+          <div class="chips" data-field="receiptPrinting">
+            <button type="button" class="chip">طابعة حرارية</button><button type="button" class="chip">طابعة عادية</button><button type="button" class="chip">ما بطبع</button><button type="button" class="chip">داير أطبع</button>
+          </div></div>
+        <div class="q"><span class="qlabel">مرتجعات واستبدال؟</span>
+          <div class="chips" data-field="returnsHandling">
+            <button type="button" class="chip">كثيرًا</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">نادرًا/لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">استلام بضاعة من الموردين؟</span>
+          <div class="chips" data-field="supplierReceiving">
+            <button type="button" class="chip">يوميًا</button><button type="button" class="chip">أسبوعيًا</button><button type="button" class="chip">أقل من ذلك</button>
+          </div></div>
+        <div class="q"><span class="qlabel">قائمة أصنافك الحالية جاهزة للإدخال؟</span>
+          <div class="chips" data-field="initialStockSource">
+            <button type="button" class="chip">ملف Excel</button><button type="button" class="chip">دفتر/ورق</button><button type="button" class="chip">من الذاكرة/الرف</button><button type="button" class="chip">برنامج حالي</button>
+          </div></div>
+        <div class="q"><span class="qlabel">نشر الكمية للمواطن؟</span>
+          <div class="chips" data-field="publishQuantity">
+            <button type="button" class="chip">متوفر/قليل فقط</button><button type="button" class="chip">الكمية الدقيقة</button><button type="button" class="chip">لا أنشر كمية</button>
+          </div></div>
+        <div class="q"><span class="qlabel">حجز دواء للمواطن؟</span>
+          <div class="chips" data-field="medicineReservation">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">ربما</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">تنبيه الصلاحية قبل كم؟</span>
+          <div class="chips" data-field="expiryAlertLead">
+            <button type="button" class="chip">30 يوم</button><button type="button" class="chip">60 يوم</button><button type="button" class="chip">90 يوم</button>
+          </div></div>
+        <div class="q"><span class="qlabel">أهم ميزة عندك؟</span>
+          <div class="chips" data-field="topPriority">
+            <button type="button" class="chip">بيع سريع</button><button type="button" class="chip">ضبط المخزون</button><button type="button" class="chip">تنبيه الصلاحية</button><button type="button" class="chip">زبائن من البحث</button><button type="button" class="chip">تقارير وأرباح</button>
+          </div></div>
+        <div class="q"><span class="qlabel">تقارير دايرها؟ <span class="hint">(اختر كل المناسب)</span></span>
+          <div class="chips" data-field="reports" data-multi="1">
+            <button type="button" class="chip">مبيعات يومية</button><button type="button" class="chip">أرباح</button><button type="button" class="chip">ديون</button><button type="button" class="chip">قرب الصلاحية</button><button type="button" class="chip">الأكثر مبيعًا</button>
+          </div></div>
+      </details>
+
+      <label class="consent">
+        <input type="checkbox" id="contactConsent">
+        <span>أوافق على تواصل فريق شريطك معي عبر واتساب بخصوص التجربة.</span>
+      </label>
+      <div class="err" id="err-contactConsent">لازم توافق على التواصل عشان نقدر نعرض عليك التجربة.</div>
+      <div class="actions">
+        <button class="btn ghost" data-back type="button">رجوع</button>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn primary" id="submitBtn" type="button">إرسال الرد</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card success hidden" id="success">
+    <div class="tick">✓</div>
+    <h2>وصل ردك، شكرًا ليك</h2>
+    <p>حنتواصل معاك عبر واتساب خلال أسبوع لعرض تجربة النظام على صيدليتك.</p>
+    <div class="actions">
+      <a class="btn gold" id="waShare" target="_blank" rel="noopener"
+         href="https://wa.me/?text=%D8%B4%D8%A7%D8%B1%D9%83%D8%AA%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86%20%D8%B4%D8%B1%D9%8A%D8%B7%D9%83%20%D9%84%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA">شارك عبر واتساب</a>
+    </div>
+  </section>
+
+  <footer>مشروع شريطك | Shareetak برعاية الوارث تك | AL Warith TECH — مشروع تخرج، كلية الصفوة للعلوم والتقانة</footer>
+</div>
+<script src="assets/store.js"></script>
+<script src="assets/survey.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* حسابات فريق اللوحة — مصادقة خادم حقيقية (Worker + D1).
+   كلمات المرور مجزأة PBKDF2 بملح على الخادم، جلسات برمز عشوائي
+   يُخزّن تجزئته فقط. الأدوار: مدير كامل، مشاهد قراءة وتصدير. */
+(function () {
+  var S = window.ShareetakStore;
+  var usersCache = [], logCache = [];
+
+  function $(id) { return document.getElementById(id); }
+  function session() {
+    try { return JSON.parse(sessionStorage.getItem("shareetak_session")); }
+    catch (e) { return null; }
+  }
+  function log(action, detail) {
+    if (!session()) return;
+    S.api("/api/log", { method: "POST",
+      body: { action: action, detail: detail || "" } }).catch(function () {});
+  }
+  function refreshTeam() {
+    if (!window.TeamAuth.isAdmin()) return Promise.resolve();
+    return Promise.all([
+      S.api("/api/users").then(function (d) { usersCache = d.users || []; }),
+      S.api("/api/activity").then(function (d) { logCache = d.activity || []; })
+    ]);
+  }
+  function login(username, password) {
+    return S.api("/api/auth/login", { method: "POST",
+      body: { username: username, password: password } })
+      .then(function (d) {
+        sessionStorage.setItem("shareetak_token", d.token);
+        sessionStorage.setItem("shareetak_session", JSON.stringify(
+          { username: d.username, name: d.name, role: d.role }));
+        return true;
+      }).catch(function () { return false; });
+  }
+  function logout() {
+    S.api("/api/auth/logout", { method: "POST", body: {} })
+      .catch(function () {})
+      .then(function () {
+        sessionStorage.removeItem("shareetak_token");
+        sessionStorage.removeItem("shareetak_session");
+        location.reload();
+      });
+  }
+
+  window.TeamAuth = {
+    users: function () { return usersCache; },
+    session: session, log: log,
+    activityLog: function () { return logCache; },
+    refreshTeam: refreshTeam,
+    createUser: function (name, username, role) {
+      return S.api("/api/users", { method: "POST",
+        body: { name: name, username: username, role: role } })
+        .then(function (d) {
+          return refreshTeam().then(function () { return d.password; });
+        });
+    },
+    resetPassword: function (username) {
+      return S.api("/api/users/" + encodeURIComponent(username) + "/reset",
+        { method: "POST", body: {} })
+        .then(function (d) {
+          return refreshTeam().then(function () { return d.password; });
+        });
+    },
+    setDisabled: function (username, disabled) {
+      return S.api("/api/users/" + encodeURIComponent(username) + "/disabled",
+        { method: "POST", body: { disabled: !!disabled } })
+        .then(refreshTeam);
+    },
+    changePassword: function (currentPassword, newPassword) {
+      return S.api("/api/auth/change-password", { method: "POST",
+        body: { currentPassword: currentPassword, newPassword: newPassword } });
+    },
+    login: login, logout: logout,
+    isAdmin: function () { var s = session(); return !!s && s.role === "مدير"; }
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var gate = $("authGate"), content = $("dashContent");
+    if (!gate || !content) return;
+    var s = session();
+    if (s) {
+      gate.classList.add("hidden"); content.classList.remove("hidden");
+      $("whoami").textContent = s.name + " (" + s.username + ") — " + s.role;
+      $("logoutBtn").addEventListener("click", logout);
+      return;
+    }
+    content.classList.add("hidden"); gate.classList.remove("hidden");
+    S.api("/api/setup-status").then(function (d) {
+      $("setupBox").classList.toggle("hidden", !d.needsSetup);
+      $("loginBox").classList.toggle("hidden", d.needsSetup);
+    }).catch(function () {
+      $("loginBox").classList.remove("hidden");
+      $("loginMsg").textContent = "تعذر الاتصال بالخادم. تحقق من الإنترنت.";
+    });
+    $("setupBtn").addEventListener("click", function () {
+      S.api("/api/setup", { method: "POST",
+        body: { name: $("setupName").value, username: $("setupUsername").value } })
+        .then(function (d) {
+          $("setupMsg").innerHTML = "تم إنشاء حساب المدير. كلمة المرور المؤقتة " +
+            "(تظهر مرة واحدة، انسخها الآن): <strong dir=\"ltr\">" + d.password +
+            "</strong><br>أعد تحميل الصفحة وسجّل الدخول بها.";
+        })
+        .catch(function (e) { $("setupMsg").textContent = e; });
+    });
+    $("loginBtn").addEventListener("click", function () {
+      login($("loginUsername").value, $("loginPassword").value)
+        .then(function (ok) {
+          if (ok) location.reload();
+          else $("loginMsg").textContent = "بيانات الدخول غير صحيحة أو الحساب معطّل.";
+        });
+    });
+    $("loginPassword").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") $("loginBtn").click();
+    });
+  });
+})();

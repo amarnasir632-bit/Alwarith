@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- رابط خاص غير مدرج: لا يظهر في موقع الوارث ولا يُفهرس -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>شريطك — لوحة ردود استبيان الصيدليات</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <div class="brand">
+    <div class="mark"><img src="assets/alwarith-logo.svg" alt="شعار الوارث تك" width="40" height="40"></div>
+    <div><div class="name">لوحة ردود شريطك — برعاية الوارث تك</div>
+    <div class="sub">معاينة محلية — البيانات في متصفح هذا الجهاز فقط، لا نشر</div></div>
+  </div>
+
+  <section class="card" id="authGate">
+    <h2>دخول فريق شريطك</h2>
+    <p class="note">حماية محلية تجريبية للمعاينة على هذا الجهاز فقط، وليست أمنًا حقيقيًا؛
+       الأمن الحقيقي عند النشر بمصادقة خادم.</p>
+    <div id="setupBox" class="hidden">
+      <p>أول مرة: أنشئ حساب المدير (عمار). ستظهر كلمة مرور مؤقتة مرة واحدة.</p>
+      <div class="q"><label for="setupName">الاسم</label>
+        <input type="text" id="setupName" placeholder="مثال: عمار ناصر"></div>
+      <div class="q"><label for="setupUsername">اسم المستخدم (إنجليزي)</label>
+        <input type="text" id="setupUsername" dir="ltr" style="text-align:left" placeholder="ammar"></div>
+      <div class="actions"><button class="btn primary" id="setupBtn" type="button">إنشاء حساب المدير</button></div>
+      <p id="setupMsg" role="status"></p>
+    </div>
+    <div id="loginBox" class="hidden">
+      <div class="q"><label for="loginUsername">اسم المستخدم</label>
+        <input type="text" id="loginUsername" dir="ltr" style="text-align:left" autocomplete="username"></div>
+      <div class="q"><label for="loginPassword">كلمة المرور</label>
+        <input type="password" id="loginPassword" dir="ltr" style="text-align:left" autocomplete="current-password"></div>
+      <div class="actions"><button class="btn primary" id="loginBtn" type="button">دخول</button></div>
+      <p id="loginMsg" role="status"></p>
+    </div>
+  </section>
+
+  <div id="dashContent" class="hidden">
+  <section class="card">
+    <div class="toolbar" style="justify-content:space-between">
+      <span id="whoami"></span>
+      <button class="btn ghost small" id="logoutBtn" type="button">خروج</button>
+    </div>
+    <p class="note">حماية محلية تجريبية للمعاينة، ليست أمنًا حقيقيًا. الأمن الحقيقي عند النشر بمصادقة خادم.</p>
+  </section>
+  <section class="card admin-only" id="surveyControlCard">
+    <h2>التحكم في الاستبيان</h2>
+    <p class="note">رابطا الاستبيان واللوحة خاصان وغير مدرجين في موقع الوارث
+       أو قوائمه؛ يصل إليهما فقط من يرسل له عمار الرابط المباشر.
+       إخفاء الرابط ليس حماية بحد ذاته.</p>
+    <p id="surveyStatus" role="status"></p>
+    <div class="toolbar">
+      <button class="btn danger small" id="toggleSurveyBtn" type="button">إغلاق الاستبيان</button>
+    </div>
+    <div class="q"><label for="inviteCodeSet">كود دعوة اختياري
+      <span class="hint">(يُطلب قبل التعبئة عند تفعيله؛ 4 أحرف/أرقام على الأقل)</span></label>
+      <input type="text" id="inviteCodeSet" dir="ltr" style="text-align:left"
+             autocomplete="off" placeholder="اتركه فارغًا لعدم طلب كود"></div>
+    <div class="toolbar">
+      <button class="btn primary small" id="setInviteBtn" type="button">تفعيل/تغيير الكود</button>
+      <button class="btn ghost small" id="clearInviteBtn" type="button">إلغاء الكود</button>
+      <span id="inviteMsg" role="status"></span>
+    </div>
+    <p class="note">يمكن إرسال الكود مع الرابط هكذا:
+      <span dir="ltr">index.html?invite=CODE</span> أو إرساله منفصلًا.</p>
+  </section>
+  <div class="stats" id="stats"></div>
+
+  <section class="card">
+    <h2>توزيع الردود</h2>
+    <h3 style="margin-top:10px">أكبر مشكلة</h3><div class="bars" id="barsProblem"></div>
+    <h3 style="margin-top:14px">طريقة إدارة المخزون</h3><div class="bars" id="barsStock"></div>
+  </section>
+
+  <section class="card admin-only">
+    <h2>استيراد ردود Google Forms</h2>
+    <p style="margin:4px 0">من نموذج قوقل: الردود ← تنزيل CSV، ثم ارفع الملف هنا.
+       الدمج بدون تكرار (نفس الواتساب + اسم الصيدلية) وبدون حذف أي رد موجود،
+       والمستورد يُوسم بمصدره وتاريخه.</p>
+    <div class="toolbar">
+      <label class="btn gold small" for="csvFile" style="cursor:pointer">استيراد CSV من Google Forms</label>
+      <input type="file" id="csvFile" accept=".csv,text/csv" class="hidden">
+      <span id="importMsg" role="status"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>الردود</h2>
+    <div class="filters">
+      <input type="search" id="fSearch" placeholder="بحث بالاسم أو الحي أو الرقم">
+      <select id="fNeighborhood"><option value="">كل الأحياء</option></select>
+      <select id="fPublish"><option value="">موافقة النشر: الكل</option>
+        <option>نعم</option><option>بشروط</option><option>لا</option></select>
+      <select id="fTrial"><option value="">استعداد التجربة: الكل</option>
+        <option>نعم</option><option>ربما</option><option>لا</option></select>
+      <select id="fSource"><option value="">المصدر: الكل</option>
+        <option>صفحة الاستبيان</option><option>Google Forms</option><option>تجريبي</option></select>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary small" id="exportCsv" type="button">تصدير CSV (المعروض)</button>
+      <button class="btn gold small" id="exportJson" type="button">تصدير JSON (المعروض)</button>
+      <button class="btn danger small admin-only" id="deleteDemo" type="button">حذف الردود التجريبية فقط</button>
+      <a class="btn ghost small" href="index.html" style="flex:none">فتح الاستبيان</a>
+    </div>
+    <div id="tableArea"></div>
+  </section>
+
+
+  <section class="card" id="changePwCard">
+    <h3>تغيير كلمة مروري</h3>
+    <div class="row">
+      <input type="password" id="curPw" dir="ltr" style="text-align:left" placeholder="كلمة المرور الحالية" autocomplete="current-password">
+      <input type="password" id="newPw" dir="ltr" style="text-align:left" placeholder="الجديدة (10 أحرف على الأقل)" autocomplete="new-password">
+      <button class="btn primary small" id="changePwBtn" type="button">تغيير</button>
+    </div>
+    <p id="changePwMsg" role="status"></p>
+  </section>
+  <section class="card admin-only" id="teamCard">
+    <h2>حسابات الفريق</h2>
+    <p>أنشئ حسابًا لكل فرد: المدير كامل الصلاحية، والمشاهد يقرأ ويصدّر فقط
+       دون حذف أو استيراد. كلمة المرور المؤقتة تظهر مرة واحدة عند الإنشاء،
+       سلّمها لصاحبها بنفسك.</p>
+    <div class="filters">
+      <input type="text" id="newName" placeholder="اسم الفرد">
+      <input type="text" id="newUsername" dir="ltr" style="text-align:left" placeholder="username">
+      <select id="newRole"><option>مشاهد</option><option>مدير</option></select>
+      <button class="btn primary small" id="createUserBtn" type="button">إنشاء حساب</button>
+    </div>
+    <p id="teamMsg" role="status"></p>
+    <div id="usersArea"></div>
+  </section>
+
+  <section class="card admin-only" id="logCard">
+    <h2>سجل النشاط</h2>
+    <div id="logArea"></div>
+  </section>
+  </div>
+  <footer>مشروع شريطك | Shareetak برعاية الوارث تك | AL Warith TECH — لوحة محلية للمعاينة قبل موافقة الجامعة على النشر</footer>
+</div>
+<script src="assets/store.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>
