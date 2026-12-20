@@ -1,23 +1,26 @@
-/* هوية الوارث تك (الراعي) — من ملفات موقع الوارث المحلية
-   ~/workspace/alwarith-geo-fix/site-files/*.html
+/* هوية الوارث تك الرسمية — من موقع الوارث الحي alwarithtech.com:
+   خط Tajawal/Cairo/Inter، خلفية #F5F7FA بنمط pixel-grid، كحلي #0B2D5B وأزرق #0E7BFF
    لتعديل الألوان: غيّر المتغيرات هنا فقط */
 :root{
-  --burgundy:#071f4b; --burgundy-dark:#0a5da8; --gold:#0a7be1;
-  --cream:#e8f3ff; --ink:#10233f; --muted:#5b6b80; --line:#dbe5f2;
-  --card:#ffffff; --bg:#f7f9fc; --ok:#1e7a3c; --err:#b3261e; --radius:16px;
+  --burgundy:#0B2D5B; --burgundy-dark:#061933; --gold:#0E7BFF;
+  --cream:#e8f3ff; --ink:#0B2D5B; --muted:#5b6b80; --line:#dbe5f2;
+  --card:#ffffff; --bg:#F5F7FA; --ok:#1e7a3c; --err:#b3261e; --radius:16px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-h1,h2,h3{font-family:Tahoma,Arial,sans-serif;line-height:1.4;margin:0}
+html,body{overflow-x:hidden}
+body{margin:0;background-color:var(--bg);color:var(--ink);
+  background-image:radial-gradient(#0E7BFF 1px,transparent 1px),radial-gradient(#0B2D5B 1px,#F5F7FA 1px);
+  background-size:40px 40px;background-position:0 0,20px 20px;
+  font-family:'Tajawal','Cairo','Inter',sans-serif;line-height:1.7}
+h1,h2,h3{font-family:'Tajawal','Cairo','Inter',sans-serif;line-height:1.4;margin:0}
 .wrap{max-width:640px;margin:0 auto;padding:16px 14px 48px}
 .wrap.wide{max-width:1080px}
 .brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
 .brand .mark{width:44px;height:44px;border-radius:12px;background:#fff;overflow:hidden;
-  color:var(--gold);display:grid;place-items:center;font-family:Tahoma,Arial,sans-serif;
+  color:var(--gold);display:grid;place-items:center;font-family:'Tajawal','Cairo','Inter',sans-serif;
   font-weight:800;font-size:22px;flex:none}
-.brand .name{font-family:Tahoma,Arial,sans-serif;font-weight:800;font-size:22px;color:var(--burgundy)}
+.brand .name{font-family:'Tajawal','Cairo','Inter',sans-serif;font-weight:800;font-size:22px;color:var(--burgundy)}
 .brand .sub{color:var(--muted);font-size:13px;margin-top:-4px}
 .hero{background:var(--burgundy);color:var(--cream);border-radius:var(--radius);
   padding:20px 18px;margin:12px 0 16px}
@@ -69,7 +72,7 @@ details.srs .note{color:var(--muted);font-size:13px;margin:4px 0 0}
 /* اللوحة */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
 .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.stat .num{font-family:Tahoma,Arial,sans-serif;font-size:30px;font-weight:800;color:var(--burgundy)}
+.stat .num{font-family:'Tajawal','Cairo','Inter',sans-serif;font-size:30px;font-weight:800;color:var(--burgundy)}
 .stat .lbl{color:var(--muted);font-size:13px}
 .bars{margin-top:8px}
 .bar-row{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
