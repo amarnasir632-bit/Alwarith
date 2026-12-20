@@ -37,7 +37,10 @@
   var SRS_FIELDS = ["sellUnit","creditSales","discounts","alerts","barcode",
     "itemsCount","staffCount","rolesNeeded","internetOutage","powerOutage",
     "backupMethod","publishPrices","chronicList","respondentRole","branchesCount",
-    "citizenInquiries","citizenSearchMethod","citizenSearchReason","paymentMethods","receiptPrinting","returnsHandling",
+    "citizenInquiries","citizenSearchMethod","citizenSearchReason",
+    "multipleTradeNames","citizenDifferentName","willingScientificName",
+    "willingArabicEnglish","acceptSharedNames",
+    "paymentMethods","receiptPrinting","returnsHandling",
     "supplierReceiving","initialStockSource","publishQuantity",
     "medicineReservation","expiryAlertLead","topPriority","reports"];
   function srsAnswered() {
@@ -332,7 +335,10 @@
       backupMethod: state.backupMethod || "", publishPrices: state.publishPrices || "",
       chronicList: state.chronicList || "", reports: state.reports || [],
       respondentRole: state.respondentRole || "", branchesCount: state.branchesCount || "",
-      citizenInquiries: state.citizenInquiries || "", citizenSearchMethod: state.citizenSearchMethod || "", citizenSearchReason: state.citizenSearchReason || "", paymentMethods: state.paymentMethods || [],
+      citizenInquiries: state.citizenInquiries || "", citizenSearchMethod: state.citizenSearchMethod || "", citizenSearchReason: state.citizenSearchReason || "",
+      multipleTradeNames: state.multipleTradeNames || "", citizenDifferentName: state.citizenDifferentName || "",
+      willingScientificName: state.willingScientificName || "", willingArabicEnglish: state.willingArabicEnglish || "",
+      acceptSharedNames: state.acceptSharedNames || "", paymentMethods: state.paymentMethods || [],
       receiptPrinting: state.receiptPrinting || "", returnsHandling: state.returnsHandling || "",
       supplierReceiving: state.supplierReceiving || "", initialStockSource: state.initialStockSource || "",
       publishQuantity: state.publishQuantity || "", medicineReservation: state.medicineReservation || "",

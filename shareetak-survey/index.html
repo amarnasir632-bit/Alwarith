@@ -336,6 +336,26 @@
           <label for="citizenSearchReason">ليه اخترت الوسيلة دي؟ <span class="hint">(اختياري، سطر واحد)</span></label>
           <input type="text" id="citizenSearchReason" placeholder="مثال: المواطن بيعرف شكل العلبة أكثر من الاسم">
         </div>
+        <div class="q"><span class="qlabel">هل الدواء الواحد عندكم له أكثر من اسم تجاري متداول؟</span>
+          <div class="chips" data-field="multipleTradeNames">
+            <button type="button" class="chip">نعم كثيرًا</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">نادرًا</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">هل المواطن يطلب الدواء أحيانًا باسم مختلف عن الاسم المسجل عندكم في المخزون؟</span>
+          <div class="chips" data-field="citizenDifferentName">
+            <button type="button" class="chip">نعم كثيرًا</button><button type="button" class="chip">أحيانًا</button><button type="button" class="chip">نادرًا</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">عند إضافة دواء جديد، هل أنت مستعد تدخل اسمه العلمي والمادة الفعالة فيه، بجانب اسمه التجاري؟</span>
+          <div class="chips" data-field="willingScientificName">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">نعم إذا كان اختياريًا</button><button type="button" class="chip">لا، يأخذ وقتًا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">هل أنت مستعد تدخل اسم الدواء بالعربي وبالإنجليزي معًا؟</span>
+          <div class="chips" data-field="willingArabicEnglish">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">واحد منهما فقط</button><button type="button" class="chip">لا</button>
+          </div></div>
+        <div class="q"><span class="qlabel">إذا عرف النظام الاسم العلمي والمادة الفعالة من صيدلية أخرى، هل تفضل أن يقترحهما عليك جاهزين عند إدخال الاسم التجاري؟</span>
+          <div class="chips" data-field="acceptSharedNames">
+            <button type="button" class="chip">نعم</button><button type="button" class="chip">لا، أدخل بنفسي</button>
+          </div></div>
               <div class="actions sticky-actions">
         <button class="btn ghost" data-back type="button">رجوع</button>
         <button class="btn ghost submitBtn" type="button">إرسال بما أجبت</button>
@@ -409,6 +429,6 @@
   <footer>مشروع شريطك — برعاية الوارث · كلية الصفوة</footer>
 </div>
 <script src="assets/store.js?v=20261220e"></script>
-<script src="assets/survey.js?v=20261220e"></script>
+<script src="assets/survey.js?v=20261220f"></script>
 </body>
 </html>
