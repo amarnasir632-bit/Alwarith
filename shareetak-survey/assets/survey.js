@@ -99,6 +99,7 @@
      بصيغة «أخرى: النص» داخل الحقل نفسه فتصل اللوحة والتصدير بوضوح */
   document.querySelectorAll(".srs-step .chips").forEach(function (group) {
     var field = group.dataset.field;
+    if (field === "currentSystemStatus") return; /* سؤال التفرع بلا «أخرى» */
     var hasOther = Array.from(group.querySelectorAll(".chip")).some(function (c) {
       return c.textContent.trim() === "أخرى"; });
     if (!hasOther) {
