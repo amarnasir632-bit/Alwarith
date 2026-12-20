@@ -22,15 +22,17 @@
       S.api("/api/activity").then(function (d) { logCache = d.activity || []; })
     ]);
   }
+  function storeSession(d) {
+    sessionStorage.setItem("shareetak_token", d.token);
+    sessionStorage.setItem("shareetak_session", JSON.stringify(
+      { username: d.username, name: d.name, role: d.role }));
+  }
   function login(username, password) {
     return S.api("/api/auth/login", { method: "POST",
-      body: { username: username, password: password } })
-      .then(function (d) {
-        sessionStorage.setItem("shareetak_token", d.token);
-        sessionStorage.setItem("shareetak_session", JSON.stringify(
-          { username: d.username, name: d.name, role: d.role }));
-        return true;
-      }).catch(function () { return false; });
+      body: { username: String(username || "").trim().toLowerCase(),
+        password: password } })
+      .then(function (d) { storeSession(d); return true; })
+      .catch(function () { return false; });
   }
   function logout() {
     S.api("/api/auth/logout", { method: "POST", body: {} })
@@ -109,6 +111,23 @@
       return;
     }
     content.classList.add("hidden"); gate.classList.remove("hidden");
+    function stripInvite() {
+      var u = new URL(location.href); u.searchParams.delete("invite");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+    /* زر الدخول يعمل دائمًا، حتى مع رابط دعوة في العنوان */
+    $("loginBtn").addEventListener("click", function () {
+      $("loginMsg").textContent = "";
+      login($("loginUsername").value, $("loginPassword").value)
+        .then(function (ok) {
+          if (ok) { stripInvite(); location.reload(); }
+          else $("loginMsg").textContent =
+            "اسم المستخدم أو كلمة المرور غير صحيحة. تأكد منهما وحاول مرة أخرى.";
+        });
+    });
+    $("loginPassword").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") $("loginBtn").click();
+    });
     var inviteToken = new URLSearchParams(location.search).get("invite");
     if (inviteToken) {
       S.api("/api/public/invite?token=" + encodeURIComponent(inviteToken))
@@ -119,8 +138,9 @@
             "دعوة للانضمام لفريق إدارة شريطك بدور: " + d.role +
             ". اختر اسمك واسم المستخدم وكلمة المرور بنفسك.";
         })
-        .catch(function (e) {
-          $("loginMsg").textContent = e;
+        .catch(function () {
+          stripInvite();
+          $("loginMsg").textContent = "";
           $("loginBox").classList.remove("hidden");
         });
       /* اسم المستخدم: تحقق فوري واقتراح من الاسم الأول */
@@ -162,7 +182,10 @@
         S.api("/api/public/invite/accept", { method: "POST", body: {
           token: inviteToken, name: $("invName").value,
           username: $("invUsername").value.trim().toLowerCase(), password: $("invPassword").value } })
-          .then(function () {
+          .then(function (d) {
+            if (d && d.token) { /* دخول تلقائي مباشرة بعد إنشاء الحساب */
+              storeSession(d); stripInvite(); location.reload(); return;
+            }
             $("inviteAcceptBox").classList.add("hidden");
             $("loginBox").classList.remove("hidden");
             $("loginMsg").textContent =
@@ -188,16 +211,6 @@
             "</strong><br>أعد تحميل الصفحة وسجّل الدخول بها.";
         })
         .catch(function (e) { $("setupMsg").textContent = e; });
-    });
-    $("loginBtn").addEventListener("click", function () {
-      login($("loginUsername").value, $("loginPassword").value)
-        .then(function (ok) {
-          if (ok) location.reload();
-          else $("loginMsg").textContent = "بيانات الدخول غير صحيحة أو الحساب معطّل.";
-        });
-    });
-    $("loginPassword").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") $("loginBtn").click();
     });
   });
 })();

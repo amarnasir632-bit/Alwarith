@@ -219,6 +219,11 @@
       ? "من " + total + " ردًا حقيقيًا (من أصل " + all.length + " شاملًا التجريبية) — النسب من الردود الحقيقية فقط."
       : "لا ردود حقيقية بعد — النسب والمخططات تظهر عند وصولها، والتجريبية مستبعدة.";
     $("stats").innerHTML =
+      '<div class="stat"><div><div class="num">' + total + "</div>" +
+      '<div class="lbl">عدد الردود الحالي</div>' +
+      '<div class="sub">رد حقيقي' +
+      (all.length !== total ? " · " + all.length + " شاملًا التجريبية" : "") +
+      "</div></div></div>" +
       kpiCard(complete, total, "اكتمال SRS",
         complete + " من " + total + " مكتمل" + (partial ? " · " + partial + " جزئي" : "")) +
       kpiCard(publishYes, total, "موافقة نشر التوفر (نعم صريحة)",
