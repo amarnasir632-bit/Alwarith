@@ -79,6 +79,26 @@
   };
 
   document.addEventListener("DOMContentLoaded", function () {
+  // عين إظهار/إخفاء كلمة المرور
+  document.querySelectorAll('input[type="password"]').forEach(function (inp) {
+    var wrap = document.createElement("div"); wrap.className = "pw-wrap";
+    inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pw-eye";
+    btn.setAttribute("aria-label", "إظهار كلمة المرور");
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<svg class="eye-on" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' +
+      '<svg class="eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.1 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>';
+    btn.addEventListener("click", function () {
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+      btn.setAttribute("aria-label", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+      inp.focus();
+    });
+    wrap.appendChild(btn);
+  });
+
     var gate = $("authGate"), content = $("dashContent");
     if (!gate || !content) return;
     var s = session();
