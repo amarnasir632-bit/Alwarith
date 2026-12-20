@@ -61,6 +61,10 @@
           return refreshTeam().then(function () { return d.password; });
         });
     },
+    deleteUser: function (username) {
+      return S.api("/api/users/" + encodeURIComponent(username),
+        { method: "DELETE" }).then(refreshTeam);
+    },
     setDisabled: function (username, disabled) {
       return S.api("/api/users/" + encodeURIComponent(username) + "/disabled",
         { method: "POST", body: { disabled: !!disabled } })

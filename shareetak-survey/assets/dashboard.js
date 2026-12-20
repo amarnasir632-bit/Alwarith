@@ -292,7 +292,10 @@
             '<button class="btn ghost small" data-toggle="' + esc(u.username) + '" type="button">' +
             (u.disabled ? "تفعيل" : "تعطيل") + "</button> " +
             '<button class="btn gold small" data-reset="' + esc(u.username) +
-            '" type="button">كلمة مؤقتة جديدة</button>') + "</td></tr>";
+            '" type="button">كلمة مؤقتة جديدة</button> ' +
+            '<button class="btn danger small" data-delete-account="' + esc(u.username) +
+            '" data-delete-name="' + esc(u.name) +
+            '" type="button">حذف الحساب</button>') + "</td></tr>";
       }).join("") + "</tbody></table>";
     document.querySelectorAll("[data-toggle]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -300,6 +303,18 @@
         A.setDisabled(b.dataset.toggle, !u.disabled)
           .then(function () { renderTeam(); renderLog(); })
           .catch(function (e) { alert(e); });
+      });
+    });
+    document.querySelectorAll("[data-delete-account]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var username = b.dataset.deleteAccount, name = b.dataset.deleteName;
+        if (!confirm("هل أحذف حساب «" + name + "» (" + username +
+          ") نهائيًا؟ ستُحذف جلساته فورًا ولن يقدر على الدخول. لا يمكن التراجع."))
+          return;
+        A.deleteUser(username).then(function () {
+          $("teamMsg").textContent = "حُذف حساب «" + name + "» (" + username + ").";
+          renderTeam(); renderLog();
+        }).catch(function (e) { alert(e); });
       });
     });
     document.querySelectorAll("[data-reset]").forEach(function (b) {
