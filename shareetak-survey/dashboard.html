@@ -158,16 +158,19 @@
       <button class="btn primary small" id="createUserBtn" type="button">إنشاء حساب</button>
     </div>
     <h3 style="margin-top:16px">دعوة برابط</h3>
-    <p>ولّد رابط دعوة بدور وصلاحية، وأرسله للشخص؛ يختار بنفسه اسم المستخدم
-       وكلمة المرور. الرابط يعمل مرة واحدة فقط.</p>
+    <p>ولّد روابط دعوة بدور وصلاحية وعدد، وأرسل كل رابط لشخص؛ يختار بنفسه
+       اسم المستخدم وكلمة المرور. كل رابط يعمل مرة واحدة فقط، وانسخ الروابط
+       الآن لأنها لا تظهر مرة أخرى.</p>
     <div class="filters">
-      <select id="inviteRole"><option>مشاهد</option><option>مدير</option></select>
-      <select id="inviteDays"><option value="1">يوم واحد</option>
+      <select id="inviteRole" aria-label="الدور"><option>مشاهد</option><option>مدير</option></select>
+      <select id="inviteDays" aria-label="الصلاحية"><option value="1">يوم واحد</option>
         <option value="3">3 أيام</option><option value="7" selected>7 أيام</option>
         <option value="14">14 يومًا</option></select>
-      <button class="btn gold small" id="createInviteBtn" type="button">توليد رابط دعوة</button>
+      <label>العدد <input type="number" id="inviteCount" min="1" max="20" value="1"
+        style="width:70px"></label>
+      <button class="btn gold small" id="createInviteBtn" type="button">توليد روابط الدعوة</button>
     </div>
-    <p id="inviteLinkMsg" role="status" dir="ltr" style="text-align:left;word-break:break-all"></p>
+    <div id="inviteLinksArea" role="status"></div>
     <div id="invitesArea"></div>
     <p id="teamMsg" role="status"></p>
     <div id="usersArea"></div>

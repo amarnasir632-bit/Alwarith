@@ -362,18 +362,66 @@
       });
     }).catch(function () {});
   }
+  var ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس",
+    "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر",
+    "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر",
+    "الثامن عشر", "التاسع عشر", "العشرون"];
+  function copyText(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = "تم النسخ";
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text); done();
+      });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
   if (IS_ADMIN) {
     $("createInviteBtn").addEventListener("click", function () {
+      var count = Math.min(20, Math.max(1, parseInt($("inviteCount").value, 10) || 1));
+      $("inviteCount").value = count;
       S.api("/api/invites", { method: "POST", body: {
-        role: $("inviteRole").value, days: +$("inviteDays").value } })
+        role: $("inviteRole").value, days: +$("inviteDays").value, count: count } })
         .then(function (d) {
-          var link = location.origin + location.pathname + "?invite=" + d.token;
-          $("inviteLinkMsg").innerHTML =
-            "رابط الدعوة (مرة واحدة، انسخه الآن): <strong>" + esc(link) + "</strong>";
-          if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+          var list = (d.invites && d.invites.length) ? d.invites : [{ token: d.token }];
+          var links = list.map(function (inv) {
+            return location.origin + location.pathname + "?invite=" + inv.token;
+          });
+          $("inviteLinksArea").innerHTML =
+            '<div class="filters" style="margin-top:10px"><strong>روابط الدعوة المولّدة (' +
+            links.length + ') — انسخها الآن:</strong>' +
+            '<button class="btn primary small" id="copyAllInvitesBtn" type="button">نسخ الكل</button></div>' +
+            links.map(function (link, i) {
+              return '<div style="margin-top:10px"><strong>الرابط ' +
+                (ORDINALS[i] || (i + 1)) + '</strong>' +
+                '<div class="filters" style="margin-top:4px">' +
+                '<input type="text" readonly dir="ltr" style="text-align:left;flex:1;min-width:220px" value="' +
+                esc(link) + '">' +
+                '<button class="btn gold small" type="button" data-copy-invite="' + i +
+                '">نسخ</button></div></div>';
+            }).join("");
+          document.querySelectorAll("[data-copy-invite]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              copyText(links[+b.dataset.copyInvite], b);
+            });
+          });
+          $("copyAllInvitesBtn").addEventListener("click", function () {
+            copyText(links.map(function (link, i) {
+              return "الرابط " + (ORDINALS[i] || (i + 1)) + "\n" + link;
+            }).join("\n\n"), this);
+          });
           renderInvites(); A.refreshTeam().then(renderLog);
         })
-        .catch(function (e) { $("inviteLinkMsg").textContent = e; });
+        .catch(function (e) { $("inviteLinksArea").textContent = e; });
     });
   }
 
