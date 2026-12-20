@@ -377,10 +377,19 @@
     renderSurveyControl();
   }
 
+  $("togglePwBtn").addEventListener("click", function () {
+    var box = $("changePwBox"), open = box.classList.toggle("hidden") === false;
+    $("togglePwBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) $("curPw").focus();
+  });
   $("changePwBtn").addEventListener("click", function () {
-    A.changePassword($("curPw").value, $("newPw").value).then(function () {
-      $("curPw").value = ""; $("newPw").value = "";
-      $("changePwMsg").textContent = "تم تغيير كلمة المرور.";
+    var cur = $("curPw").value, nw = $("newPw").value, cf = $("confirmPw").value;
+    if (!cur) { $("changePwMsg").textContent = "أدخل كلمة المرور الحالية أولًا."; return; }
+    if (nw.length < 10) { $("changePwMsg").textContent = "كلمة المرور الجديدة يجب أن تكون 10 أحرف على الأقل."; return; }
+    if (nw !== cf) { $("changePwMsg").textContent = "كلمة المرور الجديدة وتأكيدها غير متطابقين."; return; }
+    A.changePassword(cur, nw).then(function () {
+      $("curPw").value = ""; $("newPw").value = ""; $("confirmPw").value = "";
+      $("changePwMsg").textContent = "تم تغيير كلمة المرور بنجاح. استخدم الجديدة عند الدخول القادم.";
     }).catch(function (e) { $("changePwMsg").textContent = e; });
   });
 

@@ -55,11 +55,26 @@
 
   <div id="dashContent" class="hidden">
   <section class="card">
-    <div class="toolbar" style="justify-content:space-between">
+    <div class="toolbar" style="justify-content:space-between;align-items:center">
       <span id="whoami"></span>
-      <button class="btn ghost small" id="logoutBtn" type="button">خروج</button>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn gold small" id="togglePwBtn" type="button" aria-expanded="false" aria-controls="changePwBox">تغيير كلمة المرور</button>
+        <button class="btn ghost small" id="logoutBtn" type="button">خروج</button>
+      </span>
     </div>
-
+    <div id="changePwBox" class="hidden">
+      <h3 style="margin:10px 0 4px">تغيير كلمة المرور</h3>
+      <div class="q"><label for="curPw">كلمة المرور الحالية</label>
+        <input type="password" id="curPw" dir="ltr" style="text-align:left" autocomplete="current-password"></div>
+      <div class="q"><label for="newPw">كلمة المرور الجديدة <span class="hint">(10 أحرف على الأقل)</span></label>
+        <input type="password" id="newPw" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
+      <div class="q"><label for="confirmPw">تأكيد كلمة المرور الجديدة</label>
+        <input type="password" id="confirmPw" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn primary small" id="changePwBtn" type="button">حفظ كلمة المرور الجديدة</button>
+      </div>
+      <p id="changePwMsg" role="status"></p>
+    </div>
   </section>
   <section class="card admin-only" id="surveyControlCard">
     <h2>التحكم في الاستبيان</h2>
@@ -124,15 +139,6 @@
   </section>
 
 
-  <section class="card" id="changePwCard">
-    <h3>تغيير كلمة مروري</h3>
-    <div class="row">
-      <input type="password" id="curPw" dir="ltr" style="text-align:left" placeholder="كلمة المرور الحالية" autocomplete="current-password">
-      <input type="password" id="newPw" dir="ltr" style="text-align:left" placeholder="الجديدة (10 أحرف على الأقل)" autocomplete="new-password">
-      <button class="btn primary small" id="changePwBtn" type="button">تغيير</button>
-    </div>
-    <p id="changePwMsg" role="status"></p>
-  </section>
   <section class="card admin-only" id="teamCard">
     <h2>حسابات الفريق</h2>
     <p>أنشئ حسابًا لكل فرد: المدير كامل الصلاحية، والمشاهد يقرأ ويصدّر فقط
