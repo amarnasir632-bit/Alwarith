@@ -254,6 +254,7 @@
   $("inviteCodeInput").addEventListener("keydown", function (e) {
     if (e.key === "Enter") tryInvite($("inviteCodeInput").value);
   });
+  var sb=$("startBtn"); if(sb) sb.addEventListener("click",function(){ $("formArea").scrollIntoView({behavior:"smooth"}); var p=$("pharmacy"); if(p) setTimeout(function(){p.focus({preventScroll:true});},400); });
   var urlInvite = new URLSearchParams(location.search).get("invite");
   /* حالة الإغلاق/الدعوة من الخادم، وهو من يفرضهما عند الإرسال */
   S.initPublic().then(function () {
