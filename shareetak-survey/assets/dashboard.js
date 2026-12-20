@@ -292,6 +292,47 @@
     renderTeam(); renderLog();
   }
 
+
+  /* --- دعوات إدارة برابط (مدير فقط) --- */
+  function renderInvites() {
+    if (!IS_ADMIN) return;
+    S.api("/api/invites").then(function (d) {
+      var rows = d.invites || [];
+      $("invitesArea").innerHTML = rows.length ?
+        "<table><thead><tr><th>الدور</th><th>أنشأها</th><th>تنتهي</th><th></th></tr></thead><tbody>" +
+        rows.map(function (r) {
+          return "<tr><td>" + esc(r.role) + (r.expired ? " (منتهية)" : "") +
+            "</td><td>" + esc(r.created_by) + "</td><td>" +
+            esc(String(r.expires_at).replace("T", " ").slice(0, 16)) +
+            '</td><td><button class="btn danger small" data-invite-cancel="' +
+            esc(r.id) + '" type="button">إلغاء</button></td></tr>';
+        }).join("") + "</tbody></table>"
+        : '<p class="empty">لا دعوات معلقة</p>';
+      document.querySelectorAll("[data-invite-cancel]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          S.api("/api/invites/" + encodeURIComponent(b.dataset.inviteCancel),
+            { method: "DELETE" })
+            .then(function () { renderInvites(); A.refreshTeam().then(renderLog); })
+            .catch(function (e) { alert(e); });
+        });
+      });
+    }).catch(function () {});
+  }
+  if (IS_ADMIN) {
+    $("createInviteBtn").addEventListener("click", function () {
+      S.api("/api/invites", { method: "POST", body: {
+        role: $("inviteRole").value, days: +$("inviteDays").value } })
+        .then(function (d) {
+          var link = location.origin + location.pathname + "?invite=" + d.token;
+          $("inviteLinkMsg").innerHTML =
+            "رابط الدعوة (مرة واحدة، انسخه الآن): <strong>" + esc(link) + "</strong>";
+          if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+          renderInvites(); A.refreshTeam().then(renderLog);
+        })
+        .catch(function (e) { $("inviteLinkMsg").textContent = e; });
+    });
+  }
+
   /* --- التحكم في الاستبيان: فتح/إغلاق وكود دعوة (مدير فقط) --- */
   function renderSurveyControl() {
     if (!IS_ADMIN) return;
@@ -346,7 +387,7 @@
   /* تحميل الردود والإعدادات وحسابات الفريق من الخادم */
   $("tableArea").innerHTML = '<div class="empty">جارٍ تحميل الردود من الخادم…</div>';
   Promise.all([S.initDashboard(), A.refreshTeam()]).then(function () {
-    render(); renderTeam(); renderLog(); renderSurveyControl();
+    render(); renderTeam(); renderLog(); renderSurveyControl(); renderInvites();
   }).catch(function (e) {
     $("tableArea").innerHTML = '<div class="empty">تعذر تحميل الردود: ' + esc(e) + "</div>";
   });

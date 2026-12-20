@@ -17,13 +17,12 @@
   <div class="brand">
     <div class="mark"><img src="assets/alwarith-logo.svg" alt="شعار الوارث تك" width="40" height="40"></div>
     <div><div class="name">لوحة ردود شريطك — برعاية الوارث تك</div>
-    <div class="sub">معاينة محلية — البيانات في متصفح هذا الجهاز فقط، لا نشر</div></div>
+    <div class="sub">رابط خاص غير مدرج — الردود والحسابات على الخادم</div></div>
   </div>
 
   <section class="card" id="authGate">
     <h2>دخول فريق شريطك</h2>
-    <p class="note">حماية محلية تجريبية للمعاينة على هذا الجهاز فقط، وليست أمنًا حقيقيًا؛
-       الأمن الحقيقي عند النشر بمصادقة خادم.</p>
+    <p class="note">دخول بمصادقة خادم: كلمات المرور مجزأة، والجلسات آمنة.</p>
     <div id="setupBox" class="hidden">
       <p>أول مرة: أنشئ حساب المدير (عمار). ستظهر كلمة مرور مؤقتة مرة واحدة.</p>
       <div class="q"><label for="setupName">الاسم</label>
@@ -32,6 +31,17 @@
         <input type="text" id="setupUsername" dir="ltr" style="text-align:left" placeholder="ammar"></div>
       <div class="actions"><button class="btn primary" id="setupBtn" type="button">إنشاء حساب المدير</button></div>
       <p id="setupMsg" role="status"></p>
+    </div>
+    <div id="inviteAcceptBox" class="hidden">
+      <p id="inviteAcceptInfo">دعوة للانضمام لفريق إدارة شريطك. اختر اسمك واسم المستخدم وكلمة المرور بنفسك.</p>
+      <div class="q"><label for="invName">الاسم</label>
+        <input type="text" id="invName" placeholder="مثال: أسماء محمد"></div>
+      <div class="q"><label for="invUsername">اسم المستخدم (إنجليزي)</label>
+        <input type="text" id="invUsername" dir="ltr" style="text-align:left" placeholder="asmaa" autocomplete="username"></div>
+      <div class="q"><label for="invPassword">كلمة المرور (10 أحرف على الأقل)</label>
+        <input type="password" id="invPassword" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
+      <div class="actions"><button class="btn primary" id="inviteAcceptBtn" type="button">إنشاء حسابي</button></div>
+      <p id="inviteAcceptMsg" role="status"></p>
     </div>
     <div id="loginBox" class="hidden">
       <div class="q"><label for="loginUsername">اسم المستخدم</label>
@@ -49,7 +59,7 @@
       <span id="whoami"></span>
       <button class="btn ghost small" id="logoutBtn" type="button">خروج</button>
     </div>
-    <p class="note">حماية محلية تجريبية للمعاينة، ليست أمنًا حقيقيًا. الأمن الحقيقي عند النشر بمصادقة خادم.</p>
+
   </section>
   <section class="card admin-only" id="surveyControlCard">
     <h2>التحكم في الاستبيان</h2>
@@ -134,6 +144,18 @@
       <select id="newRole"><option>مشاهد</option><option>مدير</option></select>
       <button class="btn primary small" id="createUserBtn" type="button">إنشاء حساب</button>
     </div>
+    <h3 style="margin-top:16px">دعوة برابط</h3>
+    <p>ولّد رابط دعوة بدور وصلاحية، وأرسله للشخص؛ يختار بنفسه اسم المستخدم
+       وكلمة المرور. الرابط يعمل مرة واحدة فقط.</p>
+    <div class="filters">
+      <select id="inviteRole"><option>مشاهد</option><option>مدير</option></select>
+      <select id="inviteDays"><option value="1">يوم واحد</option>
+        <option value="3">3 أيام</option><option value="7" selected>7 أيام</option>
+        <option value="14">14 يومًا</option></select>
+      <button class="btn gold small" id="createInviteBtn" type="button">توليد رابط دعوة</button>
+    </div>
+    <p id="inviteLinkMsg" role="status" dir="ltr" style="text-align:left;word-break:break-all"></p>
+    <div id="invitesArea"></div>
     <p id="teamMsg" role="status"></p>
     <div id="usersArea"></div>
   </section>
@@ -143,7 +165,7 @@
     <div id="logArea"></div>
   </section>
   </div>
-  <footer>مشروع شريطك | Shareetak برعاية الوارث تك | AL Warith TECH — لوحة محلية للمعاينة قبل موافقة الجامعة على النشر</footer>
+  <footer>مشروع شريطك | Shareetak برعاية الوارث تك | AL Warith TECH — لوحة خاصة غير مدرجة</footer>
 </div>
 <script src="assets/store.js"></script>
 <script src="assets/auth.js"></script>

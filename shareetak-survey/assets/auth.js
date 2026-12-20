@@ -85,6 +85,34 @@
       return;
     }
     content.classList.add("hidden"); gate.classList.remove("hidden");
+    var inviteToken = new URLSearchParams(location.search).get("invite");
+    if (inviteToken) {
+      S.api("/api/public/invite?token=" + encodeURIComponent(inviteToken))
+        .then(function (d) {
+          $("inviteAcceptBox").classList.remove("hidden");
+          $("loginBox").classList.add("hidden");
+          $("inviteAcceptInfo").textContent =
+            "دعوة للانضمام لفريق إدارة شريطك بدور: " + d.role +
+            ". اختر اسمك واسم المستخدم وكلمة المرور بنفسك.";
+        })
+        .catch(function (e) {
+          $("loginMsg").textContent = e;
+          $("loginBox").classList.remove("hidden");
+        });
+      $("inviteAcceptBtn").addEventListener("click", function () {
+        S.api("/api/public/invite/accept", { method: "POST", body: {
+          token: inviteToken, name: $("invName").value,
+          username: $("invUsername").value, password: $("invPassword").value } })
+          .then(function () {
+            $("inviteAcceptBox").classList.add("hidden");
+            $("loginBox").classList.remove("hidden");
+            $("loginMsg").textContent =
+              "تم إنشاء حسابك. سجّل الدخول باسم المستخدم وكلمة المرور التي اخترتها.";
+          })
+          .catch(function (e) { $("inviteAcceptMsg").textContent = e; });
+      });
+      return;
+    }
     S.api("/api/setup-status").then(function (d) {
       $("setupBox").classList.toggle("hidden", !d.needsSetup);
       $("loginBox").classList.toggle("hidden", d.needsSetup);
