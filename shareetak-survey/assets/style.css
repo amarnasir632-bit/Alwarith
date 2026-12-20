@@ -103,3 +103,16 @@ th{background:var(--cream);color:var(--burgundy)}
 /* زر إرسال SRS ثابت أسفل الشاشة: الإرسال الجزئي متاح في أي لحظة دون تمرير 5 شاشات */
 .step[data-step="5"] .actions{position:sticky;bottom:0;background:#fff;
   padding:10px 0 4px;border-top:1px solid var(--line);z-index:5}
+
+/* قرارات عمار 2026-12-20: خطوات SRS قصيرة، شرح ظاهر، أهداف لمس أكبر لكبار السن والريف */
+.q .qlabel{font-size:17px}
+.chip{min-height:52px;font-size:16px;padding:12px 20px}
+input[type=text],input[type=tel]{font-size:17px;min-height:54px}
+.help{background:var(--cream);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin:0 0 10px;font-size:15px}
+.other-wrap{margin-top:10px}
+.other-wrap label{display:block;font-weight:700;margin-bottom:6px}
+.note{color:var(--muted);font-size:14px;margin:8px 0 2px}
+.srs-step .sticky-actions{position:sticky;bottom:0;background:#fff;
+  padding:10px 0 4px;border-top:1px solid var(--line);z-index:5}
+.srs-step .sticky-actions .btn.ghost{flex:1}

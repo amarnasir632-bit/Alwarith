@@ -19,7 +19,16 @@
     ["neighborhood", "الحي"], ["whatsapp", "واتساب"], ["stockMethod", "إدارة المخزون"],
     ["biggestProblem", "أكبر مشكلة"], ["dailySales", "المبيعات اليومية"],
     ["devices", "الأجهزة"], ["publishConsent", "موافقة النشر"],
-    ["trialReadiness", "استعداد التجربة"], ["sellUnit", "بيع شريط/علبة"],
+    ["publishConditions", "شروط النشر"],
+    ["trialReadiness", "استعداد التجربة"], ["contactMethod", "وسيلة التواصل"],
+    ["currentSystemStatus", "عندك نظام حاليًا؟"],
+    ["currentSystemName", "اسم النظام الحالي"], ["systemSatisfaction", "الرضا عن النظام"],
+    ["systemMissing", "الناقص في النظام"], ["switchReason", "سبب التبديل المحتمل"],
+    ["currentSystemCost", "تكلفة النظام الحالي"], ["systemProblems", "مشاكل النظام القديم"],
+    ["breakdownFrequency", "تكرار التعطل"], ["switchTrigger", "ما يبدّله فورًا"],
+    ["currentManagement", "الإدارة الحالية بلا نظام"], ["biggestPainNoSystem", "أكبر وجعة بلا نظام"],
+    ["systemFears", "مخاوف من النظام"], ["startEncouragement", "ما يشجعه يبدأ"],
+    ["sellUnit", "بيع شريط/علبة"],
     ["creditSales", "بيع بالدين"], ["discounts", "خصومات"], ["alerts", "تنبيهات"],
     ["barcode", "باركود"], ["itemsCount", "عدد الأصناف"], ["staffCount", "العاملون"],
     ["rolesNeeded", "صلاحيات"], ["internetOutage", "انقطاع الإنترنت"],
@@ -35,7 +44,8 @@
     ["topPriority", "أهم ميزة"]
   ];
 
-  var SRS_KEYS = FIELDS.slice(11).map(function (f) { return f[0]; });
+  var CORE_COUNT = 13;
+  var SRS_KEYS = FIELDS.slice(CORE_COUNT).map(function (f) { return f[0]; });
   function completeness(r) {
     var known = SRS_KEYS.filter(function (k) { return val(r[k]); }).length;
     var extraCount = r.extra ? Object.keys(r.extra).filter(function (k) { return r.extra[k]; }).length : 0;
@@ -96,10 +106,10 @@
       return;
     }
     $("tableArea").innerHTML = "<table><thead><tr>" +
-      FIELDS.slice(0, 11).map(function (f) { return "<th>" + f[1] + "</th>"; }).join("") +
+      FIELDS.slice(0, CORE_COUNT).map(function (f) { return "<th>" + f[1] + "</th>"; }).join("") +
       "<th>تفاصيل SRS</th><th></th></tr></thead><tbody>" +
       rows.map(function (r) {
-        var srs = FIELDS.slice(11).filter(function (f) { return val(r[f[0]]); })
+        var srs = FIELDS.slice(CORE_COUNT).filter(function (f) { return val(r[f[0]]); })
           .map(function (f) { return f[1] + ": " + esc(val(r[f[0]])); }).join("<br>");
         if (r.extra) {
           var extraHtml = Object.keys(r.extra).filter(function (k) { return r.extra[k]; })
@@ -110,7 +120,7 @@
         var badge = (r.demo ? ' <span class="badge demo">تجريبي</span>'
           : r.source === "Google Forms" ? ' <span class="badge imported">Google Forms</span>' : "")
           + ' <span class="badge">' + comp + "</span>";
-        return "<tr>" + FIELDS.slice(0, 11).map(function (f) {
+        return "<tr>" + FIELDS.slice(0, CORE_COUNT).map(function (f) {
           var v = f[0] === "createdAt" ? String(r.createdAt || "").slice(0, 10)
             : f[0] === "source" ? esc(r.source) + badge : esc(val(r[f[0]]));
           return '<td data-lbl="' + f[1] + '">' + v + "</td>";
@@ -200,6 +210,8 @@
     ["createdAt", /timestamp|طابع|تاريخ|وقت/i],
     ["pharmacy", /اسم الصيدلية|الصيدلية/i],
     ["neighborhood", /الحي|المنطقة|الموقع/i],
+    ["contactMethod", /وسيلة التواصل/i],
+    ["publishConditions", /شروط.*نشر|شنو شروطك/i],
     ["whatsapp", /واتساب|هاتف|رقم|تواصل/i],
     ["stockMethod", /إدارة المخزون|المخزون حاليًا|طريقة.*مخزون/i],
     ["biggestProblem", /مشكلة/i],
@@ -226,7 +238,9 @@
     ["receiptPrinting", /طباعة|فواتير/i], ["returnsHandling", /مرتجعات|استبدال/i],
     ["supplierReceiving", /موردين|استلام بضاعة/i], ["initialStockSource", /إدخال أولي|قائمة أصناف/i],
     ["publishQuantity", /نشر الكمية/i], ["medicineReservation", /حجز/i],
-    ["expiryAlertLead", /مهلة.*صلاحية|تنبيه الصلاحية قبل/i], ["topPriority", /أهم ميزة/i]
+    ["expiryAlertLead", /مهلة.*صلاحية|تنبيه الصلاحية قبل/i], ["topPriority", /أهم ميزة/i],
+    ["currentSystemStatus", /عندك نظام/i], ["currentSystemName", /اسم النظام/i],
+    ["systemProblems", /مشاكل النظام/i], ["systemFears", /مخوف|مخاوف/i]
   ];
   $("csvFile").addEventListener("change", function (e) {
     var file = e.target.files[0];
