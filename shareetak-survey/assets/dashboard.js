@@ -32,6 +32,25 @@
     });
   }
   function val(v) { return Array.isArray(v) ? v.join("؛ ") : (v || ""); }
+  /* قيم النموذج القديم طويلة («ربما، أحتاج تفاصيل»، «نعم بشرط») —
+     تُطبَّع لفئات الاستبيان الحالي حتى لا تسقط من المؤشرات */
+  function publishCat(v) {
+    v = String(v || "").trim();
+    if (!v) return "";
+    if (v.indexOf("بشرط") >= 0 || v === "بشروط") return "بشروط";
+    if (v.indexOf("ربما") === 0) return "ربما";
+    if (v.indexOf("نعم") === 0) return "نعم";
+    if (v.indexOf("لا") === 0) return "لا";
+    return v;
+  }
+  function trialCat(v) {
+    v = String(v || "").trim();
+    if (!v) return "";
+    if (v.indexOf("ربما") === 0) return "ربما";
+    if (v.indexOf("نعم") === 0) return "نعم";
+    if (v.indexOf("لا") === 0) return "لا";
+    return v;
+  }
 
   var FIELDS = [
     ["createdAt", "التاريخ"], ["source", "المصدر"], ["pharmacy", "الصيدلية"],
@@ -78,8 +97,8 @@
         comp = $("fComplete") ? $("fComplete").value : "";
     return S.all().filter(function (r) {
       if (n && r.neighborhood !== n) return false;
-      if (p && r.publishConsent !== p) return false;
-      if (t && r.trialReadiness !== t) return false;
+      if (p && publishCat(r.publishConsent) !== p) return false;
+      if (t && trialCat(r.trialReadiness) !== t) return false;
       if (src && r.source !== src) return false;
       if (comp && completeness(r) !== comp) return false;
       if (q && (r.pharmacy + " " + r.neighborhood + " " + r.whatsapp).indexOf(q) < 0) return false;
@@ -92,8 +111,12 @@
   function countsOf(list, field) {
     var counts = {};
     list.forEach(function (r) {
-      var v = val(r[field]).trim();
-      if (v) counts[v] = (counts[v] || 0) + 1;
+      /* اختيار متعدد في النموذج القديم: كل اختيار يُحسب،
+         والنسبة من عدد المجيبين لا من عدد الاختيارات */
+      val(r[field]).split(/[؛;]/).map(function (x) { return x.trim(); })
+        .filter(Boolean).forEach(function (v) {
+          counts[v] = (counts[v] || 0) + 1;
+        });
     });
     return Object.keys(counts).map(function (k) { return [k, counts[k]]; })
       .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
@@ -116,7 +139,7 @@
   }
   function bars(el, list, field, limit) {
     var rows = countsOf(list, field);
-    var answered = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    var answered = list.filter(function (r) { return val(r[field]).trim(); }).length;
     if (!answered) {
       el.innerHTML = '<div class="chart-empty">لا بيانات بعد — تظهر هنا عند وصول ردود حقيقية.</div>';
       return;
@@ -182,10 +205,13 @@
     var total = real.length;
     var complete = real.filter(function (r) { return completeness(r) === "مكتمل SRS"; }).length;
     var partial = real.filter(function (r) { return completeness(r) === "جزئي"; }).length;
-    var publishYes = real.filter(function (r) { return r.publishConsent === "نعم"; }).length;
-    var publishCond = real.filter(function (r) { return r.publishConsent === "بشروط"; }).length;
-    var trialYes = real.filter(function (r) { return r.trialReadiness === "نعم"; }).length;
-    var trialMaybe = real.filter(function (r) { return r.trialReadiness === "ربما"; }).length;
+    var publishYes = real.filter(function (r) { return publishCat(r.publishConsent) === "نعم"; }).length;
+    var publishCond = real.filter(function (r) { return publishCat(r.publishConsent) === "بشروط"; }).length;
+    var publishMaybe = real.filter(function (r) { return publishCat(r.publishConsent) === "ربما"; }).length;
+    var publishNo = real.filter(function (r) { return publishCat(r.publishConsent) === "لا"; }).length;
+    var trialYes = real.filter(function (r) { return trialCat(r.trialReadiness) === "نعم"; }).length;
+    var trialMaybe = real.filter(function (r) { return trialCat(r.trialReadiness) === "ربما"; }).length;
+    var trialNo = real.filter(function (r) { return trialCat(r.trialReadiness) === "لا"; }).length;
     var sysAnswered = real.filter(function (r) { return val(r.currentSystemStatus); }).length;
     var noSystem = real.filter(function (r) {
       return String(r.currentSystemStatus || "").indexOf("ما عندي") >= 0; }).length;
@@ -195,10 +221,12 @@
     $("stats").innerHTML =
       kpiCard(complete, total, "اكتمال SRS",
         complete + " من " + total + " مكتمل" + (partial ? " · " + partial + " جزئي" : "")) +
-      kpiCard(publishYes, total, "موافقة نشر التوفر",
-        publishYes + " نعم من " + total + (publishCond ? " · " + publishCond + " بشروط" : "")) +
-      kpiCard(trialYes, total, "الاستعداد للتجربة",
-        trialYes + " نعم من " + total + (trialMaybe ? " · " + trialMaybe + " ربما" : "")) +
+      kpiCard(publishYes, total, "موافقة نشر التوفر (نعم صريحة)",
+        publishYes + " نعم · " + publishCond + " بشروط · " +
+        publishMaybe + " ربما · " + publishNo + " لا — من " + total) +
+      kpiCard(trialYes, total, "الاستعداد للتجربة (نعم صريحة)",
+        trialYes + " نعم · " + trialMaybe + " ربما · " + trialNo +
+        " لا — من " + total) +
       kpiCard(noSystem, sysAnswered, "بلا نظام حاليًا",
         sysAnswered ? noSystem + " من " + sysAnswered + " أجابوا عن وضع النظام"
           : "لم يجب أحد بعد عن وضع النظام");
@@ -382,6 +410,11 @@
           var d = new Date(r.createdAt);
           r.createdAt = isNaN(d) ? undefined : d.toISOString();
         }
+        if (r.publishConsent) r.publishConsent = publishCat(r.publishConsent);
+        if (r.trialReadiness) r.trialReadiness = trialCat(r.trialReadiness);
+        if (r.biggestProblem)
+          r.biggestProblem = r.biggestProblem.split(";").map(function (x) {
+            return x.trim(); }).filter(Boolean).join("؛ ");
         ["alerts", "reports", "paymentMethods"].forEach(function (f) {
           if (typeof r[f] === "string") r[f] = r[f].split(/[؛;,]/).map(function (x) { return x.trim(); }).filter(Boolean);
         });
