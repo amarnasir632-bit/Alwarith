@@ -265,7 +265,7 @@
         var w = Math.round(l.count / max * 100);
         return '<div style="margin-top:14px">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-          "<strong>" + (l.rank === "—" ? "" : "المركز " + l.rank + " · ") + esc(l.name) +
+          "<strong>" + (l.rank === "—" ? "" : "المركز " + (l.rank || "—") + " · ") + esc(l.name) +
           (l.count && medals[l.rank - 1] ? " (" + medals[l.rank - 1] + ")" : "") + "</strong>" +
           "<span>" + l.count + " رد · " + l.percent + "٪</span></div>" +
           '<div style="height:22px;border-radius:999px;background:#e8eef6;overflow:hidden;margin-top:5px" ' +
