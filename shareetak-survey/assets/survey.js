@@ -9,7 +9,7 @@
   var SRS_FIELDS = ["sellUnit","creditSales","discounts","alerts","barcode",
     "itemsCount","staffCount","rolesNeeded","internetOutage","powerOutage",
     "backupMethod","publishPrices","chronicList","respondentRole","branchesCount",
-    "citizenInquiries","paymentMethods","receiptPrinting","returnsHandling",
+    "citizenInquiries","citizenSearchMethod","citizenSearchReason","paymentMethods","receiptPrinting","returnsHandling",
     "supplierReceiving","initialStockSource","publishQuantity",
     "medicineReservation","expiryAlertLead","topPriority","reports"];
   function srsAnswered() {
@@ -34,8 +34,8 @@
     return !on;
   }
   function saveDraft() {
-    ["pharmacy", "neighborhood", "whatsapp"].forEach(function (f) {
-      state[f] = $(f).value.trim();
+    ["pharmacy", "neighborhood", "whatsapp", "citizenSearchReason"].forEach(function (f) {
+      if ($(f)) state[f] = $(f).value.trim();
     });
     state.contactConsent = $("contactConsent").checked;
     S.saveDraft(state);
@@ -52,9 +52,9 @@
   }
 
   /* استعادة المسودة */
-  ["pharmacy", "neighborhood", "whatsapp"].forEach(function (f) {
-    if (state[f]) $(f).value = state[f];
-    $(f).addEventListener("input", saveDraft);
+  ["pharmacy", "neighborhood", "whatsapp", "citizenSearchReason"].forEach(function (f) {
+    if (state[f] && $(f)) $(f).value = state[f];
+    if ($(f)) $(f).addEventListener("input", function () { saveDraft(); renderSrsProgress(); });
   });
   $("contactConsent").checked = !!state.contactConsent;
   $("contactConsent").addEventListener("change", saveDraft);
@@ -183,7 +183,7 @@
       backupMethod: state.backupMethod || "", publishPrices: state.publishPrices || "",
       chronicList: state.chronicList || "", reports: state.reports || [],
       respondentRole: state.respondentRole || "", branchesCount: state.branchesCount || "",
-      citizenInquiries: state.citizenInquiries || "", paymentMethods: state.paymentMethods || [],
+      citizenInquiries: state.citizenInquiries || "", citizenSearchMethod: state.citizenSearchMethod || "", citizenSearchReason: state.citizenSearchReason || "", paymentMethods: state.paymentMethods || [],
       receiptPrinting: state.receiptPrinting || "", returnsHandling: state.returnsHandling || "",
       supplierReceiving: state.supplierReceiving || "", initialStockSource: state.initialStockSource || "",
       publishQuantity: state.publishQuantity || "", medicineReservation: state.medicineReservation || "",
