@@ -187,3 +187,31 @@ input[type=text],input[type=tel]{font-size:17px;min-height:54px}
 .pw-eye .eye-off{display:none}
 .pw-eye[aria-pressed=true] .eye-on{display:none}
 .pw-eye[aria-pressed=true] .eye-off{display:block}
+
+/* بطاقة رد مقروءة هاتف أولًا 2026-12-20: رأس وملخص وأقسام، لا نص متراكم */
+.resp-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.resp-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.resp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.resp-head h3{font-size:21px;color:var(--burgundy);line-height:1.35}
+.resp-meta{color:var(--muted);font-size:14px;margin-top:2px}
+.resp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge.ref{background:#fff3d6;color:#8a5a00}
+.resp-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.fact{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0}
+.fact-k{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.fact-v{display:block;font-weight:800;color:var(--burgundy);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.resp-sec{margin-top:16px}
+.resp-sec h4{font-size:15px;color:#fff;background:var(--burgundy);border-radius:9px;
+  padding:5px 12px;margin:0 0 4px}
+.kv{display:grid;grid-template-columns:minmax(104px,34%) 1fr;gap:10px;
+  padding:8px 4px;border-bottom:1px dashed var(--line);align-items:start}
+.kv:last-child{border-bottom:0}
+.kv-k{color:var(--muted);font-weight:700;font-size:14px;line-height:1.55}
+.kv-v{font-weight:600;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+details.resp-srs{margin-top:16px;border:1.5px dashed var(--gold);border-radius:12px;
+  padding:10px 12px;background:#f7f9fc}
+details.resp-srs summary{font-weight:800;color:var(--burgundy);cursor:pointer;
+  font-size:16px;min-height:44px;display:flex;align-items:center}
+.resp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.resp-actions .btn{flex:1}

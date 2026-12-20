@@ -320,33 +320,62 @@
       $("tableArea").innerHTML = '<div class="empty">لا توجد ردود مطابقة.<br>امسح الفلاتر أو املأ الاستبيان أولًا.</div>';
       return;
     }
-    $("tableArea").innerHTML = "<table><thead><tr>" +
-      FIELDS.slice(0, CORE_COUNT).map(function (f) { return "<th>" + f[1] + "</th>"; }).join("") +
-      "<th>تفاصيل SRS</th><th></th></tr></thead><tbody>" +
-      rows.map(function (r) {
-        var srs = FIELDS.slice(CORE_COUNT).filter(function (f) { return val(r[f[0]]); })
-          .map(function (f) { return f[1] + ": " + esc(val(r[f[0]])); }).join("<br>");
-        if (r.extra) {
-          var extraHtml = Object.keys(r.extra).filter(function (k) { return r.extra[k]; })
-            .map(function (k) { return esc(k) + ": " + esc(r.extra[k]); }).join("<br>");
-          if (extraHtml) srs += (srs ? "<br>" : "") + extraHtml;
-        }
-        var comp = completeness(r);
-        var badge = (r.demo ? ' <span class="badge demo">تجريبي</span>'
-          : r.source === "Google Forms" ? ' <span class="badge imported">Google Forms</span>' : "")
-          + ' <span class="badge">' + comp + "</span>";
-        return "<tr>" + FIELDS.slice(0, CORE_COUNT).map(function (f) {
-          var v = f[0] === "createdAt" ? String(r.createdAt || "").slice(0, 10)
-            : f[0] === "source" ? esc(r.source) + badge
-            : f[0] === "referredByName" ? esc(r.referredByName || "مباشر")
-            : esc(val(r[f[0]]));
-          return '<td data-lbl="' + f[1] + '">' + v + "</td>";
-        }).join("") +
-        '<td data-lbl="تفاصيل SRS">' + (srs || "—") + "</td>" +
-        '<td>' + (comp !== "مكتمل SRS"
-            ? '<button class="btn gold small" data-follow="' + esc(r.pharmacy) + '" type="button">رسالة متابعة</button> ' : "")
-          + (IS_ADMIN ? '<button class="btn danger small" data-del="' + r.id + '" type="button">حذف</button>' : "") + "</td></tr>";
-      }).join("") + "</tbody></table>";
+    /* بطاقة رد مقروءة هاتف أولًا: رأس + ملخص + أقسام، والفارغ مخفي */
+    var LABEL = {}; FIELDS.forEach(function (f) { LABEL[f[0]] = f[1]; });
+    function kvRow(r, key) {
+      var v = val(r[key]).trim();
+      if (!v) return "";
+      return '<div class="kv"><span class="kv-k">' + esc(LABEL[key] || key) +
+        '</span><span class="kv-v">' + esc(v) + "</span></div>";
+    }
+    function section(title, r, keys) {
+      var body = keys.map(function (k) { return kvRow(r, k); }).join("");
+      return body ? '<section class="resp-sec"><h4>' + title + "</h4>" + body + "</section>" : "";
+    }
+    var SRS_SECTION_KEYS = FIELDS.slice(CORE_COUNT).map(function (f) { return f[0]; })
+      .filter(function (k) { return ["respondentRole", "branchesCount"].indexOf(k) < 0; });
+    $("tableArea").innerHTML = '<div class="resp-grid">' + rows.map(function (r) {
+      var comp = completeness(r);
+      var badges = (r.demo ? '<span class="badge demo">تجريبي</span>' : "")
+        + (r.source ? '<span class="badge imported">' + esc(r.source) + "</span>" : "")
+        + '<span class="badge">' + comp + "</span>"
+        + (r.referredByName ? '<span class="badge ref">أُحيل بواسطة: ' + esc(r.referredByName) + "</span>" : "");
+      var facts = [["biggestProblem", "أكبر مشكلة"], ["stockMethod", "إدارة المخزون"],
+        ["publishConsent", "نشر التوفر"], ["trialReadiness", "التجربة"],
+        ["dailySales", "المبيعات اليومية"], ["devices", "الأجهزة"]]
+        .filter(function (f) { return val(r[f[0]]).trim(); }).slice(0, 4);
+      var summary = facts.length ? '<div class="resp-summary">' + facts.map(function (f) {
+        return '<div class="fact"><span class="fact-k">' + f[1] + '</span>' +
+          '<span class="fact-v">' + esc(val(r[f[0]])) + "</span></div>";
+      }).join("") + "</div>" : "";
+      var srsBody = SRS_SECTION_KEYS.map(function (k) { return kvRow(r, k); }).join("");
+      var srsCount = SRS_SECTION_KEYS.filter(function (k) { return val(r[k]).trim(); }).length;
+      if (r.extra) {
+        var extraRows = Object.keys(r.extra).filter(function (k) { return r.extra[k]; })
+          .map(function (k) {
+            return '<div class="kv"><span class="kv-k">' + esc(k) +
+              '</span><span class="kv-v">' + esc(r.extra[k]) + "</span></div>";
+          }).join("");
+        if (extraRows) { srsBody += extraRows; srsCount += Object.keys(r.extra).filter(function (k) { return r.extra[k]; }).length; }
+      }
+      var srs = srsBody
+        ? '<details class="resp-srs"><summary>تفاصيل SRS (' + srsCount + ' إجابة) — اضغط للفتح</summary>' + srsBody + "</details>"
+        : "";
+      var meta = [r.neighborhood, String(r.createdAt || "").slice(0, 10)].filter(Boolean).join(" · ");
+      return '<article class="resp-card"><header class="resp-head">' +
+        "<h3>" + esc(r.pharmacy || "صيدلية بلا اسم") + "</h3>" +
+        (meta ? '<div class="resp-meta">' + esc(meta) + "</div>" : "") +
+        '<div class="resp-badges">' + badges + "</div></header>" + summary +
+        section("بيانات الصيدلية", r, ["pharmacy", "neighborhood", "whatsapp", "respondentRole", "branchesCount"]) +
+        section("التشغيل الحالي", r, ["stockMethod", "biggestProblem", "dailySales", "devices"]) +
+        section("الموافقات والتواصل", r, ["publishConsent", "publishConditions", "trialReadiness", "contactMethod", "referredByName"]) +
+        srs +
+        '<footer class="resp-actions">' +
+        (comp !== "مكتمل SRS"
+          ? '<button class="btn gold small" data-follow="' + esc(r.pharmacy) + '" type="button">رسالة متابعة</button>' : "") +
+        (IS_ADMIN ? '<button class="btn danger small" data-del="' + r.id + '" type="button">حذف الرد</button>' : "") +
+        "</footer></article>";
+    }).join("") + "</div>";
     document.querySelectorAll("[data-follow]").forEach(function (b) {
       b.addEventListener("click", function () {
         var text = $("followTemplate").value.replace("{الصيدلية}", b.dataset.follow);
