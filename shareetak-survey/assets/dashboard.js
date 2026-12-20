@@ -429,7 +429,7 @@
   $("changePwBtn").addEventListener("click", function () {
     var cur = $("curPw").value, nw = $("newPw").value, cf = $("confirmPw").value;
     if (!cur) { $("changePwMsg").textContent = "أدخل كلمة المرور الحالية أولًا."; return; }
-    if (nw.length < 10) { $("changePwMsg").textContent = "كلمة المرور الجديدة يجب أن تكون 10 أحرف على الأقل."; return; }
+    if (nw.length < 6) { $("changePwMsg").textContent = "كلمة المرور الجديدة 6 أحرف على الأقل، اختر كلمة بسيطة تتذكرها."; return; }
     if (nw !== cf) { $("changePwMsg").textContent = "كلمة المرور الجديدة وتأكيدها غير متطابقين."; return; }
     A.changePassword(cur, nw).then(function () {
       $("curPw").value = ""; $("newPw").value = ""; $("confirmPw").value = "";

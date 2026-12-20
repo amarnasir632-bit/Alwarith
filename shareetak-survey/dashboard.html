@@ -38,7 +38,7 @@
         <input type="text" id="invName" placeholder="مثال: أسماء محمد"></div>
       <div class="q"><label for="invUsername">اسم المستخدم (إنجليزي)</label>
         <input type="text" id="invUsername" dir="ltr" style="text-align:left" placeholder="asmaa" autocomplete="username"></div>
-      <div class="q"><label for="invPassword">كلمة المرور (10 أحرف على الأقل)</label>
+      <div class="q"><label for="invPassword">كلمة المرور (6 أحرف على الأقل، بسيطة تتذكرها)</label>
         <input type="password" id="invPassword" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
       <div class="actions"><button class="btn primary" id="inviteAcceptBtn" type="button">إنشاء حسابي</button></div>
       <p id="inviteAcceptMsg" role="status"></p>
@@ -66,7 +66,7 @@
       <h3 style="margin:10px 0 4px">تغيير كلمة المرور</h3>
       <div class="q"><label for="curPw">كلمة المرور الحالية</label>
         <input type="password" id="curPw" dir="ltr" style="text-align:left" autocomplete="current-password"></div>
-      <div class="q"><label for="newPw">كلمة المرور الجديدة <span class="hint">(10 أحرف على الأقل)</span></label>
+      <div class="q"><label for="newPw">كلمة المرور الجديدة <span class="hint">(6 أحرف على الأقل، بسيطة تتذكرها)</span></label>
         <input type="password" id="newPw" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
       <div class="q"><label for="confirmPw">تأكيد كلمة المرور الجديدة</label>
         <input type="password" id="confirmPw" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
@@ -148,8 +148,8 @@
 
   <section class="card admin-only" id="teamCard">
     <h2>حسابات الفريق</h2>
-    <p>أنشئ حسابًا لكل فرد: المدير كامل الصلاحية، والمشاهد يقرأ ويصدّر فقط
-       دون حذف أو استيراد. كلمة المرور المؤقتة تظهر مرة واحدة عند الإنشاء،
+    <p>أنشئ حسابًا لكل فرد: المدير كامل الصلاحية، والمشاهد يستعرض البيانات والإحصاءات والتحليلات والردود ويصدّر،
+       دون حذف أو استيراد أو إدارة حسابات أو إعدادات الاستبيان. كلمة المرور المؤقتة تظهر مرة واحدة عند الإنشاء،
        سلّمها لصاحبها بنفسك.</p>
     <div class="filters">
       <input type="text" id="newName" placeholder="اسم الفرد">

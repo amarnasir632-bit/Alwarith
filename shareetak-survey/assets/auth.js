@@ -100,6 +100,11 @@
           $("loginBox").classList.remove("hidden");
         });
       $("inviteAcceptBtn").addEventListener("click", function () {
+        if ($("invPassword").value.length < 6) {
+          $("inviteAcceptMsg").textContent =
+            "كلمة المرور 6 أحرف على الأقل، اختر كلمة بسيطة تتذكرها.";
+          return;
+        }
         S.api("/api/public/invite/accept", { method: "POST", body: {
           token: inviteToken, name: $("invName").value,
           username: $("invUsername").value, password: $("invPassword").value } })
