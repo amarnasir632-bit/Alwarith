@@ -7,6 +7,25 @@
   if (!IS_ADMIN) document.querySelectorAll(".admin-only").forEach(function (el) {
     el.classList.add("hidden"); });
   function $(id) { return document.getElementById(id); }
+
+  /* تبويبات الأقسام: قسم واحد ظاهر، والمدير فقط يرى تبويبات الإدارة */
+  var TAB_NAMES = ["overview", "responses", "team", "settings", "log"];
+  function showTab(name) {
+    if (TAB_NAMES.indexOf(name) < 0) name = "overview";
+    if (!IS_ADMIN && ["team", "settings", "log"].indexOf(name) >= 0) name = "overview";
+    document.querySelectorAll("[data-panel]").forEach(function (p) {
+      p.classList.toggle("hidden", p.dataset.panel !== name);
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
+    });
+    if (location.hash !== "#" + name)
+      history.replaceState(null, "", location.pathname + location.search + "#" + name);
+  }
+  document.querySelectorAll("[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { showTab(b.dataset.tab); });
+  });
+  showTab((location.hash || "").replace("#", "") || "overview");
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -68,33 +87,133 @@
     }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
   }
 
-  function pct(list, fn) {
-    if (!list.length) return "—";
-    return Math.round(list.filter(fn).length / list.length * 100) + "٪";
-  }
-  function bars(el, list, field) {
+  var CHART_COLORS = ["#0E7BFF", "#0B2D5B", "#38b6a5", "#f2a541", "#7c5cbf", "#d64560"];
+  function pctNum(part, total) { return total ? Math.round(part / total * 100) : 0; }
+  function countsOf(list, field) {
     var counts = {};
-    list.forEach(function (r) { if (r[field]) counts[r[field]] = (counts[r[field]] || 0) + 1; });
-    var max = Math.max.apply(null, Object.values(counts).concat([1]));
-    el.innerHTML = Object.keys(counts).length ? Object.keys(counts).map(function (k) {
-      return '<div class="bar-row"><span>' + esc(k) + '</span><span class="bar"><i style="width:' +
-        (counts[k] / max * 100) + '%"></i></span><span>' + counts[k] + "</span></div>";
-    }).join("") : '<p class="empty">لا بيانات بعد</p>';
+    list.forEach(function (r) {
+      var v = val(r[field]).trim();
+      if (v) counts[v] = (counts[v] || 0) + 1;
+    });
+    return Object.keys(counts).map(function (k) { return [k, counts[k]]; })
+      .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
+  }
+  function ring(pct) {
+    var c = 2 * Math.PI * 30;
+    return '<svg class="ring" viewBox="0 0 74 74" role="img" aria-label="' + pct + '٪">' +
+      '<circle class="track" cx="37" cy="37" r="30" fill="none" stroke-width="9"/>' +
+      '<circle class="arc" cx="37" cy="37" r="30" fill="none" stroke-width="9" ' +
+      'stroke-dasharray="' + (c * pct / 100).toFixed(1) + " " + c.toFixed(1) +
+      '" transform="rotate(-90 37 37)"/>' +
+      '<text x="37" y="43" text-anchor="middle" font-size="17">' + pct + '٪</text></svg>';
+  }
+  function kpiCard(part, total, label, sub) {
+    var pct = pctNum(part, total);
+    return '<div class="stat">' + ring(total ? pct : 0) + '<div>' +
+      '<div class="num">' + (total ? pct + "٪" : "—") + "</div>" +
+      '<div class="lbl">' + esc(label) + "</div>" +
+      '<div class="sub">' + esc(sub) + "</div></div></div>";
+  }
+  function bars(el, list, field, limit) {
+    var rows = countsOf(list, field);
+    var answered = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    if (!answered) {
+      el.innerHTML = '<div class="chart-empty">لا بيانات بعد — تظهر هنا عند وصول ردود حقيقية.</div>';
+      return;
+    }
+    var shown = limit ? rows.slice(0, limit) : rows;
+    var rest = rows.slice(shown.length).reduce(function (s, r) { return s + r[1]; }, 0);
+    if (rest) shown = shown.concat([["أخرى / مناطق إضافية", rest]]);
+    var max = shown[0][1];
+    el.innerHTML = shown.map(function (r) {
+      return '<div class="bar-row"><span class="bar-label">' + esc(r[0]) +
+        '</span><span class="bar"><i style="width:' + Math.max(4, r[1] / max * 100) +
+        '%"></i></span><span class="bar-val">' + r[1] + " · " +
+        pctNum(r[1], answered) + "٪</span></div>";
+    }).join("");
+  }
+  function donut(el, list, field) {
+    var rows = countsOf(list, field);
+    var answered = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    if (!answered) {
+      el.innerHTML = '<div class="chart-empty">لا بيانات بعد — يظهر التوزيع عند إجابة الصيادلة عن سؤال النظام الحالي.</div>';
+      return;
+    }
+    var r = 52, c = 2 * Math.PI * r, offset = 0;
+    var arcs = rows.map(function (row, i) {
+      var len = c * row[1] / answered;
+      var seg = '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="' +
+        CHART_COLORS[i % CHART_COLORS.length] + '" stroke-width="20" stroke-dasharray="' +
+        Math.max(0, len - 2).toFixed(1) + " " + (c - Math.max(0, len - 2)).toFixed(1) +
+        '" stroke-dashoffset="' + (-offset).toFixed(1) + '" transform="rotate(-90 66 66)"/>';
+      offset += len;
+      return seg;
+    }).join("");
+    el.innerHTML = '<div class="donut-wrap"><svg class="donut" viewBox="0 0 132 132" role="img">' +
+      arcs + '<text class="center-num" x="66" y="66" text-anchor="middle" font-size="26">' +
+      answered + '</text><text class="center-lbl" x="66" y="86" text-anchor="middle" font-size="12">إجابة</text></svg>' +
+      '<div class="legend">' + rows.map(function (row, i) {
+        return '<div class="legend-row"><span class="dot" style="background:' +
+          CHART_COLORS[i % CHART_COLORS.length] + '"></span><span class="legend-name">' +
+          esc(row[0]) + '</span><span class="legend-val">' + row[1] + " · " +
+          pctNum(row[1], answered) + "٪</span></div>";
+      }).join("") + "</div></div>";
+  }
+  function trend(el, list) {
+    var byDay = {};
+    list.forEach(function (r) {
+      var d = String(r.createdAt || "").slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) byDay[d] = (byDay[d] || 0) + 1;
+    });
+    var days = Object.keys(byDay).sort().slice(-14);
+    if (!days.length) {
+      el.innerHTML = '<div class="chart-empty">لا ردود حقيقية بعد — يظهر الاتجاه اليومي هنا.</div>';
+      return;
+    }
+    var max = Math.max.apply(null, days.map(function (d) { return byDay[d]; }));
+    el.innerHTML = '<div class="trend">' + days.map(function (d) {
+      return '<div class="trend-col" title="' + d + ": " + byDay[d] + ' رد">' +
+        '<span class="trend-num">' + byDay[d] + '</span>' +
+        '<span class="trend-bar" style="height:' + Math.max(6, byDay[d] / max * 104) + 'px"></span>' +
+        '<span class="trend-day">' + d.slice(5) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function renderAnalytics(all, real) {
+    var total = real.length;
+    var complete = real.filter(function (r) { return completeness(r) === "مكتمل SRS"; }).length;
+    var partial = real.filter(function (r) { return completeness(r) === "جزئي"; }).length;
+    var publishYes = real.filter(function (r) { return r.publishConsent === "نعم"; }).length;
+    var publishCond = real.filter(function (r) { return r.publishConsent === "بشروط"; }).length;
+    var trialYes = real.filter(function (r) { return r.trialReadiness === "نعم"; }).length;
+    var trialMaybe = real.filter(function (r) { return r.trialReadiness === "ربما"; }).length;
+    var sysAnswered = real.filter(function (r) { return val(r.currentSystemStatus); }).length;
+    var noSystem = real.filter(function (r) {
+      return String(r.currentSystemStatus || "").indexOf("ما عندي") >= 0; }).length;
+    $("analyticsNote").textContent = total
+      ? "من " + total + " ردًا حقيقيًا (من أصل " + all.length + " شاملًا التجريبية) — النسب من الردود الحقيقية فقط."
+      : "لا ردود حقيقية بعد — النسب والمخططات تظهر عند وصولها، والتجريبية مستبعدة.";
+    $("stats").innerHTML =
+      kpiCard(complete, total, "اكتمال SRS",
+        complete + " من " + total + " مكتمل" + (partial ? " · " + partial + " جزئي" : "")) +
+      kpiCard(publishYes, total, "موافقة نشر التوفر",
+        publishYes + " نعم من " + total + (publishCond ? " · " + publishCond + " بشروط" : "")) +
+      kpiCard(trialYes, total, "الاستعداد للتجربة",
+        trialYes + " نعم من " + total + (trialMaybe ? " · " + trialMaybe + " ربما" : "")) +
+      kpiCard(noSystem, sysAnswered, "بلا نظام حاليًا",
+        sysAnswered ? noSystem + " من " + sysAnswered + " أجابوا عن وضع النظام"
+          : "لم يجب أحد بعد عن وضع النظام");
+    bars($("barsProblem"), real, "biggestProblem");
+    bars($("barsStock"), real, "stockMethod");
+    donut($("donutSystem"), real, "currentSystemStatus");
+    bars($("barsCitizenSearch"), real, "citizenSearchMethod");
+    bars($("barsNeighborhood"), real, "neighborhood", 8);
+    trend($("trendDaily"), real);
   }
 
   function render() {
     var all = S.all(), rows = filtered();
     var real = all.filter(function (r) { return !r.demo; });
-    $("stats").innerHTML = [
-      [all.length, "كل الردود (منها " + real.length + " حقيقية)"],
-      [pct(real, function (r) { return r.publishConsent === "نعم"; }), "موافقة نشر التوفر (حقيقية)"],
-      [pct(real, function (r) { return r.trialReadiness === "نعم"; }), "استعداد التجربة (حقيقية)"],
-      [real.filter(function (r) { return r.source === "Google Forms"; }).length, "مستوردة من Google Forms"]
-    ].map(function (s) {
-      return '<div class="stat"><div class="num">' + s[0] + '</div><div class="lbl">' + s[1] + "</div></div>";
-    }).join("");
-    bars($("barsProblem"), real, "biggestProblem");
-    bars($("barsStock"), real, "stockMethod");
+    renderAnalytics(all, real);
 
     var hoods = Array.from(new Set(all.map(function (r) { return r.neighborhood; }).filter(Boolean)));
     var cur = $("fNeighborhood").value;

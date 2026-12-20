@@ -76,6 +76,14 @@
       <p id="changePwMsg" role="status"></p>
     </div>
   </section>
+  <nav class="dash-tabs" role="tablist" aria-label="أقسام لوحة الإدارة">
+    <button type="button" role="tab" data-tab="overview" aria-selected="true">نظرة عامة</button>
+    <button type="button" role="tab" data-tab="responses" aria-selected="false">الردود</button>
+    <button type="button" role="tab" data-tab="team" aria-selected="false" class="admin-only">الفريق والدعوات</button>
+    <button type="button" role="tab" data-tab="settings" aria-selected="false" class="admin-only">إعدادات الاستبيان</button>
+    <button type="button" role="tab" data-tab="log" aria-selected="false" class="admin-only">سجل النشاط</button>
+  </nav>
+  <div class="tab-panel hidden" data-panel="settings" role="tabpanel">
   <section class="card admin-only" id="surveyControlCard">
     <h2>التحكم في الاستبيان</h2>
     <p class="note">رابطا الاستبيان واللوحة خاصان وغير مدرجين في موقع الوارث
@@ -97,14 +105,44 @@
     <p class="note">يمكن إرسال الكود مع الرابط هكذا:
       <span dir="ltr">index.html?invite=CODE</span> أو إرساله منفصلًا.</p>
   </section>
-  <div class="stats" id="stats"></div>
-
-  <section class="card">
-    <h2>توزيع الردود</h2>
-    <h3 style="margin-top:10px">أكبر مشكلة</h3><div class="bars" id="barsProblem"></div>
-    <h3 style="margin-top:14px">طريقة إدارة المخزون</h3><div class="bars" id="barsStock"></div>
+  </div>
+  <div class="tab-panel" data-panel="overview" role="tabpanel">
+  <section aria-label="تحليلات الردود">
+    <div class="analytics-head">
+      <h2>تحليلات الردود</h2>
+      <p class="note" id="analyticsNote">النسب والمخططات من الردود الحقيقية فقط، دون التجريبية.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="charts-grid">
+      <section class="card chart-card">
+        <h3>أكبر مشكلة</h3>
+        <div class="bars" id="barsProblem"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>طريقة إدارة المخزون</h3>
+        <div class="bars" id="barsStock"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>وضع النظام الحالي</h3>
+        <div id="donutSystem"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>وسيلة بحث المواطن المفضلة</h3>
+        <div class="bars" id="barsCitizenSearch"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>الردود حسب الحي / المنطقة</h3>
+        <div class="bars" id="barsNeighborhood"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>اتجاه الردود اليومي</h3>
+        <div id="trendDaily"></div>
+      </section>
+    </div>
   </section>
 
+  </div>
+  <div class="tab-panel hidden" data-panel="responses" role="tabpanel">
   <section class="card admin-only">
     <h2>استيراد ردود Google Forms</h2>
     <p style="margin:4px 0">من نموذج قوقل: الردود ← تنزيل CSV، ثم ارفع الملف هنا.
@@ -146,6 +184,8 @@
   </section>
 
 
+  </div>
+  <div class="tab-panel hidden" data-panel="team" role="tabpanel">
   <section class="card admin-only" id="teamCard">
     <h2>حسابات الفريق</h2>
     <p>أنشئ حسابًا لكل فرد: المدير كامل الصلاحية، والمشاهد يستعرض البيانات والإحصاءات والتحليلات والردود ويصدّر،
@@ -176,10 +216,13 @@
     <div id="usersArea"></div>
   </section>
 
+  </div>
+  <div class="tab-panel hidden" data-panel="log" role="tabpanel">
   <section class="card admin-only" id="logCard">
     <h2>سجل النشاط</h2>
     <div id="logArea"></div>
   </section>
+  </div>
   </div>
   <footer>مشروع شريطك | Shareetak برعاية الوارث تك | AL Warith TECH — لوحة خاصة غير مدرجة</footer>
 </div>
