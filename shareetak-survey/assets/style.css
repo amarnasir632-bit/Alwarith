@@ -96,3 +96,6 @@ th{background:var(--cream);color:var(--burgundy)}
 }
 
 .brand .mark img{width:100%;height:100%;object-fit:contain}
+.hero details,.step details{margin-top:10px}
+.hero summary,.step summary{cursor:pointer;font-weight:700;font-size:14px;opacity:.9}
+.hero details p,.step details p{font-size:14px;margin:6px 0 0}
