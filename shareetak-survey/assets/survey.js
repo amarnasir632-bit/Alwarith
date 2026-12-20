@@ -31,6 +31,9 @@
   function showErr(field, on) {
     var e = $("err-" + field);
     if (e) e.classList.toggle("show", !!on);
+    if (on && e) setTimeout(function () {
+      e.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 50);
     return !on;
   }
   function saveDraft() {
@@ -48,7 +51,9 @@
     $("bar").style.width = (n / 5 * 100) + "%";
     $("stepLabel").textContent = "الخطوة " + n + " من 5 — " + labels[n];
     if (n === 5) renderSrsProgress();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    /* التمرير لبطاقة الخطوة لا لأعلى الصفحة، حتى لا يتكرر البطل والخصوصية كل خطوة */
+    var top = $("formArea").getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({ top: top, behavior: "smooth" });
   }
 
   /* استعادة المسودة */

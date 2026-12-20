@@ -24,7 +24,10 @@
   }
 
   function normalizePhone(p) {
-    var d = String(p || "").replace(/[^\d]/g, "");
+    /* أرقام عربية مشرقية/فارسية → غربية، حتى لا يُرفض رقم صحيح */
+    var d = String(p || "").replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+      .replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
+      .replace(/[^\d]/g, "");
     if (d.indexOf("00249") === 0) d = d.slice(2);
     if (d.indexOf("249") === 0) return d;
     if (d.indexOf("0") === 0) return "249" + d.slice(1);
