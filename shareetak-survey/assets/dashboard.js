@@ -255,17 +255,37 @@
       $("myRefLink").value = link;
       var medals = ["الأول", "الثاني", "الثالث"];
       var lanes = (d.rows || []).map(function (m) {
-        return { rank: m.rank, name: m.name + (m.username === d.me.username ? " — أنت" : ""),
+        return { rank: m.rank, name: m.name,
           count: m.count, percent: m.percent, mine: m.username === d.me.username };
       });
       lanes.push({ rank: "—", name: "مباشر (بدون رابط عضو)",
         count: d.direct.count, percent: d.direct.percent, direct: true });
+      var crown = '<svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true">' +
+        '<path d="M4 28 L2 8 L14 17 L22 4 L30 17 L42 8 L40 28 Z" fill="#f2a541" stroke="#b9770e" stroke-width="2" stroke-linejoin="round"/>' +
+        '<rect x="4" y="28" width="36" height="4" rx="2" fill="#b9770e"/></svg>';
+      var leaders = (d.rows || []).filter(function (m) { return m.rank === 1 && m.count > 0; });
+      var leaderBox = 'style="text-align:center;background:linear-gradient(180deg,#fff8e6,#fff);' +
+        'border:2px solid #f2a541;border-radius:16px;padding:16px 12px 12px;margin:12px 0"';
+      if ($("raceLeader")) $("raceLeader").innerHTML = leaders.length
+        ? '<div ' + leaderBox + ' role="status" aria-label="المتصدر">' + crown +
+          '<div style="font-size:13px;color:#b9770e;font-weight:700">' +
+          (leaders.length > 1 ? "تعادل في المركز الأول" : "صاحب المركز الأول") + "</div>" +
+          '<div style="font-size:26px;font-weight:900;color:#0B2D5B;line-height:1.3">' +
+          leaders.map(function (m) {
+            return esc(m.name) + (m.username === d.me.username ? ' <span style="background:#d81b60;color:#fff;border-radius:999px;padding:1px 10px;font-size:15px;vertical-align:middle">أنت</span>' : "");
+          }).join(" و ") + "</div>" +
+          '<div style="font-size:16px;font-weight:700">' + leaders[0].count +
+          " رد · " + leaders[0].percent + "٪</div></div>"
+        : '<div ' + leaderBox + ' role="status">' + crown +
+          '<div style="font-size:20px;font-weight:900;color:#0B2D5B">لا متصدر بعد</div>' +
+          '<div class="note">أول رد يصل عبر رابط عضو يتوّج صاحبه هنا.</div></div>';
       var max = Math.max(1, Math.max.apply(null, lanes.map(function (l) { return l.count; })));
       $("leaderboardArea").innerHTML = lanes.map(function (l) {
         var w = Math.round(l.count / max * 100);
         return '<div style="margin-top:14px">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
           "<strong>" + (l.rank === "—" ? "" : "المركز " + (l.rank || "—") + " · ") + esc(l.name) +
+          (l.mine ? ' <span style="background:#d81b60;color:#fff;border-radius:999px;padding:0 9px;font-size:13px">أنت</span>' : "") +
           (l.count && medals[l.rank - 1] ? " (" + medals[l.rank - 1] + ")" : "") + "</strong>" +
           "<span>" + l.count + " رد · " + l.percent + "٪</span></div>" +
           '<div style="height:22px;border-radius:999px;background:#e8eef6;overflow:hidden;margin-top:5px" ' +
