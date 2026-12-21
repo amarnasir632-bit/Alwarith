@@ -30,9 +30,16 @@
   function login(username, password) {
     return S.api("/api/auth/login", { method: "POST",
       body: { username: String(username || "").trim().toLowerCase(),
-        password: password } })
+        /* لوحة مفاتيح الهاتف/الملء التلقائي قد تضيف مسافة طرفية
+           غير مرئية؛ كلمات مرور الفريق بسيطة فتُقصّ أطرافها */
+        password: String(password || "").trim() } })
       .then(function (d) { storeSession(d); return true; })
-      .catch(function () { return false; });
+      .catch(function (e) {
+        /* لا نتهم كلمة المرور عند فشل الشبكة/الخادم */
+        if (String(e).indexOf("بيانات الدخول غير صحيحة") === -1)
+          throw "تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.";
+        return false;
+      });
   }
   function logout() {
     S.api("/api/auth/logout", { method: "POST", body: {} })
@@ -123,7 +130,8 @@
           if (ok) { stripInvite(); location.reload(); }
           else $("loginMsg").textContent =
             "اسم المستخدم أو كلمة المرور غير صحيحة. تأكد منهما وحاول مرة أخرى.";
-        });
+        })
+        .catch(function (e) { $("loginMsg").textContent = e; });
     });
     $("loginPassword").addEventListener("keydown", function (e) {
       if (e.key === "Enter") $("loginBtn").click();

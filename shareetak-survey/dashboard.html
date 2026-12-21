@@ -38,7 +38,7 @@
       <div class="q"><label for="invName">الاسم</label>
         <input type="text" id="invName" placeholder="مثال: أسماء محمد"></div>
       <div class="q"><label for="invUsername">اسم المستخدم (إنجليزي)</label>
-        <input type="text" id="invUsername" dir="ltr" style="text-align:left" placeholder="ghaidaa" autocomplete="username">
+        <input type="text" id="invUsername" dir="ltr" style="text-align:left" placeholder="ghaidaa" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
         <p class="note" style="margin-top:6px">اختر اسمًا قصيرًا بالإنجليزية، بدون مسافات أو علامات خاصة، مثال: <span dir="ltr">ghaidaa</span></p>
         <p class="err" id="invUsernameErr" role="alert"></p></div>
       <div class="q"><label for="invPassword">كلمة المرور (6 أحرف على الأقل، بسيطة تتذكرها)</label>
@@ -48,9 +48,9 @@
     </div>
     <div id="loginBox" class="hidden">
       <div class="q"><label for="loginUsername">اسم المستخدم</label>
-        <input type="text" id="loginUsername" dir="ltr" style="text-align:left" autocomplete="username"></div>
+        <input type="text" id="loginUsername" dir="ltr" style="text-align:left" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
       <div class="q"><label for="loginPassword">كلمة المرور</label>
-        <input type="password" id="loginPassword" dir="ltr" style="text-align:left" autocomplete="current-password"></div>
+        <input type="password" id="loginPassword" dir="ltr" style="text-align:left" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
       <div class="actions"><button class="btn primary" id="loginBtn" type="button">دخول</button></div>
       <p id="loginMsg" role="status"></p>
     </div>
@@ -68,7 +68,7 @@
     <div id="changePwBox" class="hidden">
       <h3 style="margin:10px 0 4px">تغيير كلمة المرور</h3>
       <div class="q"><label for="curPw">كلمة المرور الحالية</label>
-        <input type="password" id="curPw" dir="ltr" style="text-align:left" autocomplete="current-password"></div>
+        <input type="password" id="curPw" dir="ltr" style="text-align:left" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
       <div class="q"><label for="newPw">كلمة المرور الجديدة <span class="hint">(6 أحرف على الأقل، بسيطة تتذكرها)</span></label>
         <input type="password" id="newPw" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
       <div class="q"><label for="confirmPw">تأكيد كلمة المرور الجديدة</label>
@@ -242,7 +242,7 @@
   <footer>مشروع شريطك — برعاية الوارث</footer>
 </div>
 <script src="assets/store.js?v=20261220h"></script>
-<script src="assets/auth.js?v=20261220h"></script>
+<script src="assets/auth.js?v=20261221a"></script>
 <script src="assets/dashboard.js?v=20261220l"></script>
 </body>
 </html>
