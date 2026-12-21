@@ -215,3 +215,64 @@ details.resp-srs summary{font-weight:800;color:var(--burgundy);cursor:pointer;
   font-size:16px;min-height:44px;display:flex;align-items:center}
 .resp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .resp-actions .btn{flex:1}
+
+/* حركات UI 2026-12-21: أخضر شريطك (#1A7F4F/#0F3D2F) فوق هوية الوارث،
+   حركات قصيرة هادئة، وتتوقف كلها مع prefers-reduced-motion أسفل هذا القسم */
+:root{--shareetak:#1A7F4F;--shareetak-dark:#0F3D2F}
+
+/* toggle: اختيار chip + موافقة + عين كلمة المرور */
+.chip{transition:background-color .18s,border-color .18s,color .18s,transform .12s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--shareetak);border-color:var(--shareetak-dark);
+  animation:chipPop .22s ease}
+@keyframes chipPop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.consent input{accent-color:var(--shareetak);transition:transform .15s}
+.consent input:checked{transform:scale(1.15)}
+.btn{transition:background-color .18s,transform .12s}
+.btn:active{transform:scale(.98)}
+.pw-eye{transition:color .18s,transform .12s}
+.pw-eye:active{transform:translateY(-50%) scale(.9)}
+.pw-eye[aria-pressed=true]{color:var(--shareetak)}
+
+/* menu/طيّ: details (اعرف أكثر، تفاصيل SRS) بسهم يدور ومحتوى ينزلق */
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";display:inline-block;width:8px;height:8px;
+  margin-inline-start:8px;border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);
+  transition:transform .2s;vertical-align:middle}
+details[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+details.resp-srs>summary::after{margin-inline-start:auto}
+details[open]>*:not(summary){animation:discloseIn .22s ease}
+@keyframes discloseIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.disclose-in{animation:discloseIn .22s ease}
+
+/* wrong password: اهتزاز قصير + حد أحمر (يُفعَّل من auth.js عند خطأ البيانات فقط) */
+.shake{animation:shakeX .4s ease}
+.shake input{border-color:var(--err)!important}
+@keyframes shakeX{0%,100%{transform:none}20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* tab bar: مؤشر أخضر منزلق خلف التبويب المختار (يحرّكه dashboard.js) */
+.dash-tabs{position:sticky}
+.dash-tabs button{position:relative;z-index:1;
+  transition:color .2s,border-color .2s,background-color .2s,transform .12s}
+.dash-tabs button:active{transform:scale(.97)}
+.dash-tabs .tab-indicator{position:absolute;top:10px;bottom:10px;z-index:0;
+  background:var(--shareetak);border-radius:999px;pointer-events:none;
+  transition:left .25s ease,width .25s ease}
+.dash-tabs.has-indicator button[aria-selected="true"]{
+  background:transparent;border-color:var(--shareetak-dark)}
+.tab-panel{animation:tabIn .22s ease}
+@keyframes tabIn{from{opacity:.3;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+/* deleting row: البطاقة/الصف ينزلق لجهة النهاية (يسارًا في RTL) ويختفي قبل إعادة الرسم */
+.row-leaving{opacity:0;transform:translateX(-28px);overflow:hidden;
+  transition:opacity .26s ease,transform .26s ease,height .26s ease,
+    padding .26s ease,margin .26s ease;pointer-events:none}
+
+/* احترام تقليل الحركة: لا اهتزاز ولا انزلاق ولا نبض، التغيير فوري */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

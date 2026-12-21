@@ -128,8 +128,18 @@
       login($("loginUsername").value, $("loginPassword").value)
         .then(function (ok) {
           if (ok) { stripInvite(); location.reload(); }
-          else $("loginMsg").textContent =
-            "اسم المستخدم أو كلمة المرور غير صحيحة. تأكد منهما وحاول مرة أخرى.";
+          else {
+            $("loginMsg").textContent =
+              "اسم المستخدم أو كلمة المرور غير صحيحة. تأكد منهما وحاول مرة أخرى.";
+            /* اهتزاز عند خطأ البيانات فقط، لا عند فشل الشبكة (catch أسفل) */
+            var box = $("loginBox");
+            box.classList.remove("shake"); void box.offsetWidth;
+            box.classList.add("shake");
+            box.addEventListener("animationend", function () {
+              box.classList.remove("shake");
+            }, { once: true });
+            $("loginPassword").select();
+          }
         })
         .catch(function (e) { $("loginMsg").textContent = e; });
     });

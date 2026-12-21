@@ -10,7 +10,24 @@
 
   /* تبويبات الأقسام: قسم واحد ظاهر، والمدير فقط يرى تبويبات الإدارة */
   var TAB_NAMES = ["overview", "race", "responses", "team", "settings", "log"];
-  function showTab(name) {
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* مؤشر منزلق خلف التبويب المختار؛ offsetLeft فيزيائي فيعمل في RTL كما هو */
+  var tabBar = document.querySelector(".dash-tabs"), tabIndicator = null;
+  if (tabBar) {
+    tabIndicator = document.createElement("span");
+    tabIndicator.className = "tab-indicator";
+    tabIndicator.setAttribute("aria-hidden", "true");
+    tabBar.appendChild(tabIndicator);
+    tabBar.classList.add("has-indicator");
+  }
+  function moveIndicator() {
+    if (!tabIndicator) return;
+    var active = tabBar.querySelector('[data-tab][aria-selected="true"]');
+    if (!active || active.classList.contains("hidden")) return;
+    tabIndicator.style.left = active.offsetLeft + "px";
+    tabIndicator.style.width = active.offsetWidth + "px";
+  }
+  function showTab(name, fromClick) {
     if (TAB_NAMES.indexOf(name) < 0) name = "overview";
     if (!IS_ADMIN && ["team", "settings", "log"].indexOf(name) >= 0) name = "overview";
     document.querySelectorAll("[data-panel]").forEach(function (p) {
@@ -19,12 +36,29 @@
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
     });
+    moveIndicator();
+    var active = tabBar && tabBar.querySelector('[data-tab][aria-selected="true"]');
+    if (active && fromClick) active.scrollIntoView({ block: "nearest", inline: "nearest",
+      behavior: REDUCED.matches ? "auto" : "smooth" });
     if (location.hash !== "#" + name)
       history.replaceState(null, "", location.pathname + location.search + "#" + name);
   }
   document.querySelectorAll("[data-tab]").forEach(function (b) {
-    b.addEventListener("click", function () { showTab(b.dataset.tab); });
+    b.addEventListener("click", function () { showTab(b.dataset.tab, true); });
   });
+  window.addEventListener("resize", moveIndicator);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+  /* حذف صف: انزلاق واختفاء بعد نجاح الخادم فقط، ثم إعادة الرسم؛ فوري عند تقليل الحركة */
+  function animateOut(el, done) {
+    if (!el || REDUCED.matches) { done(); return; }
+    el.style.height = el.offsetHeight + "px";
+    requestAnimationFrame(function () {
+      el.classList.add("row-leaving");
+      el.style.height = "0"; el.style.paddingTop = "0"; el.style.paddingBottom = "0";
+      el.style.marginTop = "0"; el.style.marginBottom = "0";
+    });
+    setTimeout(done, 270);
+  }
   showTab((location.hash || "").replace("#", "") || "overview");
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -391,7 +425,9 @@
     document.querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (confirm("حذف هذا الرد نهائيًا؟")) {
-          S.remove(b.dataset.del).then(render)
+          var card = b.closest(".resp-card");
+          S.remove(b.dataset.del)
+            .then(function () { animateOut(card, render); })
             .catch(function (e) { alert(e); });
         }
       });
@@ -568,9 +604,10 @@
         if (!confirm("هل أحذف حساب «" + name + "» (" + username +
           ") نهائيًا؟ ستُحذف جلساته فورًا ولن يقدر على الدخول. لا يمكن التراجع."))
           return;
+        var row = b.closest("tr");
         A.deleteUser(username).then(function () {
           $("teamMsg").textContent = "حُذف حساب «" + name + "» (" + username + ").";
-          renderTeam(); renderLog();
+          animateOut(row, function () { renderTeam(); renderLog(); });
         }).catch(function (e) { alert(e); });
       });
     });
@@ -762,6 +799,7 @@
 
   $("togglePwBtn").addEventListener("click", function () {
     var box = $("changePwBox"), open = box.classList.toggle("hidden") === false;
+    box.classList.toggle("disclose-in", open);
     $("togglePwBtn").setAttribute("aria-expanded", open ? "true" : "false");
     if (open) $("curPw").focus();
   });
