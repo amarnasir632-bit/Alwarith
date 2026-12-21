@@ -42,7 +42,7 @@ _flutter.buildConfig = {"engineRevision":"5a2a6a42cce67f965cf540fcecf616faca624a
 // مجلد canvaskit/ موجود أصلاً في ناتج البناء بجانب الصفحة.
 _flutter.loader.load({
   serviceWorkerSettings: {
-    serviceWorkerVersion: "2241979660" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+    serviceWorkerVersion: "2631311056" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
   },
   config: {
     canvasKitBaseUrl: "canvaskit",
