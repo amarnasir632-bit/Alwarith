@@ -59,7 +59,7 @@
 
   <div id="formArea">
     <div class="progress"><i id="bar"></i></div>
-    <div class="step-label" id="stepLabel">الخطوة 1 من 10 — بيانات الصيدلية</div>
+    <div class="step-label" id="stepLabel">الخطوة 1 من 2 — بيانات الصيدلية</div>
     <div id="srsProgressWrap" class="hidden">
       <p class="note" id="srsProgress" role="status"></p>
       <div class="progress"><i id="srsBar" style="width:0%"></i></div>
@@ -108,15 +108,7 @@
           <button type="button" class="chip">51–100</button>
           <button type="button" class="chip">أكثر من 100</button>
         </div><div class="err" id="err-dailySales">اختر نطاق المبيعات اليومية.</div></div>
-      <div class="actions">
-        <button class="btn ghost" data-back type="button">رجوع</button>
-        <button class="btn primary" id="next2" type="button">التالي</button>
-      </div>
-    </section>
-
-    <!-- الخطوة 3 -->
-    <section class="card step hidden" data-step="3">
-      <h2>التجربة والنشر</h2>
+      <h2 style="margin-top:28px">التجربة والنشر</h2>
       <div class="q"><span class="qlabel">الأجهزة المتوفرة في الصيدلية؟</span>
         <div class="chips" data-field="devices">
           <button type="button" class="chip">هاتف فقط</button>
@@ -155,14 +147,14 @@
       </div>
       <div class="actions">
         <button class="btn ghost" data-back type="button">رجوع</button>
-        <button class="btn primary" id="next3" type="button">التالي — قربنا نخلص</button>
+        <button class="btn primary" id="next2" type="button">التالي — آخر خطوة</button>
       </div>
     </section>
 
     <!-- خطوة الحافز -->
-    <section class="card step hidden" data-step="4">
-      <h2>خلصت الأساسي، شكرًا ليك</h2>
-      <p><strong>دقيقة إضافية</strong> = نظام على مقاس صيدليتك.</p>
+    <section class="card step hidden" data-step="3">
+      <h2>لو عندك وقت، كم سؤال إضافي اختياري</h2>
+      <p>الأساسي خلص. دي أسئلة اختيارية، تخطاها عادي وردك بيصل.</p>
       <p>✓ أغلبها رقائق سريعة &nbsp;✓ كل إجابة بتفرق</p>
       <details><summary>اعرف أكثر</summary>
         <p>التفاصيل دي (شريط/علبة، دين، تنبيهات، صلاحيات) بتختصر
@@ -170,14 +162,14 @@
            وقتك ضيق؟ أرسل الأساسي هسي وحنتواصل معاك.</p>
       </details>
       <div class="actions" style="flex-direction:column">
-        <button class="btn primary" id="completeSrsBtn" type="button">أكمل التفاصيل — دقيقة إضافية</button>
-        <button class="btn ghost" id="skipSrsBtn" type="button" style="flex:none">تخطي وإرسال الأساسي فقط</button>
+        <button class="btn ghost" id="completeSrsBtn" type="button">أكمل الأسئلة الاختيارية</button>
+        <button class="btn primary" id="skipSrsBtn" type="button" style="flex:none">تخطي وإرسال الآن</button>
       </div>
       <div class="actions"><button class="btn ghost" data-back type="button">رجوع</button></div>
     </section>
 
     <!-- بداية SRS: تفرع حسب وضع الصيدلية الحالي -->
-    <section class="card step srs-step hidden" data-step="5">
+    <section class="card step srs-step hidden" data-step="4">
       <h2>تفاصيل إضافية (1 من 6) — وضعك الحالي</h2>
       <div class="q"><span class="qlabel">عندك نظام حاليًا؟</span>
         <div class="chips" data-field="currentSystemStatus">
@@ -244,7 +236,7 @@
       </div>
     </section>
     <!-- خطوات SRS المشتركة: خطوات قصيرة بدل صفحة طويلة -->
-    <section class="card step srs-step hidden" data-step="6">
+    <section class="card step srs-step hidden" data-step="5">
       <h2>تفاصيل إضافية (2 من 6) — البيع والمخزون</h2>
         <div class="q"><span class="qlabel">البيع بالشريط ولا العلبة؟</span>
           <div class="chips" data-field="sellUnit">
@@ -277,7 +269,7 @@
         <button class="btn primary" data-next-srs type="button">التالي</button>
       </div>
     </section>
-    <section class="card step srs-step hidden" data-step="7">
+    <section class="card step srs-step hidden" data-step="6">
       <h2>تفاصيل إضافية (3 من 6) — الفريق والتشغيل</h2>
         <div class="q"><span class="qlabel">عدد العاملين في الصيدلية؟</span>
           <div class="chips" data-field="staffCount">
@@ -309,7 +301,7 @@
         <button class="btn primary" data-next-srs type="button">التالي</button>
       </div>
     </section>
-    <section class="card step srs-step hidden" data-step="8">
+    <section class="card step srs-step hidden" data-step="7">
       <h2>تفاصيل إضافية (4 من 6) — الصيدلية والمواطنون</h2>
         <div class="q"><span class="qlabel">عندك قائمة أدوية مزمنة جاهزة؟</span>
           <div class="chips" data-field="chronicList">
@@ -362,7 +354,7 @@
         <button class="btn primary" data-next-srs type="button">التالي</button>
       </div>
     </section>
-    <section class="card step srs-step hidden" data-step="9">
+    <section class="card step srs-step hidden" data-step="8">
       <h2>تفاصيل إضافية (5 من 6) — الدفع والبضاعة</h2>
         <div class="q"><span class="qlabel">طرق الدفع عندك؟ <span class="hint">(ممكن تختار أكثر من واحد)</span></span>
           <div class="chips" data-field="paymentMethods" data-multi="1">
@@ -390,7 +382,7 @@
         <button class="btn primary" data-next-srs type="button">التالي</button>
       </div>
     </section>
-    <section class="card step srs-step hidden" data-step="10">
+    <section class="card step srs-step hidden" data-step="9">
       <h2>تفاصيل إضافية (6 من 6) — النشر والتقارير</h2>
         <div class="q"><span class="qlabel">نشر الكمية للمواطن؟</span>
           <div class="chips" data-field="publishQuantity">
@@ -429,6 +421,6 @@
   <footer>مشروع شريطك — برعاية الوارث · كلية الصفوة</footer>
 </div>
 <script src="assets/store.js?v=20261220e"></script>
-<script src="assets/survey.js?v=20261220f"></script>
+<script src="assets/survey.js?v=20261221short"></script>
 </body>
 </html>

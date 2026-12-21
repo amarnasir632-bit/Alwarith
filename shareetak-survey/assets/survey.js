@@ -4,12 +4,12 @@
   var S = window.ShareetakStore;
   var state = S.loadDraft();
   var step = 1;
-  var TOTAL_STEPS = 10;
-  var labels = { 1: "بيانات الصيدلية", 2: "شغلك اليومي", 3: "التجربة والنشر",
-    4: "تفاصيل إضافية اختيارية", 5: "تفاصيل إضافية (1 من 6)",
-    6: "تفاصيل إضافية (2 من 6)", 7: "تفاصيل إضافية (3 من 6)",
-    8: "تفاصيل إضافية (4 من 6)", 9: "تفاصيل إضافية (5 من 6)",
-    10: "تفاصيل إضافية (6 من 6)" };
+  var TOTAL_STEPS = 9;
+  var labels = { 1: "بيانات الصيدلية", 2: "شغلك والتجربة",
+    3: "أسئلة اختيارية", 4: "اختياري (1 من 6)",
+    5: "اختياري (2 من 6)", 6: "اختياري (3 من 6)",
+    7: "اختياري (4 من 6)", 8: "اختياري (5 من 6)",
+    9: "اختياري (6 من 6)" };
   /* تفرع SRS حسب وضع الصيدلية الحالي (قرار عمار 2026-12-20) */
   var BRANCHES = {
     "نعم، شغال كويس": { key: "good",
@@ -80,10 +80,10 @@
     document.querySelectorAll(".step").forEach(function (s) {
       s.classList.toggle("hidden", +s.dataset.step !== n);
     });
-    $("bar").style.width = (n / TOTAL_STEPS * 100) + "%";
-    $("stepLabel").textContent = "الخطوة " + n + " من " + TOTAL_STEPS + " — " + labels[n];
-    $("srsProgressWrap").classList.toggle("hidden", n < 5);
-    if (n >= 5) renderSrsProgress();
+    $("bar").style.width = (n <= 2 ? n / 2 * 100 : 100) + "%";
+    $("stepLabel").textContent = n <= 2 ? "الخطوة " + n + " من 2 — " + labels[n] : labels[n] + " — تقدر تتخطى وترسل في أي وقت";
+    $("srsProgressWrap").classList.toggle("hidden", n < 4);
+    if (n >= 4) renderSrsProgress();
     /* التمرير لبطاقة الخطوة لا لأعلى الصفحة، حتى لا يتكرر البطل والخصوصية كل خطوة */
     var top = $("formArea").getBoundingClientRect().top + window.scrollY - 8;
     window.scrollTo({ top: top, behavior: "smooth" });
@@ -287,7 +287,7 @@
 
   $("next1").addEventListener("click", function () { if (validStep1()) goto(2); });
   $("next2").addEventListener("click", function () {
-    if (validChips(["stockMethod", "biggestProblem", "dailySales"])) goto(3);
+    if (validChips(["stockMethod", "biggestProblem", "dailySales"]) && validStep3()) goto(3);
   });
   document.querySelectorAll("[data-back]").forEach(function (b) {
     b.addEventListener("click", function () { goto(step - 1); });
@@ -303,8 +303,7 @@
     }
     return ok;
   }
-  $("next3").addEventListener("click", function () { if (validStep3()) goto(4); });
-  $("completeSrsBtn").addEventListener("click", function () { goto(5); });
+  $("completeSrsBtn").addEventListener("click", function () { goto(4); });
   $("skipSrsBtn").addEventListener("click", function () { submit(); });
   document.querySelectorAll("[data-next-srs]").forEach(function (b) {
     b.addEventListener("click", function () { goto(step + 1); });
@@ -314,7 +313,7 @@
   });
   function submit() {
     if (!applyGate()) return; /* أُغلق أو فُعّل كود أثناء التعبئة */
-    if (!validStep3()) { goto(3); return; }
+    if (!validStep3()) { goto(2); return; }
     var payload = {
       pharmacy: state.pharmacy, neighborhood: state.neighborhood,
       whatsapp: S.normalizePhone(state.whatsapp),
