@@ -28,14 +28,14 @@
     var d = String(p || "").replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
       .replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
       .replace(/[^\d]/g, "");
-    if (d.indexOf("00249") === 0) d = d.slice(2);
-    if (d.indexOf("249") === 0) return d;
-    if (d.indexOf("0") === 0) return "249" + d.slice(1);
-    if (d.length === 9) return "249" + d;
+    /* سوداني 01/09 يحوّل إلى 249...، وغير السوداني يبقى برمز دولته (+/00) أو محليًا كما أُدخل */ if (d.indexOf("00") === 0) d = d.slice(2);
+    if (/^249[19]\d{8}$/.test(d)) return d;
+    if (/^0[19]\d{8}$/.test(d)) return "249" + d.slice(1);
+    if (/^[19]\d{8}$/.test(d)) return "249" + d;
     return d;
   }
   function validSudanesePhone(p) {
-    return /^2499\d{8}$/.test(normalizePhone(p));
+    var d = normalizePhone(p); /* سوداني 01/09، أو دولي برمز دولة (8-15 رقمًا)، أو محلي غير سوداني يبدأ بـ0 */ return /^249[19]\d{8}$/.test(d) || /^[1-9]\d{7,14}$/.test(d) || /^0\d{8,14}$/.test(d);
   }
   function refreshResponses() {
     return api("/api/responses").then(function (d) {
@@ -50,7 +50,7 @@
   window.ShareetakStore = {
     API: API, api: api,
     normalizePhone: normalizePhone,
-    validSudanesePhone: validSudanesePhone,
+    validSudanesePhone: validSudanesePhone, validPhone: validSudanesePhone,
     seedDemoIfFirstTime: function () {},
     initPublic: refreshSettings,
     initDashboard: function () {
